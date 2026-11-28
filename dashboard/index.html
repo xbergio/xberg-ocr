@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>NEBULA-OCR // LIVE TRAINING TELEMETRY</title>
+<style>
+  :root {
+    --bg: #07090f;
+    --panel: #0d111a;
+    --panel2: #121826;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #7c8ba1;
+    --cyan: #22d3ee;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+    --violet: #a78bfa;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at 15% 0%, #0f1b2e 0%, var(--bg) 45%);
+    color: var(--text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    min-height: 100vh;
+    padding: 16px 20px 28px;
+  }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+    padding: 14px 18px; margin-bottom: 16px;
+    background: rgba(13, 17, 26, 0.9);
+    border: 1px solid var(--border); border-radius: 12px;
+    backdrop-filter: blur(8px);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand h1 { font-size: 18px; letter-spacing: 0.08em; font-weight: 700; }
+  .brand h1 span { color: var(--cyan); }
+  .sub { font-size: 12px; color: var(--muted); font-family: var(--mono); }
+  .badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 5px 12px; border-radius: 999px;
+    font-size: 12px; font-weight: 600; font-family: var(--mono);
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .badge.running { background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(16,185,129,0.4); }
+  .badge.completed { background: rgba(34,211,238,0.14); color: var(--cyan); border: 1px solid rgba(34,211,238,0.4); }
+  .badge.paused, .badge.idle { background: rgba(245,158,11,0.14); color: var(--amber); border: 1px solid rgba(245,158,11,0.4); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .badge.running .dot { animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.75); } }
+
+  .controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .nav-tabs { display: inline-flex; background: var(--panel2); border: 1px solid var(--border); border-radius: 9px; padding: 3px; gap: 4px; }
+  .nav-btn {
+    background: transparent; color: var(--muted); border: none; cursor: pointer;
+    padding: 6px 14px; border-radius: 7px; font-family: var(--mono); font-size: 12px; font-weight: 600;
+    transition: all 0.15s ease;
+  }
+  .nav-btn:hover { color: var(--text); }
+  .nav-btn.active { background: rgba(34,211,238,0.16); color: var(--cyan); border: 1px solid rgba(34,211,238,0.4); }
+  .view-hidden { display: none !important; }
+  .sota-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 14px; margin-bottom: 14px; }
+  .bar-row { margin-bottom: 11px; }
+  .bar-meta { display: flex; justify-content: space-between; font-size: 12px; font-family: var(--mono); margin-bottom: 4px; }
+  .bar-track { height: 11px; background: #161f31; border-radius: 999px; overflow: hidden; }
+  .bar-val { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-family: var(--mono); font-weight: 600; }
+  .pill.ok { background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.35); }
+  .pill.warn { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35); }
+  .pill.bad { background: rgba(244,63,94,0.16); color: #fb7185; border: 1px solid rgba(244,63,94,0.35); }
+  select {
+    background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+    padding: 7px 12px; border-radius: 8px; font-family: var(--mono); font-size: 12px;
+  }
+
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px; margin-bottom: 16px;
+  }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 16px;
+  }
+  .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .kpi-val { font-size: 24px; font-weight: 700; font-family: var(--mono); letter-spacing: -0.02em; }
+  .kpi-sub { font-size: 11px; color: var(--muted); font-family: var(--mono); margin-top: 4px; }
+  .cyan { color: var(--cyan); } .green { color: var(--green); }
+  .amber { color: var(--amber); } .violet { color: var(--violet); }
+
+  .progress-wrap {
+    margin-bottom: 16px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 16px;
+  }
+  .progress-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; margin-bottom: 8px; }
+  .bar-bg { height: 10px; background: #161f31; border-radius: 999px; overflow: hidden; }
+  .bar-fill {
+    height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, #06b6d4, #10b981);
+    transition: width 0.5s ease;
+  }
+
+  .main-grid {
+    display: grid; grid-template-columns: 1.5fr 1.5fr 1fr;
+    gap: 14px; margin-bottom: 14px;
+  }
+  @media (max-width: 1180px) { .main-grid { grid-template-columns: 1fr; } }
+  .bottom-grid {
+    display: grid; grid-template-columns: 1.15fr 1.15fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 1180px) { .bottom-grid { grid-template-columns: 1fr; } }
+
+  .card-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .card-title { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #cbd5e1; }
+  .legend { display: flex; gap: 12px; font-size: 11px; font-family: var(--mono); color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .swatch { width: 10px; height: 3px; border-radius: 2px; display: inline-block; }
+
+  canvas { width: 100%; height: 220px; display: block; }
+  canvas.small { height: 110px; }
+
+  .meter { margin-bottom: 10px; }
+  .meter-row { display: flex; justify-content: space-between; font-size: 12px; font-family: var(--mono); margin-bottom: 4px; }
+  .meter-bar { height: 7px; background: #161f31; border-radius: 999px; overflow: hidden; }
+  .meter-fill { height: 100%; border-radius: 999px; transition: width 0.4s; }
+
+  .samples { display: flex; flex-direction: column; gap: 8px; max-height: 280px; overflow-y: auto; }
+  .sample {
+    background: var(--panel2); border: 1px solid var(--border);
+    border-left: 3px solid var(--amber); border-radius: 8px;
+    padding: 8px 10px; font-family: var(--mono); font-size: 12px;
+  }
+  .sample.exact { border-left-color: var(--green); }
+  .sample-row { display: flex; gap: 8px; line-height: 1.45; }
+  .tag { width: 42px; flex-shrink: 0; color: var(--muted); font-size: 11px; }
+  .diff-bad { color: var(--rose); background: rgba(244,63,94,0.16); border-radius: 2px; padding: 0 1px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12px; font-family: var(--mono); }
+  th { text-align: left; color: var(--muted); font-weight: 500; padding: 6px 6px; border-bottom: 1px solid var(--border); }
+  td { padding: 7px 6px; border-bottom: 1px solid rgba(30,41,59,0.5); }
+  tr.custom td:first-child { color: var(--cyan); font-weight: 600; }
+  .num { text-align: right; }
+
+  .logbox {
+    background: #05070c; border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px; font-family: var(--mono); font-size: 11px; line-height: 1.45;
+    color: #94a3b8; height: 270px; overflow-y: auto; white-space: pre-wrap; word-break: break-all;
+  }
+  .logbox .hi { color: var(--cyan); }
+  .logbox .ev { color: var(--green); font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <div>
+        <h1>NEBULA-OCR <span>// LIVE TRAINING WALL</span></h1>
+        <div class="sub" id="model-desc">Pure-Rust Burn 0.22 + CUDA 13 · Apache-2.0</div>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="nav-tabs">
+        <button class="nav-btn active" id="tab-live" onclick="switchView('live')">LIVE TRAINING</button>
+        <button class="nav-btn" id="tab-sota" onclick="switchView('sota')">SOTA COMPARISON</button>
+      </div>
+      <select id="run-select"></select>
+      <div class="badge idle" id="status-badge"><span class="dot"></span><span id="status-text">CONNECTING</span></div>
+      <div class="sub" id="clock">--:--:--</div>
+    </div>
+  </div>
+
+  <div id="view-live">
+
+  <div class="progress-wrap">
+    <div class="progress-head">
+      <span id="prog-left">Step 0 / 0 (0.0%)</span>
+      <span id="prog-right">ETA -- · 0.00 steps/s</span>
+    </div>
+    <div class="bar-bg"><div class="bar-fill" id="prog-bar" style="width:0%"></div></div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="card">
+      <div class="kpi-label">CTC Loss (EMA)</div>
+      <div class="kpi-val cyan" id="kpi-ema">--</div>
+      <div class="kpi-sub" id="kpi-loss">raw: --</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Held-Out Real CER</div>
+      <div class="kpi-val green" id="kpi-real-cer">--</div>
+      <div class="kpi-sub" id="kpi-real-exact">exact match: --</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Synth Val CER</div>
+      <div class="kpi-val violet" id="kpi-synth-cer">--</div>
+      <div class="kpi-sub" id="kpi-synth-exact">exact match: --</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Throughput</div>
+      <div class="kpi-val amber" id="kpi-sps">--</div>
+      <div class="kpi-sub" id="kpi-batch">w=-- · bs=--</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Learning Rate</div>
+      <div class="kpi-val" id="kpi-lr">--</div>
+      <div class="kpi-sub" id="kpi-best">best score: --</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">NVIDIA L4 GPU</div>
+      <div class="kpi-val green" id="kpi-gpu">--</div>
+      <div class="kpi-sub" id="kpi-gpu-sub">VRAM -- · --W</div>
+    </div>
+  </div>
+
+  <div class="main-grid">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Training CTC Loss Curve</div>
+        <div class="legend">
+          <span><i class="swatch" style="background:#22d3ee"></i>EMA Loss</span>
+          <span><i class="swatch" style="background:rgba(148,163,184,0.4)"></i>Batch Loss</span>
+        </div>
+      </div>
+      <canvas id="loss-canvas"></canvas>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Validation CER (%) & Exact Match</div>
+        <div class="legend">
+          <span><i class="swatch" style="background:#10b981"></i>Real CER</span>
+          <span><i class="swatch" style="background:#a78bfa"></i>Synth CER</span>
+        </div>
+      </div>
+      <canvas id="cer-canvas"></canvas>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Hardware Telemetry</div>
+        <div class="sub" id="gpu-name">NVIDIA L4</div>
+      </div>
+      <div class="meter">
+        <div class="meter-row"><span>GPU Compute</span><span id="m-gpu-util">0%</span></div>
+        <div class="meter-bar"><div class="meter-fill" id="b-gpu-util" style="width:0%;background:#10b981"></div></div>
+      </div>
+      <div class="meter">
+        <div class="meter-row"><span>VRAM</span><span id="m-vram">0 / 23034 MiB</span></div>
+        <div class="meter-bar"><div class="meter-fill" id="b-vram" style="width:0%;background:#22d3ee"></div></div>
+      </div>
+      <div class="meter">
+        <div class="meter-row"><span>Power / Temp</span><span id="m-power">0W · 0°C</span></div>
+        <div class="meter-bar"><div class="meter-fill" id="b-power" style="width:0%;background:#f59e0b"></div></div>
+      </div>
+      <div class="meter">
+        <div class="meter-row"><span>Host CPU / RAM</span><span id="m-sys">0% · 0 GB</span></div>
+        <div class="meter-bar"><div class="meter-fill" id="b-cpu" style="width:0%;background:#a78bfa"></div></div>
+      </div>
+      <canvas id="gpu-canvas" class="small"></canvas>
+    </div>
+  </div>
+
+  <div class="bottom-grid">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Live OCR Validation Samples</div>
+        <div class="sub" id="sample-step">Latest eval</div>
+      </div>
+      <div class="samples" id="samples"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Benchmark Leaderboard (20p Stratified)</div>
+        <div class="sub">PB2 · Omni · olmOCR</div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Ver</th><th>Model</th><th class="num">Size</th><th class="num">PB2</th><th class="num">Omni</th><th class="num">olmOCR</th><th class="num">p/s</th></tr>
+        </thead>
+        <tbody id="bench-body"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Live Training Stream</div>
+        <div class="sub" id="log-count">0 lines</div>
+      </div>
+      <div class="logbox" id="logbox"></div>
+    </div>
+  </div>
+  </div> <!-- end #view-live -->
+
+  <div id="view-sota" class="view-hidden">
+    <div class="kpi-grid">
+      <div class="card">
+        <div class="kpi-label">Latest Best Candidate (Triple-Crown #1)</div>
+        <div class="kpi-val cyan" id="sota-best-name">Build #4b Hybrid (L4)</div>
+        <div class="kpi-sub" id="sota-best-sub">PB2 63.74% · Omni 81.52% · olmOCR 66.7% (Beats Indra &amp; OCRia on ALL 3!)</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label" id="sota-cer-label">Specialist Val CER (Live / Best)</div>
+        <div class="kpi-val green" id="sota-best-cer">1.54%</div>
+        <div class="kpi-sub" id="sota-best-exact">Text v1.1 1.54% · v1.3 LatinExt 0.82% · Math v2.1 7.33%</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Strict 1C/1T CPU Record</div>
+        <div class="kpi-val amber">4.07 p/s</div>
+        <div class="kpi-sub">PB2 55.93% · Omni 75.64% (v1.3 beats OCRia!) · olmOCR 63.3%</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Tables &amp; Math Record (L4 GPU)</div>
+        <div class="kpi-val green">97.06%</div>
+        <div class="kpi-sub">Omni tables 97.1% (derived 100.0%!) · arxiv_math 90.0% · 3.38 p/s PB2</div>
+      </div>
+    </div>
+
+    <div class="sota-grid">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Accuracy Comparison (Doc2MD Benchmarks)</div>
+          <div class="sub">Higher is better (%)</div>
+        </div>
+        <div id="sota-acc-bars"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">CPU Speed &amp; Efficiency (Pages/sec &amp; Line Latency)</div>
+          <div class="sub">AMD EPYC 16T · 0 MiB VRAM</div>
+        </div>
+        <div id="sota-speed-bars"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Head-to-Head Matrix: Latest Nebula Candidate vs Industry SOTA (Accuracy · Quality · Speed · Commercial Safety)</div>
+        <div class="sub">Verified local runs + published Nov 2026 leaderboards</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>System</th>
+            <th>Tier</th>
+            <th class="num">Params / Size</th>
+            <th class="num">PB2</th>
+            <th class="num">OmniParse</th>
+            <th class="num">olmOCR</th>
+            <th class="num">CPU Speed</th>
+            <th class="num">VRAM</th>
+            <th>Closed-Source Commercial</th>
+            <th>Quality / Features</th>
+          </tr>
+        </thead>
+        <tbody id="sota-matrix-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+<script>
+let selectedRun = null;
+let currentView = "live";
+
+function switchView(v) {
+  currentView = v;
+  document.getElementById("view-live").classList.toggle("view-hidden", v !== "live");
+  document.getElementById("view-sota").classList.toggle("view-hidden", v !== "sota");
+  document.getElementById("tab-live").classList.toggle("active", v === "live");
+  document.getElementById("tab-sota").classList.toggle("active", v === "sota");
+  if (v === "sota") renderSotaComparison(window._lastDashData);
+}
+
+function renderSotaComparison(data) {
+  const bestRun = (data && data.active_run) ? data.active_run : null;
+  let liveCer = "1.54%", liveExact = "Text v1.1 1.54% · v1.3 LatinExt 0.82% · Math v2.1 7.33%";
+  let cerLabel = "Specialist Val CER (Text / Math / Chart)";
+  if (bestRun && bestRun.evals && bestRun.evals.length) {
+    const bestEv = bestRun.evals.reduce((a, b) => ((b.real_cer ?? 99) < (a.real_cer ?? 99) ? b : a));
+    if (bestEv.real_cer != null) {
+      cerLabel = `Active Run Val CER (${bestRun.version})`;
+      liveCer = `${bestEv.real_cer.toFixed(2)}%`;
+      liveExact = `exact: ${bestEv.real_exact.toFixed(1)}% @ step ${bestEv.step} · Text OCR 1.54% · Math 7.33%`;
+    }
+  }
+  const lblEl = document.getElementById("sota-cer-label");
+  if (lblEl) lblEl.textContent = cerLabel;
+  document.getElementById("sota-best-name").textContent = "Build #4b Hybrid (L4)";
+  document.getElementById("sota-best-cer").textContent = liveCer;
+  document.getElementById("sota-best-exact").textContent = liveExact;
+
+  const accRows = [
+    { name: "Nebula v0.3 Nano (2.7 MB, 1C/1T)", val: 61.52, max: 100, color: "#22d3ee", note: "Omni 61.5% · PB2 49.0% · olmOCR 56.1%" },
+    { name: "Nebula Build #3h (v2.2-Chart, L4 GPU — Prev)", val: 67.25, max: 100, color: "#64748b", note: "Omni 67.25% · PB2 58.21% · olmOCR 65.7%" },
+    { name: "PP-OCRv6_small + DocLayoutV3 (153 MB)", val: 68.09, max: 100, color: "#818cf8", note: "Omni 68.1% · PB2 49.1% · olmOCR 60.0% (3,345 ms/p on 1C/1T!)" },
+    { name: "Indra OCR 1.1.2 (CPU)", val: 71.4, max: 100, color: "#f97316", note: "Omni 71.4% · PB2 55.1% · olmOCR 60.8% (old_scans 20.0%)" },
+    { name: "LiteParse + OCRia Nano (60–75 MB, Rev-Cap)", val: 74.8, max: 100, color: "#ec4899", note: "Omni 74.8% · PB2 59.2% · olmOCR 60.9% (published)" },
+    { name: "Nebula Build #4b — Strict 1C/1T CPU (1 Single Core!)", val: 74.80, max: 100, color: "#2dd4bf", note: "Omni 74.80% (ties OCRia!) · PB2 55.93% @ 4.07p/s · olmOCR 63.3% (BEATS Indra & OCRia!)" },
+    { name: "Nebula Build #5 + v1.3-LatinExt — Strict 1C/1T CPU", val: 75.64, max: 100, color: "#06b6d4", note: "Omni 75.64% (BEATS OCRia on 1 core! yor 0->20%) · PB2 55.77% · olmOCR 60.9%" },
+    { name: "Indra OCR 1.2 (CPU + Math, Nov 2026)", val: 78.9, max: 100, color: "#fb923c", note: "Omni 78.9% (71.6% --no-math) · tables 75.9% · PB2 55.1% · olmOCR 60.8%" },
+    { name: "Nebula Build #4b Hybrid — L4 GPU (TRIPLE-CROWN #1!)", val: 81.52, max: 100, color: "#34d399", note: "Omni 81.52% (tables 97.1%, derived 100%!) · PB2 63.74% (3.38p/s!) · olmOCR 66.7% — BEATS ALL!" },
+    { name: "olmOCR v0.4 (7B VLM, 14 GB GPU-only)", val: 82.4, max: 100, color: "#f59e0b", note: "olmOCR 82.4% (published, 16GB+ GPU required)" },
+    { name: "GLM-OCR / PaddleOCR-VL-1.5 (0.9B VLM)", val: 94.6, max: 100, color: "#a78bfa", note: "OmniDocBench v1.5 94.6% (GPU required)" },
+  ];
+  document.getElementById("sota-acc-bars").innerHTML = accRows.map(r => `
+    <div class="bar-row">
+      <div class="bar-meta"><span>${esc(r.name)}</span><span style="color:${r.color}">${r.note}</span></div>
+      <div class="bar-track"><div class="bar-val" style="width:${Math.min(100, (r.val/r.max)*100)}%;background:${r.color}"></div></div>
+    </div>
+  `).join("");
+
+  const speedRows = [
+    { name: "Nebula v1.1 HyperTurbo-1C — Born-Digital PDF (1C/1T)", val: 77.2, max: 1100, color: "#34d399", note: "65.9–88.3 ms/p E2E (+Layout) · 9.8–15.2 p/s on 1 SINGLE CORE!" },
+    { name: "Nebula v1.1/v1.3 HyperTurbo-1C — 40-Line Rec Kernel (1C/1T)", val: 87.6, max: 1100, color: "#10b981", note: "87.6 ms rec (2.19 ms/line @ 48x320) · 2.72 MB FP32 (0ms delta for v1.3!)" },
+    { name: "Nebula Build #4b — ParseBench-2 Mixed E2E (Strict 1C/1T CPU)", val: 245.9, max: 1100, color: "#2dd4bf", note: "4.07 p/s on 1 SINGLE CORE (PB2 55.93% · Omni 74.80% · olmOCR 63.3%!)" },
+    { name: "Nebula Build #4b Hybrid — ParseBench-2 E2E (L4 GPU, +66% Faster!)", val: 295.5, max: 1100, color: "#34d399", note: "3.38 p/s on L4 GPU (1,824 MiB VRAM · PB2 63.74% · Omni 81.52% · olmOCR 66.7%!)" },
+    { name: "PP-OCRv6_tiny_rec — 40-Line Rec Kernel (1C/1T)", val: 209.5, max: 1100, color: "#38bdf8", note: "209.5 ms rec (2.39x slower than HyperTurbo-1C!)" },
+    { name: "Nebula v1.1 HyperTurbo-1C — Standard Scan E2E (1C/1T)", val: 364.3, max: 1100, color: "#22d3ee", note: "265–386 ms/p E2E (1.75x faster after 1600px cap + Det@736 + 8-bucket Rec!)" },
+    { name: "Indra OCR 1.2 (Est. 1-Core Equiv from 4-vCPU)", val: 850.0, max: 1100, color: "#fb923c", note: "212–357 ms/p on 4 vCPUs (~650–1,100 ms/p on 1C/1T)" },
+    { name: "PP-OCRv6_small_rec — 40-Line Rec Kernel (1C/1T)", val: 1083.1, max: 1100, color: "#f43f5e", note: "1,083.1 ms rec (12.4x slower than HyperTurbo-1C!)" },
+  ];
+  document.getElementById("sota-speed-bars").innerHTML = speedRows.map(r => `
+    <div class="bar-row">
+      <div class="bar-meta"><span>${esc(r.name)}</span><span style="color:${r.color}">${r.note}</span></div>
+      <div class="bar-track"><div class="bar-val" style="width:${Math.max(4, Math.min(100, (r.val/r.max)*100))}%;background:${r.color}"></div></div>
+    </div>
+  `).join("");
+
+  const matrix = [
+    { name: "Nebula v0.3/v0.4 Nano", tier: "Custom Edge CNN", size: "0.72M / 2.7 MB", pb2: "49.03%", omni: "61.52%", olmo: "56.1%", cpu: "144 ms/p neural (1C/1T)", vram: "0 MiB", lic: ["ok", "Apache-2.0"], feat: "60.3ms rec (40 lines) · beats Indra on old_scans & multi_col", custom: true },
+    { name: "Nebula Build #3h (Prev)", tier: "v1.1 + v2.1 + v2.2 + V3", size: "6.1M / 188 MB suite", pb2: "58.21%", omni: "67.25%", olmo: "65.7%", cpu: "2.04 p/s PB2 (L4)", vram: "2.1–2.5 GB", lic: ["ok", "100% Clean Commercial"], feat: "Superseded by Build #4b", custom: true },
+    { name: "Nebula Build #4b (1C CPU)", tier: "NativeGrid + CMSY + v1.1", size: "6.1M / 63.6 MB suite", pb2: "55.93%", omni: "74.80%", olmo: "63.3%", cpu: "4.07 p/s PB2 (1 CORE!)", vram: "0 MiB", lic: ["ok", "100% Clean Commercial"], feat: "1C CPU: ties OCRia on Omni (74.8%), BEATS Indra & OCRia on olmOCR (63.3%) & Indra on PB2 (55.9%)!", custom: true },
+    { name: "Nebula Build #5 + v1.3 (1C CPU)", tier: "v1.3-LatinExt + Rot180", size: "6.1M / 63.7 MB suite", pb2: "55.77%", omni: "75.64%", olmo: "60.9%", cpu: "3.95 p/s PB2 (1 CORE!)", vram: "0 MiB", lic: ["ok", "100% Clean Commercial"], feat: "BEATS OCRia on Omni (75.64%) on 1 core! Yoruba 0->20%, rot180 fixed · v2.3-Chart 384px training live!", custom: true },
+    { name: "Nebula Build #4b Hybrid (L4 GPU ★)", tier: "TRIPLE-CROWN #1 (Clean)", size: "6.1M / 188 MB suite", pb2: "63.74% ★", omni: "81.52% ★", olmo: "66.7% ★", cpu: "3.38 p/s PB2 (+66%!)", vram: "1.82–2.45 GB", lic: ["ok", "100% Clean Commercial"], feat: "BEATS BOTH Indra 1.2 & OCRia Nano on ALL 3! Omni tables 97.1% (derived 100%), arxiv_math 90.0%, PB2 layout 66.5%!", custom: true },
+    { name: "Indra OCR 1.2 (Nov '26)", tier: "CPU SOTA (Datalab)", size: "~1M+ / Multi-head", pb2: "55.1% (1.1.2)", omni: "78.9% (71.6 no-math)", olmo: "60.8% (1.1.2)", cpu: "212-357ms (4 vCPU)", vram: "0 MiB", lic: ["warn", "Check Datalab License"], feat: "LaTeX math + HTML tables · weak old_scans (20%) · ~4-6x slower per core", custom: false },
+    { name: "LiteParse + OCRia Nano", tier: "Competitor Tiny", size: "8.1M / 60–75 MB", pb2: "59.2%", omni: "74.8%", olmo: "60.9%", cpu: "27.8 p/s (multi-c)", vram: "0 MiB", lic: ["bad", "Revenue-Capped"], feat: "Revenue-capped license · 12x larger than HyperTurbo-1C", custom: false },
+    { name: "PP-OCRv6_small + V3", tier: "Open Classical SOTA", size: "11M+ / 153 MB", pb2: "49.08%", omni: "68.09%", olmo: "60.0%", cpu: "3,345 ms/p (1C/1T)", vram: "3.8 GB GPU", lic: ["ok", "Apache-2.0"], feat: "LayoutV3=2132ms + Rec=1083ms + Det=130ms on 1 core!", custom: false },
+    { name: "GLM-OCR / PaddleVL-1.5", tier: "0.9B VLM SOTA", size: "900M / ~1.8 GB", pb2: "N/A (not pub.)", omni: "OmniDoc 94.6", olmo: "~80%", cpu: "Too slow (1C)", vram: "6–12 GB", lic: ["ok", "MIT / Apache-2.0"], feat: "SOTA accuracy, requires GPU server (PB2 not published)", custom: false },
+    { name: "olmOCR v0.4 / Chandra", tier: "7B+ VLM SOTA", size: "7B / ~14 GB", pb2: "N/A (not pub.)", omni: "N/A (not pub.)", olmo: "82.4–83.1%", cpu: "N/A", vram: "16–24 GB", lic: ["ok", "Apache-2.0"], feat: "Heavy GPU-only, ~0.2–0.5 p/s on L4 (PB2/Omni not published)", custom: false },
+  ];
+  document.getElementById("sota-matrix-body").innerHTML = matrix.map(m => `
+    <tr class="${m.custom ? 'custom' : ''}">
+      <td>${esc(m.name)}</td>
+      <td>${esc(m.tier)}</td>
+      <td class="num">${esc(m.size)}</td>
+      <td class="num">${esc(m.pb2)}</td>
+      <td class="num">${esc(m.omni)}</td>
+      <td class="num">${esc(m.olmo)}</td>
+      <td class="num">${esc(m.cpu)}</td>
+      <td class="num">${esc(m.vram)}</td>
+      <td><span class="pill ${m.lic[0]}">${esc(m.lic[1])}</span></td>
+      <td>${esc(m.feat)}</td>
+    </tr>
+  `).join("");
+}
+
+function fmtTime(sec) {
+  if (sec == null || !isFinite(sec)) return "--";
+  const s = Math.round(sec);
+  const m = Math.floor(s / 60), r = s % 60;
+  return m >= 60 ? `${Math.floor(m/60)}h ${m%60}m` : `${m}m ${String(r).padStart(2,'0')}s`;
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function diffPred(gt, pred) {
+  let out = "";
+  for (let i = 0; i < pred.length; i++) {
+    const ch = esc(pred[i]);
+    if (i < gt.length && gt[i] === pred[i]) out += ch;
+    else out += `<span class="diff-bad">${ch}</span>`;
+  }
+  return out;
+}
+
+function drawChart(canvasId, seriesList, yLabelFmt, forceMinZero=false) {
+  const c = document.getElementById(canvasId);
+  const dpr = window.devicePixelRatio || 1;
+  const W = c.clientWidth || 420, H = c.clientHeight || 220;
+  if (c.width !== W * dpr || c.height !== H * dpr) { c.width = W * dpr; c.height = H * dpr; }
+  const ctx = c.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+
+  const pad = { l: 46, r: 14, t: 12, b: 24 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+  let allX = [], allY = [];
+  for (const s of seriesList) for (const pt of s.pts) { allX.push(pt[0]); allY.push(pt[1]); }
+  if (!allX.length) {
+    ctx.fillStyle = "#64748b"; ctx.font = "12px monospace";
+    ctx.fillText("Waiting for data...", pad.l + 10, H / 2);
+    return;
+  }
+  const minX = Math.min(...allX), maxX = Math.max(...allX, minX + 1);
+  let minY = forceMinZero ? 0 : Math.min(...allY) * 0.9;
+  let maxY = Math.max(...allY) * 1.08;
+  if (maxY <= minY) maxY = minY + 1;
+
+  // Grid
+  ctx.strokeStyle = "rgba(148,163,184,0.12)";
+  ctx.lineWidth = 1;
+  ctx.font = "10px monospace";
+  ctx.fillStyle = "#64748b";
+  for (let i = 0; i <= 4; i++) {
+    const y = pad.t + (ph * i) / 4;
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
+    const val = maxY - ((maxY - minY) * i) / 4;
+    ctx.fillText(yLabelFmt(val), 4, y + 3);
+  }
+  for (let i = 0; i <= 4; i++) {
+    const x = pad.l + (pw * i) / 4;
+    const val = Math.round(minX + ((maxX - minX) * i) / 4);
+    ctx.fillText(String(val), x - 12, H - 6);
+  }
+
+  for (const s of seriesList) {
+    if (!s.pts.length) continue;
+    ctx.beginPath();
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = s.width || 2;
+    s.pts.forEach((pt, idx) => {
+      const x = pad.l + ((pt[0] - minX) / (maxX - minX)) * pw;
+      const y = pad.t + (1 - (pt[1] - minY) / (maxY - minY)) * ph;
+      if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+
+    if (s.dots) {
+      ctx.fillStyle = s.color;
+      for (const pt of s.pts) {
+        const x = pad.l + ((pt[0] - minX) / (maxX - minX)) * pw;
+        const y = pad.t + (1 - (pt[1] - minY) / (maxY - minY)) * ph;
+        ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  }
+}
+
+async function refresh() {
+  try {
+    const url = selectedRun ? `/api/state?run=${encodeURIComponent(selectedRun)}` : "/api/state";
+    const res = await fetch(url);
+    const data = await res.json();
+    window._lastDashData = data;
+    if (currentView === "sota") renderSotaComparison(data);
+    document.getElementById("clock").textContent = new Date().toLocaleTimeString();
+
+    // Run dropdown
+    const sel = document.getElementById("run-select");
+    const active = data.active_run;
+    if (sel.options.length !== data.runs.length) {
+      sel.innerHTML = "";
+      for (const r of data.runs) {
+        const opt = document.createElement("option");
+        opt.value = r.id;
+        opt.textContent = `[${r.version}] ${r.label} (${r.status.toUpperCase()} ${r.step}/${r.total_steps})`;
+        sel.appendChild(opt);
+      }
+    } else {
+      data.runs.forEach((r, i) => {
+        sel.options[i].textContent = `[${r.version}] ${r.label} (${r.status.toUpperCase()} ${r.step}/${r.total_steps})`;
+      });
+    }
+    if (active) sel.value = active.id;
+
+    // Hardware
+    const g = data.sys.gpu;
+    document.getElementById("gpu-name").textContent = `${g.name} · ${Math.round(g.clock_sm_mhz)} MHz`;
+    document.getElementById("kpi-gpu").textContent = `${Math.round(g.util_gpu)}%`;
+    document.getElementById("kpi-gpu-sub").textContent = `${Math.round(g.mem_used_mib)} MiB · ${g.power_w.toFixed(1)}W · ${Math.round(g.temp_c)}°C`;
+    document.getElementById("m-gpu-util").textContent = `${Math.round(g.util_gpu)}% (mem ${Math.round(g.util_mem)}%)`;
+    document.getElementById("b-gpu-util").style.width = `${Math.min(100, g.util_gpu)}%`;
+    const vramPct = (100 * g.mem_used_mib) / Math.max(1, g.mem_total_mib);
+    document.getElementById("m-vram").textContent = `${Math.round(g.mem_used_mib)} / ${Math.round(g.mem_total_mib)} MiB (${vramPct.toFixed(1)}%)`;
+    document.getElementById("b-vram").style.width = `${Math.min(100, vramPct)}%`;
+    document.getElementById("m-power").textContent = `${g.power_w.toFixed(1)}W / ${g.power_limit_w.toFixed(0)}W · ${Math.round(g.temp_c)}°C`;
+    document.getElementById("b-power").style.width = `${Math.min(100, (100 * g.power_w) / Math.max(1, g.power_limit_w))}%`;
+    document.getElementById("m-sys").textContent = `CPU ${data.sys.cpu_pct}% · RAM ${data.sys.ram_used_gb}/${data.sys.ram_total_gb} GB`;
+    document.getElementById("b-cpu").style.width = `${Math.min(100, data.sys.cpu_pct)}%`;
+
+    drawChart("gpu-canvas", [
+      { color: "#10b981", width: 2, pts: data.gpu_history.map((h, i) => [i, h.util]) },
+      { color: "#22d3ee", width: 1.5, pts: data.gpu_history.map((h, i) => [i, h.vram_pct]) },
+    ], v => `${Math.round(v)}%`, true);
+
+    // Active run
+    if (active) {
+      document.getElementById("model-desc").textContent = active.model_desc;
+      const badge = document.getElementById("status-badge");
+      badge.className = `badge ${active.status}`;
+      document.getElementById("status-text").textContent = active.status;
+
+      const cur = active.current;
+      if (cur) {
+        const pct = (100 * cur.step) / Math.max(1, cur.total_steps);
+        document.getElementById("prog-left").textContent = `[${active.version}] ${active.label} · Step ${cur.step.toLocaleString()} / ${cur.total_steps.toLocaleString()} (${pct.toFixed(1)}%)`;
+        document.getElementById("prog-right").textContent = active.status === "completed"
+          ? `Completed in ${fmtTime(active.done_sec || cur.elapsed_s)} · ${cur.sps.toFixed(2)} steps/s`
+          : `Elapsed ${fmtTime(cur.elapsed_s)} · ETA ${fmtTime(active.eta_s)} · ${cur.sps.toFixed(2)} steps/s`;
+        document.getElementById("prog-bar").style.width = `${Math.min(100, pct)}%`;
+
+        document.getElementById("kpi-ema").textContent = cur.ema.toFixed(3);
+        document.getElementById("kpi-loss").textContent = `raw: ${cur.loss.toFixed(3)}`;
+        document.getElementById("kpi-sps").textContent = `${cur.sps.toFixed(2)} /s`;
+        document.getElementById("kpi-batch").textContent = `w=${cur.w} · bs=${cur.bs}`;
+        document.getElementById("kpi-lr").textContent = cur.lr.toExponential(2);
+      }
+
+      const lastEv = active.evals.length ? active.evals[active.evals.length - 1] : null;
+      if (lastEv) {
+        document.getElementById("kpi-real-cer").textContent = lastEv.real_cer != null ? `${lastEv.real_cer.toFixed(2)}%` : "--";
+        document.getElementById("kpi-real-exact").textContent = lastEv.real_exact != null ? `exact: ${lastEv.real_exact.toFixed(1)}% @ ${lastEv.step}` : "synth only";
+        document.getElementById("kpi-synth-cer").textContent = `${lastEv.synth_cer.toFixed(2)}%`;
+        document.getElementById("kpi-synth-exact").textContent = `exact: ${lastEv.synth_exact.toFixed(1)}%`;
+        document.getElementById("sample-step").textContent = `Eval @ step ${lastEv.step}`;
+      }
+      if (active.best_export) {
+        document.getElementById("kpi-best").textContent = `best score: ${active.best_export.score.toFixed(2)}%`;
+      } else if (active.done_cer != null) {
+        document.getElementById("kpi-best").textContent = `best score: ${active.done_cer.toFixed(2)}%`;
+      }
+
+      drawChart("loss-canvas", [
+        { color: "rgba(148,163,184,0.35)", width: 1.2, pts: active.steps.map(s => [s.step, Math.min(s.loss, 12)]) },
+        { color: "#22d3ee", width: 2.3, pts: active.steps.map(s => [s.step, Math.min(s.ema, 12)]) },
+      ], v => v.toFixed(1), true);
+
+      const realPts = active.evals.filter(e => e.real_cer != null).map(e => [e.step, e.real_cer]);
+      const synthPts = active.evals.map(e => [e.step, e.synth_cer]);
+      drawChart("cer-canvas", [
+        { color: "#10b981", width: 2.3, dots: true, pts: realPts },
+        { color: "#a78bfa", width: 2.0, dots: true, pts: synthPts },
+      ], v => `${v.toFixed(1)}%`, true);
+
+      // Samples
+      const sbox = document.getElementById("samples");
+      sbox.innerHTML = active.samples.map(s => `
+        <div class="sample ${s.exact ? 'exact' : ''}">
+          <div class="sample-row"><span class="tag">GT</span><span>${esc(s.gt)}</span></div>
+          <div class="sample-row"><span class="tag">PRED</span><span>${s.exact ? esc(s.pred) : diffPred(s.gt, s.pred)}</span></div>
+        </div>
+      `).join("") || `<div class="sub">No eval samples yet...</div>`;
+
+      // Log tail
+      const lbox = document.getElementById("logbox");
+      const atBottom = lbox.scrollHeight - lbox.scrollTop - lbox.clientHeight < 40;
+      lbox.innerHTML = active.log_tail.map(ln => {
+        if (ln.includes("[EVAL") || ln.includes("[EXPORT]")) return `<div class="ev">${esc(ln)}</div>`;
+        if (ln.includes("step ")) return `<div class="hi">${esc(ln)}</div>`;
+        return `<div>${esc(ln)}</div>`;
+      }).join("");
+      document.getElementById("log-count").textContent = `${active.steps.length} checkpoints`;
+      if (atBottom) lbox.scrollTop = lbox.scrollHeight;
+    }
+
+    // Benchmarks
+    const tbody = document.getElementById("bench-body");
+    tbody.innerHTML = data.benchmarks.map(b => `
+      <tr class="${b.custom ? 'custom' : ''}">
+        <td>${esc(b.version || '')}</td>
+        <td>${esc(b.name)}</td>
+        <td class="num">${b.rec_mb.toFixed(1)} MB</td>
+        <td class="num">${b.parsebench2 != null ? b.parsebench2.toFixed(2)+'%' : '--'}</td>
+        <td class="num">${b.omniparse != null ? b.omniparse.toFixed(2)+'%' : '--'}</td>
+        <td class="num">${b.olmocr != null ? b.olmocr.toFixed(1)+'%' : '--'}</td>
+        <td class="num">${b.throughput_ps != null ? b.throughput_ps.toFixed(2) : '--'}</td>
+      </tr>
+    `).join("");
+  } catch (e) {
+    document.getElementById("status-text").textContent = "OFFLINE";
+  }
+}
+
+document.getElementById("run-select").addEventListener("change", e => {
+  selectedRun = e.target.value;
+  refresh();
+});
+refresh();
+setInterval(refresh, 1500);
+</script>
+</body>
+</html>

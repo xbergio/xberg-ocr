@@ -1,0 +1,21 @@
+[package]
+name = "nebula-ocr-napi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Node.js N-API bindings (@nebula/ocr) for nebula-ocr-core"
+
+[lib]
+crate-type = ["cdylib"]
+
+[features]
+default = ["cuda"]
+cuda = ["nebula-ocr-core/cuda"]
+
+[dependencies]
+napi = { version = "2", features = ["napi9", "serde-json"] }
+napi-derive = "2"
+nebula-ocr-core = { path = "../nebula-ocr-core" }
+
+[build-dependencies]
+napi-build = "2"

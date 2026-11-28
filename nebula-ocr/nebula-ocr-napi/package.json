@@ -1,0 +1,15 @@
+{
+  "name": "@nebula/ocr",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "description": "Commercial-safe in-process OCR N-API module backed by nebula-ocr-core",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "napi": {
+    "name": "nebula-ocr",
+    "triples": {
+      "defaults": false,
+      "additional": ["x86_64-unknown-linux-gnu"]
+    }
+  }
+}

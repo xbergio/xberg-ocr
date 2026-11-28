@@ -1,0 +1,52 @@
+# Build artifacts & caches
+**/target/
+**/__pycache__/
+*.pyc
+*.pyo
+*.so
+*.dylib
+*.dll
+*.node
+*.whl
+*.aborted
+.venv/
+**/.venv/
+node_modules/
+**/node_modules/
+dist/
+bin/
+
+# Upstream clones (reconstructed cleanly via ./scripts/setup_repos.sh + patches/)
+repos/
+
+# Training datasets, benchmark datasets, and benchmark output runs (large / downloadable)
+training/data/
+benchmarks/omniparsebench/
+benchmarks/parsebench/
+benchmarks/olmocr/
+benchmarks/results/
+.cuda-shims/
+.vscode/
+*.tar
+*.tar.gz
+*.parquet
+*.zip
+
+# Non-commercial / offline teacher / legacy scratch models (NEVER ship!)
+models/teacher/
+models/base/
+models/nebula-sota-v1/
+models/ppocrv6/
+models/nebula-nano-rust/
+models/nebula-nano-v2-rust/
+models/nebula-nano-v3-rust-real/
+models/nebula-nano-v4-rust-111k/
+models/nebula-chartmath-v2/
+models/nebula-chart-v2.3/
+models/nebula-ocr-v0/backup_v1_1/
+
+# Logs & temporary scratch files
+experiments/results/
+*.tmp
+*.bak
+.DS_Store

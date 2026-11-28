@@ -1,0 +1,64 @@
+diff --git a/oar-ocr-core/src/domain/adapters/layout_detection_adapter.rs b/oar-ocr-core/src/domain/adapters/layout_detection_adapter.rs
+index cd09dcd..0365fac 100644
+--- a/oar-ocr-core/src/domain/adapters/layout_detection_adapter.rs
++++ b/oar-ocr-core/src/domain/adapters/layout_detection_adapter.rs
+@@ -454,6 +454,14 @@ impl LayoutModelConfig {
+             input_size: Some((800, 800)),
+         }
+     }
++
++    /// Create configuration for NebulaLayout-1C (distilled from PP-DocLayoutV3, 25 classes, 512x512).
++    pub fn nebula_layout_1c() -> Self {
++        let mut cfg = Self::pp_doclayoutv3();
++        cfg.model_name = "nebula-layout-1c".to_string();
++        cfg.input_size = Some((512, 512));
++        cfg
++    }
+ }
+ 
+ /// Enum for different layout detection model types.
+@@ -1601,6 +1609,7 @@ impl PPDocLayoutAdapterBuilder {
+             "PP-DocLayout_plus-L" => LayoutModelConfig::pp_doclayout_plus_l(),
+             "PP-DocLayoutV2" | "PP-DocLayout-V2" => LayoutModelConfig::pp_doclayoutv2(),
+             "PP-DocLayoutV3" | "PP-DocLayout-V3" => LayoutModelConfig::pp_doclayoutv3(),
++            "Nebula-Layout-1C" | "nebula-layout-1c" => LayoutModelConfig::nebula_layout_1c(),
+             "PP-DocBlockLayout" => LayoutModelConfig::pp_docblocklayout(),
+             _ => {
+                 // Default to pp-doclayout-l for unknown variants
+diff --git a/oar-ocr-core/src/predictors/layout_detection.rs b/oar-ocr-core/src/predictors/layout_detection.rs
+index a9de250..72f3f8a 100644
+--- a/oar-ocr-core/src/predictors/layout_detection.rs
++++ b/oar-ocr-core/src/predictors/layout_detection.rs
+@@ -126,6 +126,7 @@ impl LayoutDetectionPredictorBuilder {
+         "pp_doclayout_v2",
+         "pp_doclayoutv3",
+         "pp_doclayout_v3",
++        "nebula_layout_1c",
+     ];
+ 
+     fn get_model_config(model_name: &str) -> OcrResult<crate::domain::adapters::LayoutModelConfig> {
+@@ -152,6 +153,7 @@ impl LayoutDetectionPredictorBuilder {
+             "pp_doclayout_plus_l" => LayoutModelConfig::pp_doclayout_plus_l(),
+             "pp_doclayoutv2" | "pp_doclayout_v2" => LayoutModelConfig::pp_doclayoutv2(),
+             "pp_doclayoutv3" | "pp_doclayout_v3" => LayoutModelConfig::pp_doclayoutv3(),
++            "nebula_layout_1c" => LayoutModelConfig::nebula_layout_1c(),
+             _ => {
+                 return Err(OCRError::ConfigError {
+                     message: format!(
+diff --git a/oar-ocr-core/src/predictors/text_detection.rs b/oar-ocr-core/src/predictors/text_detection.rs
+index e2dcd4a..213d4ba 100644
+--- a/oar-ocr-core/src/predictors/text_detection.rs
++++ b/oar-ocr-core/src/predictors/text_detection.rs
+@@ -91,6 +91,12 @@ impl TextDetectionPredictorBuilder {
+         self
+     }
+ 
++    /// Set the detection resize `limit_side_len` (DBNet scales quadratically with side length).
++    pub fn limit_side_len(mut self, limit: u32) -> Self {
++        self.state.config_mut().limit_side_len = Some(limit);
++        self
++    }
++
+     /// Build the text detection predictor
+     pub fn build(
+         self,

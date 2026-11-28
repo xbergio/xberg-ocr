@@ -1,0 +1,50 @@
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:68: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[nebula-layout-1c] Warm-started weights from /home/ubuntu/nebula-ocr/models/nebula-layout-1c/best_ema.pt
+[nebula-layout-1c] Model params=3,472,090 (~13.89 MB FP32)
+[nebula-layout-1c] Loaded PP-DocLayoutV3 Distill Corpus: train=9432 val=560
+step     1/3000 | w= 512 bs= 32 | loss= 2.9199 (ema= 2.9199) | lr=1.17e-06 | 0.04 steps/s | 25.4s [cls=1.091 giou=0.112 l1=0.030 ord=0.025]
+step   100/3000 | w= 512 bs= 32 | loss= 2.8710 (ema= 2.7929) | lr=1.17e-04 | 1.97 steps/s | 50.7s [cls=1.093 giou=0.100 l1=0.026 ord=0.034]
+step   200/3000 | w= 512 bs= 32 | loss= 2.8151 (ema= 2.8201) | lr=2.33e-04 | 2.60 steps/s | 76.9s [cls=1.059 giou=0.104 l1=0.025 ord=0.032]
+step   300/3000 | w= 512 bs= 32 | loss= 2.7448 (ema= 2.7978) | lr=3.50e-04 | 2.87 steps/s | 104.4s [cls=1.049 giou=0.097 l1=0.024 ord=0.026]
+step   400/3000 | w= 512 bs= 32 | loss= 2.8938 (ema= 2.8276) | lr=3.49e-04 | 3.07 steps/s | 130.2s [cls=1.030 giou=0.126 l1=0.030 ord=0.035]
+step   500/3000 | w= 512 bs= 32 | loss= 2.6953 (ema= 2.8225) | lr=3.45e-04 | 3.20 steps/s | 156.2s [cls=1.038 giou=0.090 l1=0.020 ord=0.036]
+  [EVAL step=500] REAL_CER=43.11% (exact=56.89%) | SYNTH_CER=24.56% (exact=75.44%) | Rec@0.5=72.3% Prec=46.9% TableRec=75.4% ChartRec=98.9% mIoU=0.830
+/home/ubuntu/nebula-ocr/training/train_nebula_layout_1c.py:287: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(
+/home/ubuntu/nebula-ocr/training/train_nebula_layout_1c.py:276: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  num = torch.tensor([self.topk], dtype=torch.int32)
+  [EXPORT] New best (score=31.24%)! Saved /home/ubuntu/nebula-ocr/models/nebula-layout-1c-v2/nebula-layout-1c.onnx (14.27 MB FP32, F1=56.9%, TableRec=75.4%)
+step   600/3000 | w= 512 bs= 32 | loss= 2.6774 (ema= 2.8266) | lr=3.40e-04 | 3.18 steps/s | 188.8s [cls=0.991 giou=0.102 l1=0.023 ord=0.038]
+step   700/3000 | w= 512 bs= 32 | loss= 2.9096 (ema= 2.8386) | lr=3.32e-04 | 3.26 steps/s | 214.6s [cls=1.060 giou=0.121 l1=0.021 ord=0.035]
+step   800/3000 | w= 512 bs= 32 | loss= 2.8916 (ema= 2.8099) | lr=3.22e-04 | 3.33 steps/s | 240.5s [cls=1.025 giou=0.123 l1=0.029 ord=0.044]
+step   900/3000 | w= 512 bs= 32 | loss= 2.7456 (ema= 2.8007) | lr=3.10e-04 | 3.36 steps/s | 267.8s [cls=1.029 giou=0.102 l1=0.027 ord=0.031]
+step  1000/3000 | w= 512 bs= 32 | loss= 2.8637 (ema= 2.7831) | lr=2.96e-04 | 3.41 steps/s | 293.6s [cls=1.083 giou=0.104 l1=0.026 ord=0.030]
+  [EVAL step=1000] REAL_CER=43.07% (exact=56.93%) | SYNTH_CER=27.63% (exact=72.37%) | Rec@0.5=71.4% Prec=47.4% TableRec=72.4% ChartRec=98.9% mIoU=0.828
+step  1100/3000 | w= 512 bs= 32 | loss= 2.8065 (ema= 2.7816) | lr=2.81e-04 | 3.42 steps/s | 322.1s [cls=1.066 giou=0.098 l1=0.022 ord=0.040]
+step  1200/3000 | w= 512 bs= 32 | loss= 2.6987 (ema= 2.7199) | lr=2.64e-04 | 3.44 steps/s | 349.2s [cls=0.995 giou=0.105 l1=0.025 ord=0.035]
+step  1300/3000 | w= 512 bs= 32 | loss= 2.8260 (ema= 2.7998) | lr=2.46e-04 | 3.46 steps/s | 375.2s [cls=1.041 giou=0.108 l1=0.027 ord=0.041]
+step  1400/3000 | w= 512 bs= 32 | loss= 2.8167 (ema= 2.7498) | lr=2.28e-04 | 3.49 steps/s | 401.1s [cls=1.082 giou=0.092 l1=0.025 ord=0.042]
+step  1500/3000 | w= 512 bs= 32 | loss= 2.8582 (ema= 2.7524) | lr=2.08e-04 | 3.50 steps/s | 428.3s [cls=1.053 giou=0.113 l1=0.028 ord=0.031]
+  [EVAL step=1500] REAL_CER=42.50% (exact=57.50%) | SYNTH_CER=26.32% (exact=73.68%) | Rec@0.5=73.0% Prec=47.4% TableRec=73.7% ChartRec=96.8% mIoU=0.826
+step  1600/3000 | w= 512 bs= 32 | loss= 2.8190 (ema= 2.7489) | lr=1.88e-04 | 3.50 steps/s | 457.1s [cls=1.051 giou=0.104 l1=0.027 ord=0.038]
+step  1700/3000 | w= 512 bs= 32 | loss= 2.6089 (ema= 2.6975) | lr=1.69e-04 | 3.52 steps/s | 483.0s [cls=0.989 giou=0.095 l1=0.021 ord=0.028]
+step  1800/3000 | w= 512 bs= 32 | loss= 2.6684 (ema= 2.7197) | lr=1.49e-04 | 3.53 steps/s | 510.2s [cls=1.059 giou=0.082 l1=0.019 ord=0.028]
+step  1900/3000 | w= 512 bs= 32 | loss= 2.7130 (ema= 2.6981) | lr=1.29e-04 | 3.55 steps/s | 536.0s [cls=1.024 giou=0.096 l1=0.026 ord=0.036]
+step  2000/3000 | w= 512 bs= 32 | loss= 2.5483 (ema= 2.7118) | lr=1.11e-04 | 3.56 steps/s | 562.3s [cls=0.991 giou=0.086 l1=0.020 ord=0.023]
+  [EVAL step=2000] REAL_CER=41.62% (exact=58.38%) | SYNTH_CER=26.75% (exact=73.25%) | Rec@0.5=72.3% Prec=49.0% TableRec=73.2% ChartRec=97.9% mIoU=0.827
+  [EXPORT] New best (score=31.23%)! Saved /home/ubuntu/nebula-ocr/models/nebula-layout-1c-v2/nebula-layout-1c.onnx (14.27 MB FP32, F1=58.4%, TableRec=73.2%)
+step  2100/3000 | w= 512 bs= 32 | loss= 2.7803 (ema= 2.7293) | lr=9.28e-05 | 3.53 steps/s | 594.1s [cls=1.066 giou=0.095 l1=0.024 ord=0.034]
+step  2200/3000 | w= 512 bs= 32 | loss= 2.5734 (ema= 2.6655) | lr=7.61e-05 | 3.55 steps/s | 620.0s [cls=1.012 giou=0.083 l1=0.017 ord=0.024]
+step  2300/3000 | w= 512 bs= 32 | loss= 2.6038 (ema= 2.6930) | lr=6.08e-05 | 3.56 steps/s | 645.9s [cls=0.993 giou=0.093 l1=0.020 ord=0.030]
+step  2400/3000 | w= 512 bs= 32 | loss= 2.6154 (ema= 2.6623) | lr=4.71e-05 | 3.57 steps/s | 673.1s [cls=0.968 giou=0.104 l1=0.022 ord=0.025]
+step  2500/3000 | w= 512 bs= 32 | loss= 2.6769 (ema= 2.6821) | lr=3.52e-05 | 3.58 steps/s | 698.8s [cls=1.011 giou=0.100 l1=0.021 ord=0.026]
+  [EVAL step=2500] REAL_CER=41.21% (exact=58.79%) | SYNTH_CER=27.63% (exact=72.37%) | Rec@0.5=72.4% Prec=49.5% TableRec=72.4% ChartRec=98.9% mIoU=0.828
+  [EXPORT] New best (score=31.11%)! Saved /home/ubuntu/nebula-ocr/models/nebula-layout-1c-v2/nebula-layout-1c.onnx (14.27 MB FP32, F1=58.8%, TableRec=72.4%)
+step  2600/3000 | w= 512 bs= 32 | loss= 2.7814 (ema= 2.6729) | lr=2.52e-05 | 3.57 steps/s | 728.5s [cls=1.070 giou=0.097 l1=0.023 ord=0.024]
+step  2700/3000 | w= 512 bs= 32 | loss= 2.6651 (ema= 2.6651) | lr=1.73e-05 | 3.57 steps/s | 756.4s [cls=1.011 giou=0.097 l1=0.025 ord=0.023]
+step  2800/3000 | w= 512 bs= 32 | loss= 2.6117 (ema= 2.6779) | lr=1.16e-05 | 3.58 steps/s | 782.6s [cls=1.026 giou=0.083 l1=0.019 ord=0.028]
+step  2900/3000 | w= 512 bs= 32 | loss= 2.5374 (ema= 2.6210) | lr=8.16e-06 | 3.59 steps/s | 808.3s [cls=0.961 giou=0.096 l1=0.018 ord=0.021]
+step  3000/3000 | w= 512 bs= 32 | loss= 2.7225 (ema= 2.7018) | lr=7.00e-06 | 3.59 steps/s | 835.3s [cls=1.036 giou=0.098 l1=0.024 ord=0.026]
+  [EVAL step=3000] REAL_CER=41.52% (exact=58.48%) | SYNTH_CER=27.19% (exact=72.81%) | Rec@0.5=72.4% Prec=49.0% TableRec=72.8% ChartRec=97.9% mIoU=0.826
+[nebula-layout-1c] DONE in 838.2s | best_score=31.11% | out=/home/ubuntu/nebula-ocr/models/nebula-layout-1c-v2

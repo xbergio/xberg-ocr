@@ -1,0 +1,571 @@
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:68: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[shard] Loaded  48032 real crops from docmatix_clean_train.bin
+[shard] Loaded  11717 real crops from cordv2_clean_train.bin
+[shard] Loaded  19151 real crops from olmocr_archival_train.bin
+[shard] Loaded   1071 real crops from clean_commercial_val.bin
+[nebula-train] Warm-started NebulaRecTurbo from /home/ubuntu/nebula-ocr/models/nebula-hyperturbo-1c/best_ema.pt
+[nebula-train] Initialized NebulaRecTurbo v1.1 (RepDW+SE+W/4+1x7+2L LightSVTR d=160 + TrainOnly-AuxDec + TeacherKL, params=676,394, ~2.71 MB FP32, Triton+BF16+SDPA+bs=256) on CUDA(0)
+step     1/12000 | w= 320 bs=256 | loss= 0.0156 (ema= 0.0156) | lr=2.67e-06 | 0.09 steps/s | 11.0s
+step    50/12000 | w= 480 bs=256 | loss= 0.0221 (ema= 0.0212) | lr=1.33e-04 | 0.97 steps/s | 51.8s
+step   100/12000 | w= 240 bs=256 | loss= 0.0106 (ema= 0.0206) | lr=2.67e-04 | 1.74 steps/s | 57.6s
+step   150/12000 | w= 960 bs=128 | loss= 0.0263 (ema= 0.0190) | lr=4.00e-04 | 2.37 steps/s | 63.3s
+step   200/12000 | w= 480 bs=256 | loss= 0.0170 (ema= 0.0250) | lr=5.33e-04 | 2.90 steps/s | 69.0s
+step   250/12000 | w=1280 bs= 85 | loss= 0.0257 (ema= 0.0320) | lr=6.67e-04 | 3.34 steps/s | 74.8s
+step   300/12000 | w= 640 bs=170 | loss= 0.0216 (ema= 0.0264) | lr=8.00e-04 | 3.72 steps/s | 80.7s
+step   350/12000 | w= 480 bs=256 | loss= 0.0288 (ema= 0.0318) | lr=8.00e-04 | 4.05 steps/s | 86.5s
+step   400/12000 | w= 240 bs=256 | loss= 0.0468 (ema= 0.0312) | lr=8.00e-04 | 4.33 steps/s | 92.3s
+step   450/12000 | w= 960 bs=128 | loss= 0.0415 (ema= 0.0321) | lr=8.00e-04 | 4.59 steps/s | 98.1s
+step   500/12000 | w= 480 bs=256 | loss= 0.0360 (ema= 0.0346) | lr=7.99e-04 | 4.81 steps/s | 103.9s
+  [EVAL step=500] REAL_CER=1.77% (exact=87.71%) | SYNTH_CER=0.07% (exact=97.92%)
+    GT  : TOTAL BAYAR. 31,900
+    PRED: TOTAL BAYAR 31,900
+    GT  : TOTAL 498,608
+    PRED: TOTAL 498,608
+    GT  : TWIST ORANGE CHOCO DONUT
+    PRED: TWIST ORANGE CHOCO DONUT
+    GT  : Seaweed Chicken
+    PRED: Seaweed Chicken
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+/home/ubuntu/nebula-ocr/training/train_nebula_turbo.py:301: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(
+  [EXPORT] New best (score=1.35%)! Saved /home/ubuntu/nebula-ocr/models/nebula-hyperturbo-1c-v1.2/nebula_nano_rec.onnx (2.70 MB FP32, RepDW fused, AuxDec dropped)
+step   550/12000 | w=1280 bs= 85 | loss= 0.0163 (ema= 0.0297) | lr=7.99e-04 | 4.86 steps/s | 113.1s
+step   600/12000 | w= 640 bs=170 | loss= 0.0224 (ema= 0.0301) | lr=7.99e-04 | 5.05 steps/s | 118.9s
+step   650/12000 | w= 480 bs=256 | loss= 0.0180 (ema= 0.0273) | lr=7.98e-04 | 5.21 steps/s | 124.7s
+step   700/12000 | w= 240 bs=256 | loss= 0.0462 (ema= 0.0254) | lr=7.98e-04 | 5.36 steps/s | 130.5s
+step   750/12000 | w= 960 bs=128 | loss= 0.0698 (ema= 0.0333) | lr=7.97e-04 | 5.50 steps/s | 136.3s
+step   800/12000 | w= 480 bs=256 | loss= 0.0317 (ema= 0.0350) | lr=7.96e-04 | 5.63 steps/s | 142.1s
+step   850/12000 | w=1280 bs= 85 | loss= 0.0135 (ema= 0.0288) | lr=7.96e-04 | 5.74 steps/s | 148.0s
+step   900/12000 | w= 640 bs=170 | loss= 0.0216 (ema= 0.0288) | lr=7.95e-04 | 5.85 steps/s | 153.8s
+step   950/12000 | w= 480 bs=256 | loss= 0.0318 (ema= 0.0285) | lr=7.94e-04 | 5.95 steps/s | 159.7s
+step  1000/12000 | w= 240 bs=256 | loss= 0.0263 (ema= 0.0236) | lr=7.93e-04 | 6.04 steps/s | 165.5s
+  [EVAL step=1000] REAL_CER=1.76% (exact=87.50%) | SYNTH_CER=0.05% (exact=98.44%)
+    GT  : TOTAL BAYAR. 31,900
+    PRED: TOTAL BAYAR 31,900
+    GT  : TOTAL 498,608
+    PRED: TOTAL 498,608
+    GT  : TWIST ORANGE CHOCO DONUT
+    PRED: TWIST ORANGE CHOCO DONUT
+    GT  : Seaweed Chicken
+    PRED: Seaweed Chicken
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+  [EXPORT] New best (score=1.34%)! Saved /home/ubuntu/nebula-ocr/models/nebula-hyperturbo-1c-v1.2/nebula_nano_rec.onnx (2.70 MB FP32, RepDW fused, AuxDec dropped)
+step  1050/12000 | w= 960 bs=128 | loss= 0.0152 (ema= 0.0231) | lr=7.92e-04 | 6.11 steps/s | 172.0s
+step  1100/12000 | w= 480 bs=256 | loss= 0.0236 (ema= 0.0325) | lr=7.91e-04 | 6.19 steps/s | 177.8s
+step  1150/12000 | w=1280 bs= 85 | loss= 0.0551 (ema= 0.0276) | lr=7.90e-04 | 6.26 steps/s | 183.6s
+step  1200/12000 | w= 640 bs=170 | loss= 0.0308 (ema= 0.0252) | lr=7.89e-04 | 6.34 steps/s | 189.4s
+step  1250/12000 | w= 480 bs=256 | loss= 0.0225 (ema= 0.0244) | lr=7.87e-04 | 6.40 steps/s | 195.2s
+step  1300/12000 | w= 240 bs=256 | loss= 0.0357 (ema= 0.0292) | lr=7.86e-04 | 6.47 steps/s | 201.1s
+step  1350/12000 | w= 960 bs=128 | loss= 0.0245 (ema= 0.0263) | lr=7.84e-04 | 6.53 steps/s | 206.8s
+step  1400/12000 | w= 480 bs=256 | loss= 0.0259 (ema= 0.0284) | lr=7.83e-04 | 6.58 steps/s | 212.6s
+step  1450/12000 | w=1280 bs= 85 | loss= 0.0190 (ema= 0.0328) | lr=7.81e-04 | 6.64 steps/s | 218.5s
+step  1500/12000 | w= 640 bs=170 | loss= 0.0109 (ema= 0.0284) | lr=7.80e-04 | 6.69 steps/s | 224.2s
+  [EVAL step=1500] REAL_CER=1.76% (exact=87.50%) | SYNTH_CER=0.05% (exact=98.44%)
+    GT  : TOTAL BAYAR. 31,900
+    PRED: TOTAL BAYAR 31,900
+    GT  : TOTAL 498,608
+    PRED: TOTAIL 498,608
+    GT  : TWIST ORANGE CHOCO DONUT
+    PRED: TWIST ORANGE CHOCO DONUT
+    GT  : Seaweed Chicken
+    PRED: Seaweed Chicken
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+  [EXPORT] New best (score=1.33%)! Saved /home/ubuntu/nebula-ocr/models/nebula-hyperturbo-1c-v1.2/nebula_nano_rec.onnx (2.70 MB FP32, RepDW fused, AuxDec dropped)
+step  1550/12000 | w= 480 bs=256 | loss= 0.0164 (ema= 0.0270) | lr=7.78e-04 | 6.72 steps/s | 230.8s
+step  1600/12000 | w= 240 bs=256 | loss= 0.0368 (ema= 0.0275) | lr=7.76e-04 | 6.76 steps/s | 236.6s
+step  1650/12000 | w= 960 bs=128 | loss= 0.0215 (ema= 0.0252) | lr=7.74e-04 | 6.81 steps/s | 242.4s
+step  1700/12000 | w= 480 bs=256 | loss= 0.0195 (ema= 0.0293) | lr=7.72e-04 | 6.85 steps/s | 248.2s
+step  1750/12000 | w=1280 bs= 85 | loss= 0.0132 (ema= 0.0326) | lr=7.70e-04 | 6.89 steps/s | 254.0s
+step  1800/12000 | w= 640 bs=170 | loss= 0.0235 (ema= 0.0267) | lr=7.68e-04 | 6.93 steps/s | 259.9s
+step  1850/12000 | w= 480 bs=256 | loss= 0.0355 (ema= 0.0276) | lr=7.66e-04 | 6.96 steps/s | 265.7s
+step  1900/12000 | w= 240 bs=256 | loss= 0.0242 (ema= 0.0225) | lr=7.64e-04 | 7.00 steps/s | 271.6s
+step  1950/12000 | w= 960 bs=128 | loss= 0.0180 (ema= 0.0255) | lr=7.62e-04 | 7.03 steps/s | 277.4s
+step  2000/12000 | w= 480 bs=256 | loss= 0.0153 (ema= 0.0258) | lr=7.60e-04 | 7.06 steps/s | 283.2s
+  [EVAL step=2000] REAL_CER=1.68% (exact=88.12%) | SYNTH_CER=0.07% (exact=98.44%)
+    GT  : TOTAL BAYAR. 31,900
+    PRED: TOTAL BAYAR 31,900
+    GT  : TOTAL 498,608
+    PRED: TOTALL 498,608
+    GT  : TWIST ORANGE CHOCO DONUT
+    PRED: TWIST ORANGE CHOCO DONUT
+    GT  : Seaweed Chicken
+    PRED: Seaweed Chicken
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+  [EXPORT] New best (score=1.28%)! Saved /home/ubuntu/nebula-ocr/models/nebula-hyperturbo-1c-v1.2/nebula_nano_rec.onnx (2.70 MB FP32, RepDW fused, AuxDec dropped)
+step  2050/12000 | w=1280 bs= 85 | loss= 0.0152 (ema= 0.0296) | lr=7.57e-04 | 7.07 steps/s | 289.8s
+step  2100/12000 | w= 640 bs=170 | loss= 0.0206 (ema= 0.0283) | lr=7.55e-04 | 7.10 steps/s | 295.6s
+step  2150/12000 | w= 480 bs=256 | loss= 0.0198 (ema= 0.0264) | lr=7.52e-04 | 7.13 steps/s | 301.5s
+step  2200/12000 | w= 240 bs=256 | loss= 0.0464 (ema= 0.0311) | lr=7.50e-04 | 7.16 steps/s | 307.4s
+step  2250/12000 | w= 960 bs=128 | loss= 0.0229 (ema= 0.0294) | lr=7.47e-04 | 7.18 steps/s | 313.2s
+step  2300/12000 | w= 480 bs=256 | loss= 0.0188 (ema= 0.0290) | lr=7.44e-04 | 7.21 steps/s | 319.1s
+step  2350/12000 | w=1280 bs= 85 | loss= 0.0276 (ema= 0.0246) | lr=7.42e-04 | 7.23 steps/s | 324.9s
+step  2400/12000 | w= 640 bs=170 | loss= 0.0273 (ema= 0.0262) | lr=7.39e-04 | 7.26 steps/s | 330.8s
+step  2450/12000 | w= 480 bs=256 | loss= 0.0230 (ema= 0.0273) | lr=7.36e-04 | 7.28 steps/s | 336.7s
+step  2500/12000 | w= 240 bs=256 | loss= 0.0247 (ema= 0.0237) | lr=7.33e-04 | 7.30 steps/s | 342.5s
+  [EVAL step=2500] REAL_CER=1.74% (exact=87.71%) | SYNTH_CER=0.17% (exact=96.35%)
+    GT  : TOTAL BAYAR. 31,900
+    PRED: TOTAL BAYAR 31,900
+    GT  : TOTAL 498,608
+    PRED: TOTAL 498,608
+    GT  : TWIST ORANGE CHOCO DONUT
+    PRED: TWIST ORANGE CHOCO DONUT
+    GT  : Seaweed Chicken
+    PRED: Seaweed Chicken
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+step  2550/12000 | w= 960 bs=128 | loss= 0.0336 (ema= 0.0239) | lr=7.30e-04 | 7.31 steps/s | 348.9s
+step  2600/12000 | w= 480 bs=256 | loss= 0.0147 (ema= 0.0242) | lr=7.27e-04 | 7.33 steps/s | 354.8s
+step  2650/12000 | w=1280 bs= 85 | loss= 0.0084 (ema= 0.0302) | lr=7.24e-04 | 7.35 steps/s | 360.6s
+step  2700/12000 | w= 640 bs=170 | loss= 0.0152 (ema= 0.0243) | lr=7.21e-04 | 7.37 steps/s | 366.4s
+step  2750/12000 | w= 480 bs=256 | loss= 0.0375 (ema= 0.0231) | lr=7.17e-04 | 7.39 steps/s | 372.2s
+step  2800/12000 | w= 240 bs=256 | loss= 0.0466 (ema= 0.0256) | lr=7.14e-04 | 7.41 steps/s | 378.1s
+step  2850/12000 | w= 960 bs=128 | loss= 0.0495 (ema= 0.0269) | lr=7.11e-04 | 7.42 steps/s | 383.9s
+step  2900/12000 | w= 480 bs=256 | loss= 0.0132 (ema= 0.0279) | lr=7.07e-04 | 7.44 steps/s | 389.7s
+step  2950/12000 | w=1280 bs= 85 | loss= 0.0126 (ema= 0.0302) | lr=7.04e-04 | 7.46 steps/s | 395.5s
+step  3000/12000 | w= 640 bs=170 | loss= 0.0284 (ema= 0.0298) | lr=7.00e-04 | 7.48 steps/s | 401.3s
+  [EVAL step=3000] REAL_CER=1.84% (exact=86.25%) | SYNTH_CER=0.04% (exact=97.92%)
+    GT  : TOTAL BAYAR. 31,900
+    PRED: TOTAL BAYAR 31,900
+    GT  : TOTAL 498,608
+    PRED: TOTAL 498,608
+    GT  : TWIST ORANGE CHOCO DONUT
+    PRED: TWIST ORANGE CHOCO DONUT
+    GT  : Seaweed Chicken
+    PRED: Seaweed Chicken
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+step  3050/12000 | w= 480 bs=256 | loss= 0.0146 (ema= 0.0253) | lr=6.97e-04 | 7.48 steps/s | 407.7s
+step  3100/12000 | w= 240 bs=256 | loss= 0.0270 (ema= 0.0278) | lr=6.93e-04 | 7.50 steps/s | 413.6s
+step  3150/12000 | w= 960 bs=128 | loss= 0.0679 (ema= 0.0344) | lr=6.90e-04 | 7.51 steps/s | 419.3s
+step  3200/12000 | w= 480 bs=256 | loss= 0.0336 (ema= 0.0275) | lr=6.86e-04 | 7.53 steps/s | 425.2s
+step  3250/12000 | w=1280 bs= 85 | loss= 0.0087 (ema= 0.0220) | lr=6.82e-04 | 7.54 steps/s | 431.0s
+step  3300/12000 | w= 640 bs=170 | loss= 0.0167 (ema= 0.0258) | lr=6.78e-04 | 7.55 steps/s | 436.9s
+step  3350/12000 | w= 480 bs=256 | loss= 0.0153 (ema= 0.0229) | lr=6.75e-04 | 7.57 steps/s | 442.7s
+step  3400/12000 | w= 240 bs=256 | loss= 0.0149 (ema= 0.0216) | lr=6.71e-04 | 7.58 steps/s | 448.7s
+step  3450/12000 | w= 960 bs=128 | loss= 0.0176 (ema= 0.0257) | lr=6.67e-04 | 7.59 steps/s | 454.6s
+step  3500/12000 | w= 480 bs=256 | loss= 0.0336 (ema= 0.0301) | lr=6.63e-04 | 7.60 steps/s | 460.4s
+  [EVAL step=3500] REAL_CER=1.68% (exact=87.71%) | SYNTH_CER=0.05% (exact=98.44%)
+    GT  : TOTAL BAYAR. 31,900
+    PRED: TOTAL BAYAR 31,900
+    GT  : TOTAL 498,608
+    PRED: TOTAL 498,608
+    GT  : TWIST ORANGE CHOCO DONUT
+    PRED: TWIST ORANGE CHOCO DONUT
+    GT  : Seaweed Chicken
+    PRED: Seaweed Chicken
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+  [EXPORT] New best (score=1.27%)! Saved /home/ubuntu/nebula-ocr/models/nebula-hyperturbo-1c-v1.2/nebula_nano_rec.onnx (2.70 MB FP32, RepDW fused, AuxDec dropped)
+step  3550/12000 | w=1280 bs= 85 | loss= 0.0232 (ema= 0.0253) | lr=6.59e-04 | 7.60 steps/s | 467.1s
+step  3600/12000 | w= 640 bs=170 | loss= 0.0126 (ema= 0.0249) | lr=6.55e-04 | 7.61 steps/s | 472.9s
+step  3650/12000 | w= 480 bs=256 | loss= 0.0379 (ema= 0.0248) | lr=6.50e-04 | 7.62 steps/s | 478.9s
+step  3700/12000 | w= 240 bs=256 | loss= 0.0313 (ema= 0.0247) | lr=6.46e-04 | 7.63 steps/s | 484.8s
+step  3750/12000 | w= 960 bs=128 | loss= 0.0220 (ema= 0.0268) | lr=6.42e-04 | 7.64 steps/s | 490.6s
+step  3800/12000 | w= 480 bs=256 | loss= 0.0269 (ema= 0.0268) | lr=6.38e-04 | 7.66 steps/s | 496.4s
+step  3850/12000 | w=1280 bs= 85 | loss= 0.0348 (ema= 0.0278) | lr=6.33e-04 | 7.67 steps/s | 502.2s
+step  3900/12000 | w= 640 bs=170 | loss= 0.0107 (ema= 0.0224) | lr=6.29e-04 | 7.68 steps/s | 508.0s
+step  3950/12000 | w= 480 bs=256 | loss= 0.0459 (ema= 0.0246) | lr=6.25e-04 | 7.69 steps/s | 513.9s
+step  4000/12000 | w= 240 bs=256 | loss= 0.0504 (ema= 0.0245) | lr=6.20e-04 | 7.70 steps/s | 519.8s
+  [EVAL step=4000] REAL_CER=1.73% (exact=87.29%) | SYNTH_CER=0.03% (exact=98.44%)
+    GT  : TOTAL BAYAR. 31,900
+    PRED: TOTAL BAYAR 31,900
+    GT  : TOTAL 498,608
+    PRED: TOTAL 498,608
+    GT  : TWIST ORANGE CHOCO DONUT
+    PRED: TWIST ORANGE CHOCO DONUT
+    GT  : Seaweed Chicken
+    PRED: Seaweed Chicken
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+step  4050/12000 | w= 960 bs=128 | loss= 0.0310 (ema= 0.0208) | lr=6.16e-04 | 7.70 steps/s | 526.1s
+step  4100/12000 | w= 480 bs=256 | loss= 0.0266 (ema= 0.0270) | lr=6.11e-04 | 7.71 steps/s | 531.9s
+step  4150/12000 | w=1280 bs= 85 | loss= 0.0328 (ema= 0.0303) | lr=6.07e-04 | 7.72 steps/s | 537.8s
+step  4200/12000 | w= 640 bs=170 | loss= 0.0143 (ema= 0.0235) | lr=6.02e-04 | 7.73 steps/s | 543.6s
+step  4250/12000 | w= 480 bs=256 | loss= 0.0595 (ema= 0.0278) | lr=5.97e-04 | 7.73 steps/s | 549.5s
+step  4300/12000 | w= 240 bs=256 | loss= 0.0554 (ema= 0.0234) | lr=5.93e-04 | 7.74 steps/s | 555.3s
+step  4350/12000 | w= 960 bs=128 | loss= 0.0246 (ema= 0.0192) | lr=5.88e-04 | 7.75 steps/s | 561.2s
+step  4400/12000 | w= 480 bs=256 | loss= 0.0264 (ema= 0.0265) | lr=5.83e-04 | 7.76 steps/s | 567.0s
+step  4450/12000 | w=1280 bs= 85 | loss= 0.0174 (ema= 0.0261) | lr=5.79e-04 | 7.77 steps/s | 572.8s
+step  4500/12000 | w= 640 bs=170 | loss= 0.0194 (ema= 0.0242) | lr=5.74e-04 | 7.78 steps/s | 578.7s
+  [EVAL step=4500] REAL_CER=1.66% (exact=88.12%) | SYNTH_CER=0.03% (exact=98.96%)
+    GT  : TOTAL BAYAR. 31,900
+    PRED: TOTAL BAYAR 31,900
+    GT  : TOTAL 498,608
+    PRED: TOTAL 498,608
+    GT  : TWIST ORANGE CHOCO DONUT
+    PRED: TWIST ORANGE CHOCO DONUT
+    GT  : Seaweed Chicken
+    PRED: Seaweed Chicken
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+  [EXPORT] New best (score=1.25%)! Saved /home/ubuntu/nebula-ocr/models/nebula-hyperturbo-1c-v1.2/nebula_nano_rec.onnx (2.70 MB FP32, RepDW fused, AuxDec dropped)
+step  4550/12000 | w= 480 bs=256 | loss= 0.0183 (ema= 0.0236) | lr=5.69e-04 | 7.77 steps/s | 585.3s
+step  4600/12000 | w= 240 bs=256 | loss= 0.0533 (ema= 0.0234) | lr=5.64e-04 | 7.78 steps/s | 591.3s
+step  4650/12000 | w= 960 bs=128 | loss= 0.0260 (ema= 0.0230) | lr=5.59e-04 | 7.79 steps/s | 597.1s
+step  4700/12000 | w= 480 bs=256 | loss= 0.0209 (ema= 0.0292) | lr=5.54e-04 | 7.79 steps/s | 603.0s
+step  4750/12000 | w=1280 bs= 85 | loss= 0.0143 (ema= 0.0222) | lr=5.49e-04 | 7.80 steps/s | 608.8s
+step  4800/12000 | w= 640 bs=170 | loss= 0.0285 (ema= 0.0293) | lr=5.45e-04 | 7.81 steps/s | 614.7s
+step  4850/12000 | w= 480 bs=256 | loss= 0.0221 (ema= 0.0269) | lr=5.40e-04 | 7.81 steps/s | 620.6s
+step  4900/12000 | w= 240 bs=256 | loss= 0.0443 (ema= 0.0252) | lr=5.35e-04 | 7.82 steps/s | 626.6s
+step  4950/12000 | w= 960 bs=128 | loss= 0.0301 (ema= 0.0244) | lr=5.30e-04 | 7.83 steps/s | 632.4s
+step  5000/12000 | w= 480 bs=256 | loss= 0.0132 (ema= 0.0269) | lr=5.24e-04 | 7.83 steps/s | 638.2s
+  [EVAL step=5000] REAL_CER=1.73% (exact=87.08%) | SYNTH_CER=0.03% (exact=98.96%)
+    GT  : TOTAL BAYAR. 31,900
+    PRED: TOTAL BAYAR 31,900
+    GT  : TOTAL 498,608
+    PRED: TOTAlL 498608
+    GT  : TWIST ORANGE CHOCO DONUT
+    PRED: TWIST ORANGE CHOCO DONUT
+    GT  : Seaweed Chicken
+    PRED: Seaweed Chicken
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+step  5050/12000 | w=1280 bs= 85 | loss= 0.0515 (ema= 0.0269) | lr=5.19e-04 | 7.83 steps/s | 644.6s
+step  5100/12000 | w= 640 bs=170 | loss= 0.0360 (ema= 0.0256) | lr=5.14e-04 | 7.84 steps/s | 650.4s
+step  5150/12000 | w= 480 bs=256 | loss= 0.0111 (ema= 0.0226) | lr=5.09e-04 | 7.85 steps/s | 656.3s
+step  5200/12000 | w= 240 bs=256 | loss= 0.0374 (ema= 0.0224) | lr=5.04e-04 | 7.85 steps/s | 662.3s
+step  5250/12000 | w= 960 bs=128 | loss= 0.0236 (ema= 0.0196) | lr=4.99e-04 | 7.86 steps/s | 668.1s
+step  5300/12000 | w= 480 bs=256 | loss= 0.0262 (ema= 0.0268) | lr=4.94e-04 | 7.86 steps/s | 674.0s
+step  5350/12000 | w=1280 bs= 85 | loss= 0.0273 (ema= 0.0250) | lr=4.89e-04 | 7.87 steps/s | 679.9s
+step  5400/12000 | w= 640 bs=170 | loss= 0.0093 (ema= 0.0197) | lr=4.83e-04 | 7.88 steps/s | 685.7s
+step  5450/12000 | w= 480 bs=256 | loss= 0.0231 (ema= 0.0233) | lr=4.78e-04 | 7.88 steps/s | 691.6s
+step  5500/12000 | w= 240 bs=256 | loss= 0.0160 (ema= 0.0214) | lr=4.73e-04 | 7.89 steps/s | 697.5s
+  [EVAL step=5500] REAL_CER=1.72% (exact=88.33%) | SYNTH_CER=0.04% (exact=97.92%)
+    GT  : TOTAL BAYAR. 31,900
+    PRED: TOTAL BAYAR 31,900
+    GT  : TOTAL 498,608
+    PRED: TOTAL 498,608
+    GT  : TWIST ORANGE CHOCO DONUT
+    PRED: TWIST ORANGE CHOCO DONUT
+    GT  : Seaweed Chicken
+    PRED: Seaweed Chicken
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+step  5550/12000 | w= 960 bs=128 | loss= 0.0193 (ema= 0.0212) | lr=4.68e-04 | 7.88 steps/s | 703.9s
+step  5600/12000 | w= 480 bs=256 | loss= 0.0194 (ema= 0.0239) | lr=4.62e-04 | 7.89 steps/s | 709.8s
+step  5650/12000 | w=1280 bs= 85 | loss= 0.0214 (ema= 0.0250) | lr=4.57e-04 | 7.89 steps/s | 715.7s
+step  5700/12000 | w= 640 bs=170 | loss= 0.0080 (ema= 0.0213) | lr=4.52e-04 | 7.90 steps/s | 721.6s
+step  5750/12000 | w= 480 bs=256 | loss= 0.0110 (ema= 0.0200) | lr=4.47e-04 | 7.90 steps/s | 727.5s
+step  5800/12000 | w= 240 bs=256 | loss= 0.0305 (ema= 0.0221) | lr=4.41e-04 | 7.91 steps/s | 733.4s
+step  5850/12000 | w= 960 bs=128 | loss= 0.0629 (ema= 0.0236) | lr=4.36e-04 | 7.91 steps/s | 739.3s
+step  5900/12000 | w= 480 bs=256 | loss= 0.0149 (ema= 0.0232) | lr=4.31e-04 | 7.92 steps/s | 745.2s
+step  5950/12000 | w=1280 bs= 85 | loss= 0.0529 (ema= 0.0230) | lr=4.25e-04 | 7.92 steps/s | 751.0s
+step  6000/12000 | w= 640 bs=170 | loss= 0.0161 (ema= 0.0229) | lr=4.20e-04 | 7.93 steps/s | 756.9s
+  [EVAL step=6000] REAL_CER=1.75% (exact=87.08%) | SYNTH_CER=0.04% (exact=98.96%)
+    GT  : TOTAL BAYAR. 31,900
+    PRED: TOTAL BAYAR 31,900
+    GT  : TOTAL 498,608
+    PRED: TOTAL 498,608
+    GT  : TWIST ORANGE CHOCO DONUT
+    PRED: TWIST ORANGE CHOCO DONUT
+    GT  : Seaweed Chicken
+    PRED: Seaweed Chicken
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+step  6050/12000 | w= 480 bs=256 | loss= 0.0227 (ema= 0.0216) | lr=4.15e-04 | 7.93 steps/s | 763.3s
+step  6100/12000 | w= 240 bs=256 | loss= 0.0252 (ema= 0.0211) | lr=4.09e-04 | 7.93 steps/s | 769.1s
+step  6150/12000 | w= 960 bs=128 | loss= 0.0175 (ema= 0.0222) | lr=4.04e-04 | 7.94 steps/s | 774.8s
+step  6200/12000 | w= 480 bs=256 | loss= 0.0090 (ema= 0.0238) | lr=3.99e-04 | 7.94 steps/s | 780.7s
+step  6250/12000 | w=1280 bs= 85 | loss= 0.0353 (ema= 0.0195) | lr=3.93e-04 | 7.95 steps/s | 786.6s
+step  6300/12000 | w= 640 bs=170 | loss= 0.0064 (ema= 0.0189) | lr=3.88e-04 | 7.95 steps/s | 792.4s
+step  6350/12000 | w= 480 bs=256 | loss= 0.0123 (ema= 0.0196) | lr=3.83e-04 | 7.95 steps/s | 798.2s
+step  6400/12000 | w= 240 bs=256 | loss= 0.0289 (ema= 0.0202) | lr=3.78e-04 | 7.96 steps/s | 804.1s
+step  6450/12000 | w= 960 bs=128 | loss= 0.0267 (ema= 0.0213) | lr=3.72e-04 | 7.96 steps/s | 809.9s
+step  6500/12000 | w= 480 bs=256 | loss= 0.0237 (ema= 0.0228) | lr=3.67e-04 | 7.97 steps/s | 815.8s
+  [EVAL step=6500] REAL_CER=1.75% (exact=87.08%) | SYNTH_CER=0.03% (exact=98.96%)
+    GT  : TOTAL BAYAR. 31,900
+    PRED: TOTAL BAYAR 31,900
+    GT  : TOTAL 498,608
+    PRED: TOTAL 498,608
+    GT  : TWIST ORANGE CHOCO DONUT
+    PRED: TWIST ORANGE CHOCO DONUT
+    GT  : Seaweed Chicken
+    PRED: Seaweed Chicken
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+step  6550/12000 | w=1280 bs= 85 | loss= 0.0271 (ema= 0.0217) | lr=3.62e-04 | 7.97 steps/s | 822.2s
+step  6600/12000 | w= 640 bs=170 | loss= 0.0058 (ema= 0.0182) | lr=3.56e-04 | 7.97 steps/s | 828.0s
+step  6650/12000 | w= 480 bs=256 | loss= 0.0177 (ema= 0.0186) | lr=3.51e-04 | 7.98 steps/s | 833.8s
+step  6700/12000 | w= 240 bs=256 | loss= 0.0206 (ema= 0.0192) | lr=3.46e-04 | 7.98 steps/s | 839.6s
+step  6750/12000 | w= 960 bs=128 | loss= 0.0238 (ema= 0.0194) | lr=3.41e-04 | 7.98 steps/s | 845.4s
+step  6800/12000 | w= 480 bs=256 | loss= 0.0170 (ema= 0.0194) | lr=3.35e-04 | 7.99 steps/s | 851.1s
+step  6850/12000 | w=1280 bs= 85 | loss= 0.0190 (ema= 0.0268) | lr=3.30e-04 | 7.99 steps/s | 857.0s
+step  6900/12000 | w= 640 bs=170 | loss= 0.0061 (ema= 0.0188) | lr=3.25e-04 | 8.00 steps/s | 862.7s
+step  6950/12000 | w= 480 bs=256 | loss= 0.0174 (ema= 0.0197) | lr=3.20e-04 | 8.00 steps/s | 868.5s
+step  7000/12000 | w= 240 bs=256 | loss= 0.0113 (ema= 0.0197) | lr=3.15e-04 | 8.01 steps/s | 874.3s
+  [EVAL step=7000] REAL_CER=1.62% (exact=88.12%) | SYNTH_CER=0.03% (exact=98.96%)
+    GT  : TOTAL BAYAR. 31,900
+    PRED: TOTAL BAYAR 31,900
+    GT  : TOTAL 498,608
+    PRED: TOTAL 498,608
+    GT  : TWIST ORANGE CHOCO DONUT
+    PRED: TWIST ORANGE CHOCO DONUT
+    GT  : Seaweed Chicken
+    PRED: Seaweed Chicken
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+  [EXPORT] New best (score=1.22%)! Saved /home/ubuntu/nebula-ocr/models/nebula-hyperturbo-1c-v1.2/nebula_nano_rec.onnx (2.70 MB FP32, RepDW fused, AuxDec dropped)
+step  7050/12000 | w= 960 bs=128 | loss= 0.0109 (ema= 0.0198) | lr=3.09e-04 | 8.00 steps/s | 880.8s
+step  7100/12000 | w= 480 bs=256 | loss= 0.0183 (ema= 0.0200) | lr=3.04e-04 | 8.01 steps/s | 886.5s
+step  7150/12000 | w=1280 bs= 85 | loss= 0.0197 (ema= 0.0195) | lr=2.99e-04 | 8.01 steps/s | 892.3s
+step  7200/12000 | w= 640 bs=170 | loss= 0.0094 (ema= 0.0211) | lr=2.94e-04 | 8.02 steps/s | 898.0s
+step  7250/12000 | w= 480 bs=256 | loss= 0.0153 (ema= 0.0179) | lr=2.89e-04 | 8.02 steps/s | 903.8s
+step  7300/12000 | w= 240 bs=256 | loss= 0.0315 (ema= 0.0195) | lr=2.84e-04 | 8.03 steps/s | 909.6s
+step  7350/12000 | w= 960 bs=128 | loss= 0.0163 (ema= 0.0230) | lr=2.79e-04 | 8.03 steps/s | 915.4s
+step  7400/12000 | w= 480 bs=256 | loss= 0.0176 (ema= 0.0190) | lr=2.74e-04 | 8.03 steps/s | 921.2s
+step  7450/12000 | w=1280 bs= 85 | loss= 0.0138 (ema= 0.0166) | lr=2.69e-04 | 8.04 steps/s | 927.0s
+step  7500/12000 | w= 640 bs=170 | loss= 0.0494 (ema= 0.0282) | lr=2.64e-04 | 8.04 steps/s | 932.8s
+  [EVAL step=7500] REAL_CER=1.65% (exact=88.75%) | SYNTH_CER=0.04% (exact=98.44%)
+    GT  : TOTAL BAYAR. 31,900
+    PRED: TOTAL BAYAR 31,900
+    GT  : TOTAL 498,608
+    PRED: TOTAL 498,608
+    GT  : TWIST ORANGE CHOCO DONUT
+    PRED: TWIST ORANGE CHOCO DONUT
+    GT  : Seaweed Chicken
+    PRED: Seaweed Chicken
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+step  7550/12000 | w= 480 bs=256 | loss= 0.0182 (ema= 0.0183) | lr=2.59e-04 | 8.04 steps/s | 939.2s
+step  7600/12000 | w= 240 bs=256 | loss= 0.0216 (ema= 0.0182) | lr=2.54e-04 | 8.04 steps/s | 945.0s
+step  7650/12000 | w= 960 bs=128 | loss= 0.0202 (ema= 0.0217) | lr=2.49e-04 | 8.05 steps/s | 950.8s
+step  7700/12000 | w= 480 bs=256 | loss= 0.0118 (ema= 0.0192) | lr=2.44e-04 | 8.05 steps/s | 956.6s
+step  7750/12000 | w=1280 bs= 85 | loss= 0.0134 (ema= 0.0187) | lr=2.39e-04 | 8.05 steps/s | 962.4s
+step  7800/12000 | w= 640 bs=170 | loss= 0.0086 (ema= 0.0193) | lr=2.34e-04 | 8.06 steps/s | 968.2s
+step  7850/12000 | w= 480 bs=256 | loss= 0.0136 (ema= 0.0230) | lr=2.30e-04 | 8.06 steps/s | 974.1s
+step  7900/12000 | w= 240 bs=256 | loss= 0.0232 (ema= 0.0171) | lr=2.25e-04 | 8.06 steps/s | 979.9s
+step  7950/12000 | w= 960 bs=128 | loss= 0.0208 (ema= 0.0202) | lr=2.20e-04 | 8.07 steps/s | 985.7s
+step  8000/12000 | w= 480 bs=256 | loss= 0.0143 (ema= 0.0241) | lr=2.15e-04 | 8.07 steps/s | 991.6s
+  [EVAL step=8000] REAL_CER=1.68% (exact=87.71%) | SYNTH_CER=0.03% (exact=98.96%)
+    GT  : TOTAL BAYAR. 31,900
+    PRED: TOTAL BAYAR 31,900
+    GT  : TOTAL 498,608
+    PRED: TOTAL 498,608
+    GT  : TWIST ORANGE CHOCO DONUT
+    PRED: TWIST ORANGE CHOCO DONUT
+    GT  : Seaweed Chicken
+    PRED: Seaweed Chicken
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+step  8050/12000 | w=1280 bs= 85 | loss= 0.0080 (ema= 0.0157) | lr=2.11e-04 | 8.07 steps/s | 998.0s
+step  8100/12000 | w= 640 bs=170 | loss= 0.0058 (ema= 0.0203) | lr=2.06e-04 | 8.07 steps/s | 1004.0s
+step  8150/12000 | w= 480 bs=256 | loss= 0.0089 (ema= 0.0205) | lr=2.02e-04 | 8.07 steps/s | 1009.9s
+step  8200/12000 | w= 240 bs=256 | loss= 0.0131 (ema= 0.0201) | lr=1.97e-04 | 8.07 steps/s | 1015.8s
+step  8250/12000 | w= 960 bs=128 | loss= 0.0237 (ema= 0.0198) | lr=1.92e-04 | 8.08 steps/s | 1021.7s
+step  8300/12000 | w= 480 bs=256 | loss= 0.0232 (ema= 0.0198) | lr=1.88e-04 | 8.08 steps/s | 1027.5s
+step  8350/12000 | w=1280 bs= 85 | loss= 0.0145 (ema= 0.0169) | lr=1.84e-04 | 8.08 steps/s | 1033.4s
+step  8400/12000 | w= 640 bs=170 | loss= 0.0040 (ema= 0.0165) | lr=1.79e-04 | 8.08 steps/s | 1039.3s
+step  8450/12000 | w= 480 bs=256 | loss= 0.0181 (ema= 0.0189) | lr=1.75e-04 | 8.09 steps/s | 1045.1s
+step  8500/12000 | w= 240 bs=256 | loss= 0.0103 (ema= 0.0143) | lr=1.70e-04 | 8.09 steps/s | 1051.0s
+  [EVAL step=8500] REAL_CER=1.62% (exact=87.92%) | SYNTH_CER=0.03% (exact=98.96%)
+    GT  : TOTAL BAYAR. 31,900
+    PRED: TOTAL BAYAR 31,900
+    GT  : TOTAL 498,608
+    PRED: TOTAL 498,608
+    GT  : TWIST ORANGE CHOCO DONUT
+    PRED: TWIST ORANGE CHOCO DONUT
+    GT  : Seaweed Chicken
+    PRED: Seaweed Chicken
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+step  8550/12000 | w= 960 bs=128 | loss= 0.0224 (ema= 0.0179) | lr=1.66e-04 | 8.09 steps/s | 1057.4s
+step  8600/12000 | w= 480 bs=256 | loss= 0.0068 (ema= 0.0201) | lr=1.62e-04 | 8.09 steps/s | 1063.2s
+step  8650/12000 | w=1280 bs= 85 | loss= 0.0203 (ema= 0.0205) | lr=1.58e-04 | 8.09 steps/s | 1069.0s
+step  8700/12000 | w= 640 bs=170 | loss= 0.0104 (ema= 0.0178) | lr=1.54e-04 | 8.09 steps/s | 1074.8s
+step  8750/12000 | w= 480 bs=256 | loss= 0.0062 (ema= 0.0151) | lr=1.50e-04 | 8.10 steps/s | 1080.7s
+step  8800/12000 | w= 240 bs=256 | loss= 0.0100 (ema= 0.0163) | lr=1.45e-04 | 8.10 steps/s | 1086.6s
+step  8850/12000 | w= 960 bs=128 | loss= 0.0475 (ema= 0.0177) | lr=1.41e-04 | 8.10 steps/s | 1092.3s
+step  8900/12000 | w= 480 bs=256 | loss= 0.0079 (ema= 0.0215) | lr=1.38e-04 | 8.10 steps/s | 1098.2s
+step  8950/12000 | w=1280 bs= 85 | loss= 0.0116 (ema= 0.0174) | lr=1.34e-04 | 8.11 steps/s | 1104.1s
+step  9000/12000 | w= 640 bs=170 | loss= 0.0070 (ema= 0.0176) | lr=1.30e-04 | 8.11 steps/s | 1109.9s
+  [EVAL step=9000] REAL_CER=1.67% (exact=87.92%) | SYNTH_CER=0.03% (exact=98.96%)
+    GT  : TOTAL BAYAR. 31,900
+    PRED: TOTAL BAYAR 31,900
+    GT  : TOTAL 498,608
+    PRED: TOTAL 498,608
+    GT  : TWIST ORANGE CHOCO DONUT
+    PRED: TWIST ORANGE CHOCO DONUT
+    GT  : Seaweed Chicken
+    PRED: Seaweed Chicken
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+step  9050/12000 | w= 480 bs=256 | loss= 0.0344 (ema= 0.0187) | lr=1.26e-04 | 8.11 steps/s | 1116.3s
+step  9100/12000 | w= 240 bs=256 | loss= 0.0733 (ema= 0.0204) | lr=1.22e-04 | 8.11 steps/s | 1122.2s
+step  9150/12000 | w= 960 bs=128 | loss= 0.0188 (ema= 0.0178) | lr=1.18e-04 | 8.11 steps/s | 1128.1s
+step  9200/12000 | w= 480 bs=256 | loss= 0.0071 (ema= 0.0222) | lr=1.15e-04 | 8.11 steps/s | 1134.0s
+step  9250/12000 | w=1280 bs= 85 | loss= 0.0083 (ema= 0.0230) | lr=1.11e-04 | 8.12 steps/s | 1139.8s
+step  9300/12000 | w= 640 bs=170 | loss= 0.0074 (ema= 0.0227) | lr=1.08e-04 | 8.12 steps/s | 1145.7s
+step  9350/12000 | w= 480 bs=256 | loss= 0.0055 (ema= 0.0135) | lr=1.04e-04 | 8.12 steps/s | 1151.6s
+step  9400/12000 | w= 240 bs=256 | loss= 0.0228 (ema= 0.0171) | lr=1.01e-04 | 8.12 steps/s | 1157.5s
+step  9450/12000 | w= 960 bs=128 | loss= 0.0154 (ema= 0.0172) | lr=9.73e-05 | 8.12 steps/s | 1163.4s
+step  9500/12000 | w= 480 bs=256 | loss= 0.0261 (ema= 0.0192) | lr=9.40e-05 | 8.12 steps/s | 1169.3s
+  [EVAL step=9500] REAL_CER=1.62% (exact=88.12%) | SYNTH_CER=0.03% (exact=98.96%)
+    GT  : TOTAL BAYAR. 31,900
+    PRED: TOTAL BAYAR 31,900
+    GT  : TOTAL 498,608
+    PRED: TOTAL 498,608
+    GT  : TWIST ORANGE CHOCO DONUT
+    PRED: TWIST ORANGE CHOCO DONUT
+    GT  : Seaweed Chicken
+    PRED: Seaweed Chicken
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+step  9550/12000 | w=1280 bs= 85 | loss= 0.0059 (ema= 0.0295) | lr=9.07e-05 | 8.12 steps/s | 1175.7s
+step  9600/12000 | w= 640 bs=170 | loss= 0.0082 (ema= 0.0201) | lr=8.75e-05 | 8.12 steps/s | 1181.6s
+step  9650/12000 | w= 480 bs=256 | loss= 0.0150 (ema= 0.0187) | lr=8.43e-05 | 8.13 steps/s | 1187.5s
+step  9700/12000 | w= 240 bs=256 | loss= 0.0613 (ema= 0.0196) | lr=8.12e-05 | 8.13 steps/s | 1193.5s
+step  9750/12000 | w= 960 bs=128 | loss= 0.0253 (ema= 0.0186) | lr=7.82e-05 | 8.13 steps/s | 1199.3s
+step  9800/12000 | w= 480 bs=256 | loss= 0.0221 (ema= 0.0170) | lr=7.52e-05 | 8.13 steps/s | 1205.2s
+step  9850/12000 | w=1280 bs= 85 | loss= 0.0196 (ema= 0.0242) | lr=7.22e-05 | 8.13 steps/s | 1211.1s
+step  9900/12000 | w= 640 bs=170 | loss= 0.0078 (ema= 0.0187) | lr=6.94e-05 | 8.13 steps/s | 1217.0s
+step  9950/12000 | w= 480 bs=256 | loss= 0.0384 (ema= 0.0206) | lr=6.65e-05 | 8.14 steps/s | 1222.9s
+step 10000/12000 | w= 240 bs=256 | loss= 0.0416 (ema= 0.0183) | lr=6.38e-05 | 8.14 steps/s | 1228.9s
+  [EVAL step=10000] REAL_CER=1.67% (exact=87.29%) | SYNTH_CER=0.03% (exact=98.96%)
+    GT  : TOTAL BAYAR. 31,900
+    PRED: TOTAL BAYAR 31,900
+    GT  : TOTAL 498,608
+    PRED: TOTAL 498,608
+    GT  : TWIST ORANGE CHOCO DONUT
+    PRED: TWIST ORANGE CHOCO DONUT
+    GT  : Seaweed Chicken
+    PRED: Seaweed Chicken
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+step 10050/12000 | w= 960 bs=128 | loss= 0.0328 (ema= 0.0175) | lr=6.11e-05 | 8.14 steps/s | 1235.3s
+step 10100/12000 | w= 480 bs=256 | loss= 0.0110 (ema= 0.0183) | lr=5.85e-05 | 8.14 steps/s | 1241.2s
+step 10150/12000 | w=1280 bs= 85 | loss= 0.0114 (ema= 0.0195) | lr=5.59e-05 | 8.14 steps/s | 1247.1s
+step 10200/12000 | w= 640 bs=170 | loss= 0.0049 (ema= 0.0193) | lr=5.34e-05 | 8.14 steps/s | 1253.0s
+step 10250/12000 | w= 480 bs=256 | loss= 0.0234 (ema= 0.0193) | lr=5.10e-05 | 8.14 steps/s | 1258.9s
+step 10300/12000 | w= 240 bs=256 | loss= 0.0464 (ema= 0.0198) | lr=4.86e-05 | 8.14 steps/s | 1264.8s
+step 10350/12000 | w= 960 bs=128 | loss= 0.0306 (ema= 0.0160) | lr=4.63e-05 | 8.15 steps/s | 1270.6s
+step 10400/12000 | w= 480 bs=256 | loss= 0.0179 (ema= 0.0168) | lr=4.40e-05 | 8.15 steps/s | 1276.5s
+step 10450/12000 | w=1280 bs= 85 | loss= 0.0336 (ema= 0.0169) | lr=4.18e-05 | 8.15 steps/s | 1282.4s
+step 10500/12000 | w= 640 bs=170 | loss= 0.0097 (ema= 0.0172) | lr=3.97e-05 | 8.15 steps/s | 1288.2s
+  [EVAL step=10500] REAL_CER=1.72% (exact=87.29%) | SYNTH_CER=0.02% (exact=98.96%)
+    GT  : TOTAL BAYAR. 31,900
+    PRED: TOTAL BAYAR 31,900
+    GT  : TOTAL 498,608
+    PRED: TOTAL 498,608
+    GT  : TWIST ORANGE CHOCO DONUT
+    PRED: TWIST ORANGE CHOCO DONUT
+    GT  : Seaweed Chicken
+    PRED: Seaweed Chicken
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+step 10550/12000 | w= 480 bs=256 | loss= 0.0082 (ema= 0.0188) | lr=3.77e-05 | 8.15 steps/s | 1294.7s
+step 10600/12000 | w= 240 bs=256 | loss= 0.0119 (ema= 0.0195) | lr=3.57e-05 | 8.15 steps/s | 1300.6s
+step 10650/12000 | w= 960 bs=128 | loss= 0.0220 (ema= 0.0203) | lr=3.38e-05 | 8.15 steps/s | 1306.4s
+step 10700/12000 | w= 480 bs=256 | loss= 0.0080 (ema= 0.0172) | lr=3.19e-05 | 8.15 steps/s | 1312.3s
+step 10750/12000 | w=1280 bs= 85 | loss= 0.0148 (ema= 0.0188) | lr=3.01e-05 | 8.15 steps/s | 1318.2s
+step 10800/12000 | w= 640 bs=170 | loss= 0.0082 (ema= 0.0187) | lr=2.84e-05 | 8.16 steps/s | 1324.1s
+step 10850/12000 | w= 480 bs=256 | loss= 0.0113 (ema= 0.0200) | lr=2.68e-05 | 8.16 steps/s | 1330.0s
+step 10900/12000 | w= 240 bs=256 | loss= 0.0131 (ema= 0.0171) | lr=2.52e-05 | 8.16 steps/s | 1335.9s
+step 10950/12000 | w= 960 bs=128 | loss= 0.0452 (ema= 0.0170) | lr=2.37e-05 | 8.16 steps/s | 1341.8s
+step 11000/12000 | w= 480 bs=256 | loss= 0.0103 (ema= 0.0183) | lr=2.22e-05 | 8.16 steps/s | 1347.7s
+  [EVAL step=11000] REAL_CER=1.72% (exact=87.50%) | SYNTH_CER=0.02% (exact=98.96%)
+    GT  : TOTAL BAYAR. 31,900
+    PRED: TOTAL BAYAR 31,900
+    GT  : TOTAL 498,608
+    PRED: TOTAL 498,608
+    GT  : TWIST ORANGE CHOCO DONUT
+    PRED: TWIST ORANGE CHOCO DONUT
+    GT  : Seaweed Chicken
+    PRED: Seaweed Chicken
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+step 11050/12000 | w=1280 bs= 85 | loss= 0.0166 (ema= 0.0199) | lr=2.08e-05 | 8.16 steps/s | 1354.1s
+step 11100/12000 | w= 640 bs=170 | loss= 0.0058 (ema= 0.0154) | lr=1.95e-05 | 8.16 steps/s | 1359.9s
+step 11150/12000 | w= 480 bs=256 | loss= 0.0121 (ema= 0.0175) | lr=1.83e-05 | 8.16 steps/s | 1365.8s
+step 11200/12000 | w= 240 bs=256 | loss= 0.0145 (ema= 0.0177) | lr=1.71e-05 | 8.16 steps/s | 1371.7s
+step 11250/12000 | w= 960 bs=128 | loss= 0.0208 (ema= 0.0173) | lr=1.60e-05 | 8.17 steps/s | 1377.6s
+step 11300/12000 | w= 480 bs=256 | loss= 0.0148 (ema= 0.0190) | lr=1.50e-05 | 8.17 steps/s | 1383.5s
+step 11350/12000 | w=1280 bs= 85 | loss= 0.0558 (ema= 0.0223) | lr=1.40e-05 | 8.17 steps/s | 1389.3s
+step 11400/12000 | w= 640 bs=170 | loss= 0.0140 (ema= 0.0187) | lr=1.31e-05 | 8.17 steps/s | 1395.1s
+step 11450/12000 | w= 480 bs=256 | loss= 0.0171 (ema= 0.0156) | lr=1.23e-05 | 8.17 steps/s | 1401.0s
+step 11500/12000 | w= 240 bs=256 | loss= 0.0143 (ema= 0.0179) | lr=1.16e-05 | 8.17 steps/s | 1406.8s
+  [EVAL step=11500] REAL_CER=1.69% (exact=87.50%) | SYNTH_CER=0.02% (exact=98.96%)
+    GT  : TOTAL BAYAR. 31,900
+    PRED: TOTAL BAYAR 31,900
+    GT  : TOTAL 498,608
+    PRED: TOTAL 498,608
+    GT  : TWIST ORANGE CHOCO DONUT
+    PRED: TWIST ORANGE CHOCO DONUT
+    GT  : Seaweed Chicken
+    PRED: Seaweed Chicken
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+step 11550/12000 | w= 960 bs=128 | loss= 0.0407 (ema= 0.0174) | lr=1.09e-05 | 8.17 steps/s | 1413.2s
+step 11600/12000 | w= 480 bs=256 | loss= 0.0238 (ema= 0.0195) | lr=1.03e-05 | 8.17 steps/s | 1419.0s
+step 11650/12000 | w=1280 bs= 85 | loss= 0.0128 (ema= 0.0209) | lr=9.76e-06 | 8.18 steps/s | 1424.8s
+step 11700/12000 | w= 640 bs=170 | loss= 0.0079 (ema= 0.0141) | lr=9.29e-06 | 8.18 steps/s | 1430.6s
+step 11750/12000 | w= 480 bs=256 | loss= 0.0089 (ema= 0.0145) | lr=8.90e-06 | 8.18 steps/s | 1436.5s
+step 11800/12000 | w= 240 bs=256 | loss= 0.0198 (ema= 0.0157) | lr=8.58e-06 | 8.18 steps/s | 1442.4s
+step 11850/12000 | w= 960 bs=128 | loss= 0.0256 (ema= 0.0178) | lr=8.33e-06 | 8.18 steps/s | 1448.2s
+step 11900/12000 | w= 480 bs=256 | loss= 0.0114 (ema= 0.0214) | lr=8.15e-06 | 8.18 steps/s | 1454.1s
+step 11950/12000 | w=1280 bs= 85 | loss= 0.0265 (ema= 0.0172) | lr=8.04e-06 | 8.18 steps/s | 1460.0s
+step 12000/12000 | w= 640 bs=170 | loss= 0.0115 (ema= 0.0148) | lr=8.00e-06 | 8.19 steps/s | 1465.8s
+  [EVAL step=12000] REAL_CER=1.68% (exact=87.50%) | SYNTH_CER=0.02% (exact=98.96%)
+    GT  : TOTAL BAYAR. 31,900
+    PRED: TOTAL BAYAR 31,900
+    GT  : TOTAL 498,608
+    PRED: TOTAL 498,608
+    GT  : TWIST ORANGE CHOCO DONUT
+    PRED: TWIST ORANGE CHOCO DONUT
+    GT  : Seaweed Chicken
+    PRED: Seaweed Chicken
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+[nebula-train] DONE in 1466.4s | best_combined_CER=1.22% | raw_onnx=/home/ubuntu/nebula-ocr/models/nebula-hyperturbo-1c-v1.2/nebula_nano_rec.onnx

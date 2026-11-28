@@ -1,0 +1,14 @@
+[build-system]
+requires = ["maturin>=1.8,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "nebula-ocr"
+version = "0.1.0"
+description = "Commercial-safe (Apache-2.0) in-process OCR Python bindings backed by nebula-ocr-core"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+
+[tool.maturin]
+module-name = "nebula_ocr"
+features = ["cuda"]

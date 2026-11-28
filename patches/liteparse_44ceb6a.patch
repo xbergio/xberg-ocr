@@ -1,0 +1,2840 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index cf977a9..0826e35 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -941,6 +941,16 @@ dependencies = [
+  "darling_macro 0.23.0",
+ ]
+ 
++[[package]]
++name = "darling"
++version = "0.24.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ed17f5901b6630b993ca003def43f2f8ef4014fc13b047b57aad617ff32bc2ec"
++dependencies = [
++ "darling_core 0.24.1",
++ "darling_macro 0.24.1",
++]
++
+ [[package]]
+ name = "darling_core"
+ version = "0.20.11"
+@@ -968,6 +978,19 @@ dependencies = [
+  "syn 2.0.119",
+ ]
+ 
++[[package]]
++name = "darling_core"
++version = "0.24.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "6837e2cf7485aaae18f86181d2f0e9a7ed297a025e220aeabf63fdebd3a2ddff"
++dependencies = [
++ "ident_case",
++ "proc-macro2",
++ "quote",
++ "strsim",
++ "syn 3.0.2",
++]
++
+ [[package]]
+ name = "darling_macro"
+ version = "0.20.11"
+@@ -990,6 +1013,17 @@ dependencies = [
+  "syn 2.0.119",
+ ]
+ 
++[[package]]
++name = "darling_macro"
++version = "0.24.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2ac7135c3ef02b2f7833bbeb1be5ba7f966dcde8a87c6b87f65a778d71a02785"
++dependencies = [
++ "darling_core 0.24.1",
++ "quote",
++ "syn 3.0.2",
++]
++
+ [[package]]
+ name = "dary_heap"
+ version = "0.3.9"
+@@ -2223,7 +2257,7 @@ checksum = "92daf443525c4cce67b150400bc2316076100ce0b3686209eb8cf3c31612e6f0"
+ 
+ [[package]]
+ name = "liteparse"
+-version = "2.21.0"
++version = "2.21.2"
+ dependencies = [
+  "axum",
+  "base64 0.22.1",
+@@ -2240,6 +2274,7 @@ dependencies = [
+  "lopdf",
+  "matrixmultiply",
+  "memchr",
++ "nebula-ocr-core",
+  "oar-ocr",
+  "ordered-float",
+  "ort",
+@@ -2266,7 +2301,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "liteparse-napi"
+-version = "2.21.0"
++version = "2.21.2"
+ dependencies = [
+  "image",
+  "liteparse",
+@@ -2282,7 +2317,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "liteparse-pdfium"
+-version = "1.14.0"
++version = "1.15.0"
+ dependencies = [
+  "blake3",
+  "liteparse-pdfium-sys",
+@@ -2290,7 +2325,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "liteparse-pdfium-sys"
+-version = "1.14.0"
++version = "1.15.0"
+ dependencies = [
+  "bindgen",
+  "flate2",
+@@ -2301,7 +2336,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "liteparse-python"
+-version = "2.21.0"
++version = "2.21.2"
+ dependencies = [
+  "anyhow",
+  "clap",
+@@ -2317,7 +2352,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "liteparse-wasm"
+-version = "2.21.0"
++version = "2.21.2"
+ dependencies = [
+  "console_error_panic_hook",
+  "futures-util",
+@@ -2626,10 +2661,19 @@ version = "0.8.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "7edb7f0ff51249dfda9ab96b5823695e15a052dc15074c9dbf3d118afaf2c201"
+ dependencies = [
+- "multiversion-macros",
++ "multiversion-macros 0.8.0",
+  "target-features",
+ ]
+ 
++[[package]]
++name = "multiversion"
++version = "0.9.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "18f07d0ab403c0c662001890da44da2500990d86e15788489cf9a94895f19e4e"
++dependencies = [
++ "multiversion-macros 0.9.2",
++]
++
+ [[package]]
+ name = "multiversion-macros"
+ version = "0.8.0"
+@@ -2642,6 +2686,18 @@ dependencies = [
+  "target-features",
+ ]
+ 
++[[package]]
++name = "multiversion-macros"
++version = "0.9.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "5e521b4032cf166c0d10a5d8598abd9858696612b9e2a4576ef97c7af4626bd6"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "rustversion",
++ "syn 3.0.2",
++]
++
+ [[package]]
+ name = "nalgebra"
+ version = "0.35.0"
+@@ -2765,6 +2821,21 @@ dependencies = [
+  "rawpointer",
+ ]
+ 
++[[package]]
++name = "nebula-ocr-core"
++version = "0.1.0"
++dependencies = [
++ "image",
++ "ndarray",
++ "oar-ocr-core 0.11.0",
++ "ort",
++ "rayon",
++ "serde",
++ "serde_json",
++ "thiserror 2.0.19",
++ "tracing",
++]
++
+ [[package]]
+ name = "new_debug_unreachable"
+ version = "1.0.6"
+@@ -2933,8 +3004,8 @@ checksum = "cdbd3a6005e35cdce938493a2b09d80fa1ec0993e80d63ab3f39cf67a5f21aee"
+ dependencies = [
+  "image",
+  "imageproc",
+- "oar-ocr-core",
+- "oar-ocr-derive",
++ "oar-ocr-core 0.8.0",
++ "oar-ocr-derive 0.8.0",
+  "rayon",
+  "serde",
+  "serde_json",
+@@ -2953,10 +3024,10 @@ dependencies = [
+  "image",
+  "imageproc",
+  "itertools 0.15.0",
+- "multiversion",
++ "multiversion 0.8.0",
+  "nalgebra",
+  "ndarray",
+- "oar-ocr-derive",
++ "oar-ocr-derive 0.8.0",
+  "ort",
+  "rayon",
+  "regex",
+@@ -2971,6 +3042,28 @@ dependencies = [
+  "wide",
+ ]
+ 
++[[package]]
++name = "oar-ocr-core"
++version = "0.11.0"
++dependencies = [
++ "clipper2-rust",
++ "image",
++ "imageproc",
++ "multiversion 0.9.2",
++ "nalgebra",
++ "ndarray",
++ "oar-ocr-derive 0.11.0",
++ "ort",
++ "rayon",
++ "regex",
++ "serde",
++ "serde_json",
++ "thiserror 2.0.19",
++ "tokenizers",
++ "tracing",
++ "wide",
++]
++
+ [[package]]
+ name = "oar-ocr-derive"
+ version = "0.8.0"
+@@ -2983,6 +3076,16 @@ dependencies = [
+  "syn 2.0.119",
+ ]
+ 
++[[package]]
++name = "oar-ocr-derive"
++version = "0.11.0"
++dependencies = [
++ "darling 0.24.1",
++ "proc-macro2",
++ "quote",
++ "syn 3.0.2",
++]
++
+ [[package]]
+ name = "once_cell"
+ version = "1.21.4"
+@@ -4072,9 +4175,9 @@ checksum = "9774ba4a74de5f7b1c1451ed6cd5285a32eddb5cccb8cc655a4e50009e06477f"
+ 
+ [[package]]
+ name = "safe_arch"
+-version = "1.1.0"
++version = "1.2.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3a52ec151f024d703f9fd65abb7cbe81e7cdb39f18917a3a37e3014470dc7c59"
++checksum = "42c6efa15875e6ecb39ca61fb0b0c1a40b84fac5a5ffe71eef7d1000c8eb3f5f"
+ dependencies = [
+  "bytemuck",
+ ]
+@@ -5607,9 +5710,9 @@ checksum = "a28ac98ddc8b9274cb41bb4d9d4d5c425b6020c50c46f25559911905610b4a88"
+ 
+ [[package]]
+ name = "wide"
+-version = "1.5.0"
++version = "1.7.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "dfdfe6a32973f2d1b268b8895845a8a96cac2f0191e72c27cc929036060dbf89"
++checksum = "d920ac99c3c8edce110cb8d07dbb324d6d026011dce85b1e9355b70f0adacc4f"
+ dependencies = [
+  "bytemuck",
+  "safe_arch",
+diff --git a/crates/liteparse-napi/Cargo.toml b/crates/liteparse-napi/Cargo.toml
+index 094a8c8..97af1a3 100644
+--- a/crates/liteparse-napi/Cargo.toml
++++ b/crates/liteparse-napi/Cargo.toml
+@@ -10,9 +10,11 @@ description = "Node.js native bindings for LiteParse"
+ crate-type = ["cdylib"]
+ 
+ [features]
+-default = ["tesseract", "ocria-nano"]
++default = ["tesseract", "nebula-ocr", "nebula-ocr-cuda"]
+ tesseract = ["liteparse/tesseract"]
+ ocria-nano = ["liteparse/ocria-nano"]
++nebula-ocr = ["liteparse/nebula-ocr"]
++nebula-ocr-cuda = ["liteparse/nebula-ocr-cuda"]
+ 
+ [dependencies]
+ liteparse = { package = "liteparse", version = "2.21.2", path = "../liteparse", default-features = false }
+diff --git a/crates/liteparse-napi/src/types.rs b/crates/liteparse-napi/src/types.rs
+index 25c95d8..10a6abd 100644
+--- a/crates/liteparse-napi/src/types.rs
++++ b/crates/liteparse-napi/src/types.rs
+@@ -353,6 +353,10 @@ impl JsLiteParseConfig {
+                 match cfg.effective_ocr_backend() {
+                     liteparse::config::OcrBackend::Tesseract => "tesseract",
+                     liteparse::config::OcrBackend::OcriaNano => "ocria-nano",
++                    liteparse::config::OcrBackend::NebulaOcr => "nebula-ocr",
++                    liteparse::config::OcrBackend::NebulaOcrSmall => "nebula-ocr-small",
++                    liteparse::config::OcrBackend::NebulaOcrTiny => "nebula-ocr-tiny",
++                    liteparse::config::OcrBackend::NebulaOcrNano => "nebula-ocr-nano",
+                 }
+                 .to_string(),
+             ),
+diff --git a/crates/liteparse-python/Cargo.toml b/crates/liteparse-python/Cargo.toml
+index 1610f19..14dd2a2 100644
+--- a/crates/liteparse-python/Cargo.toml
++++ b/crates/liteparse-python/Cargo.toml
+@@ -11,9 +11,11 @@ name = "_liteparse"
+ crate-type = ["cdylib"]
+ 
+ [features]
+-default = ["tesseract", "ocria-nano"]
++default = ["tesseract", "nebula-ocr", "nebula-ocr-cuda"]
+ tesseract = ["liteparse/tesseract"]
+ ocria-nano = ["liteparse/ocria-nano"]
++nebula-ocr = ["liteparse/nebula-ocr"]
++nebula-ocr-cuda = ["liteparse/nebula-ocr-cuda"]
+ 
+ [dependencies]
+ liteparse = { package = "liteparse", version = "2.21.2", path = "../liteparse", default-features = false }
+diff --git a/crates/liteparse-python/src/lib.rs b/crates/liteparse-python/src/lib.rs
+index 974a4f8..6729355 100644
+--- a/crates/liteparse-python/src/lib.rs
++++ b/crates/liteparse-python/src/lib.rs
+@@ -1358,6 +1358,10 @@ impl PyLiteParseConfig {
+             ocr_backend: match cfg.effective_ocr_backend() {
+                 OcrBackend::Tesseract => "tesseract",
+                 OcrBackend::OcriaNano => "ocria-nano",
++                OcrBackend::NebulaOcr => "nebula-ocr",
++                OcrBackend::NebulaOcrSmall => "nebula-ocr-small",
++                OcrBackend::NebulaOcrTiny => "nebula-ocr-tiny",
++                OcrBackend::NebulaOcrNano => "nebula-ocr-nano",
+             }
+             .to_string(),
+             max_pages: cfg.max_pages,
+diff --git a/crates/liteparse/Cargo.toml b/crates/liteparse/Cargo.toml
+index f219a79..8a4a57b 100644
+--- a/crates/liteparse/Cargo.toml
++++ b/crates/liteparse/Cargo.toml
+@@ -18,6 +18,8 @@ path = "src/main.rs"
+ # ocria-nano adds `lit models` and the opt-in backend; its models and ONNX Runtime are only
+ # downloaded by `lit models pull` (nothing is linked or bundled).
+ default = ["tesseract", "ocria-nano"]
++nebula-ocr = ["dep:nebula-ocr-core"]
++nebula-ocr-cuda = ["nebula-ocr", "nebula-ocr-core/cuda"]
+ oar-ocr = ["dep:oar-ocr"]
+ oar-ocr-auto-download = ["oar-ocr", "oar-ocr/auto-download"]
+ oar-ocr-cuda = ["oar-ocr", "oar-ocr/cuda"]
+@@ -69,6 +71,7 @@ usvg = "0.44"
+ 
+ [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+ lopdf = { version = "0.42", default-features = false }
++nebula-ocr-core = { path = "../../../../nebula-ocr/nebula-ocr-core", default-features = false, features = ["download-binaries", "simd"], optional = true }
+ oar-ocr = { version = "0.8", optional = true }
+ ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "load-dynamic", "api-24"], optional = true }
+ tar = { version = "0.4.46", default-features = false, optional = true }
+diff --git a/crates/liteparse/src/config.rs b/crates/liteparse/src/config.rs
+index bb85474..42032db 100644
+--- a/crates/liteparse/src/config.rs
++++ b/crates/liteparse/src/config.rs
+@@ -12,6 +12,14 @@ pub enum OcrBackend {
+     /// LiteParse's own OCR models on ONNX Runtime (the `ocria-nano` feature); the models are
+     /// downloaded once with `lit models pull ocria-nano`.
+     OcriaNano,
++    /// Commercial-safe (Apache-2.0) in-process nebula-ocr backend (default variant from env or small).
++    NebulaOcr,
++    /// Commercial-safe (Apache-2.0) in-process nebula-ocr-small backend.
++    NebulaOcrSmall,
++    /// Commercial-safe (Apache-2.0) in-process nebula-ocr-tiny backend.
++    NebulaOcrTiny,
++    /// Ultra-tiny CPU-first pure-Rust-trained nebula-ocr-nano backend (4.4 MB total det+rec).
++    NebulaOcrNano,
+ }
+ 
+ impl std::str::FromStr for OcrBackend {
+@@ -21,8 +29,18 @@ impl std::str::FromStr for OcrBackend {
+         match s.to_ascii_lowercase().as_str() {
+             "tesseract" => Ok(OcrBackend::Tesseract),
+             "ocria-nano" | "ocria_nano" => Ok(OcrBackend::OcriaNano),
++            "nebula-ocr" | "nebula_ocr" => Ok(OcrBackend::NebulaOcr),
++            "nebula-ocr-small" | "nebula_ocr_small" | "nebula-ocr-v0-small" => {
++                Ok(OcrBackend::NebulaOcrSmall)
++            }
++            "nebula-ocr-tiny" | "nebula_ocr_tiny" | "nebula-ocr-v0-tiny" => {
++                Ok(OcrBackend::NebulaOcrTiny)
++            }
++            "nebula-ocr-nano" | "nebula_ocr_nano" | "nebula-ocr-v1-nano" => {
++                Ok(OcrBackend::NebulaOcrNano)
++            }
+             other => Err(format!(
+-                "unknown OCR backend {other:?} (expected tesseract or ocria-nano)"
++                "unknown OCR backend {other:?} (expected tesseract, ocria-nano, nebula-ocr, nebula-ocr-small, nebula-ocr-tiny, or nebula-ocr-nano)"
+             )),
+         }
+     }
+@@ -378,7 +396,14 @@ impl LiteParseConfig {
+     pub fn effective_dpi(&self) -> f32 {
+         self.dpi.unwrap_or(
+             if self.ocr_server_url.is_none()
+-                && self.effective_ocr_backend() == OcrBackend::OcriaNano
++                && matches!(
++                    self.effective_ocr_backend(),
++                    OcrBackend::OcriaNano
++                        | OcrBackend::NebulaOcr
++                        | OcrBackend::NebulaOcrSmall
++                        | OcrBackend::NebulaOcrTiny
++                        | OcrBackend::NebulaOcrNano
++                )
+             {
+                 OCRIA_NANO_DPI
+             } else {
+diff --git a/crates/liteparse/src/extract.rs b/crates/liteparse/src/extract.rs
+index 0766d5f..1f8aafd 100644
+--- a/crates/liteparse/src/extract.rs
++++ b/crates/liteparse/src/extract.rs
+@@ -647,7 +647,107 @@ const STRIKE_MIN_COVER_FRACTION: f32 = 0.6;
+ /// are excluded by the band check; table rules / HRs almost never pass through
+ /// the middle of a glyph run, and the per-item width-coverage gate keeps long
+ /// dividers from tagging incidental text they happen to cross.
+-fn assign_strikethrough(items: &mut [TextItem], graphics: &[GraphicPrimitive]) {
++/// Split a multi-word `TextItem` around an inline horizontal decoration `[sx0, sx1]`
++/// (underline or strikethrough) when the line covers a strict subset of the item's width.
++/// Uses exact PDFium `item.words` boxes when available, else proportional character offsets
++/// snapped to word boundaries, returning `Some(pieces)` (up to 3 items) with the covered
++/// piece marked via `mark`.
++fn split_item_for_inline_mark(
++    item: &TextItem,
++    sx0: f32,
++    sx1: f32,
++    mark: fn(&mut TextItem),
++) -> Option<Vec<TextItem>> {
++    if item.width <= 0.0 || item.text.trim().is_empty() {
++        return None;
++    }
++    let ix0 = item.x;
++    let ix1 = item.x + item.width;
++    let ov_x0 = ix0.max(sx0);
++    let ov_x1 = ix1.min(sx1);
++    let overlap = (ov_x1 - ov_x0).max(0.0);
++    if overlap < 3.0 || !item.text.trim().contains(char::is_whitespace) {
++        return None;
++    }
++    let chars: Vec<(usize, char)> = item.text.char_indices().collect();
++    let n = chars.len();
++    if n < 3 {
++        return None;
++    }
++    let frac0 = ((ov_x0 - ix0) / item.width).clamp(0.0, 1.0);
++    let frac1 = ((ov_x1 - ix0) / item.width).clamp(0.0, 1.0);
++    let mut c0 = (frac0 * n as f32).round() as usize;
++    let mut c1 = (frac1 * n as f32).round() as usize;
++    c0 = c0.min(n);
++    c1 = c1.min(n);
++
++    // Snap c0 and c1 gently to nearby whitespace/word boundaries (±3 chars) so we never
++    // slice through the middle of a word.
++    let is_sep = |ch: char| ch.is_whitespace() || matches!(ch, '-' | '—' | '–' | '(' | ')' | '[' | ']' | '«' | '»' | '"' | '\'');
++    if c0 > 0 && c0 < n && !is_sep(chars[c0 - 1].1) && !is_sep(chars[c0].1) {
++        for d in 1..=3 {
++            if c0 >= d && (c0 == d || is_sep(chars[c0 - d - 1].1)) {
++                c0 -= d;
++                break;
++            }
++            if c0 + d < n && is_sep(chars[c0 + d - 1].1) {
++                c0 += d;
++                break;
++            }
++        }
++    }
++    if c1 > c0 && c1 < n && !is_sep(chars[c1 - 1].1) && !is_sep(chars[c1].1) {
++        for d in 1..=3 {
++            if c1 + d <= n && (c1 + d == n || is_sep(chars[c1 + d].1)) {
++                c1 += d;
++                break;
++            }
++            if c1 > c0 + d && is_sep(chars[c1 - d].1) {
++                c1 -= d;
++                break;
++            }
++        }
++    }
++    // Trim leading/trailing whitespace off the styled range so `<u> word </u>` becomes `<u>word</u>`.
++    while c0 < c1 && chars[c0].1.is_whitespace() {
++        c0 += 1;
++    }
++    while c1 > c0 && chars[c1 - 1].1.is_whitespace() {
++        c1 -= 1;
++    }
++    if c0 >= c1 || (c0 == 0 && c1 == n) {
++        return None;
++    }
++
++    let b0 = chars[c0].0;
++    let b1 = if c1 < n { chars[c1].0 } else { item.text.len() };
++    let make_slice = |s: &str, f_start: f32, f_end: f32, styled: bool| -> TextItem {
++        let mut sub = item.clone();
++        sub.text = s.to_string();
++        sub.x = ix0 + item.width * f_start;
++        sub.width = (item.width * (f_end - f_start)).max(0.5);
++        sub.words.clear();
++        sub.style_pieces.clear();
++        if styled {
++            mark(&mut sub);
++        }
++        sub
++    };
++
++    let mut out = Vec::with_capacity(3);
++    let f0 = c0 as f32 / n as f32;
++    let f1 = c1 as f32 / n as f32;
++    if b0 > 0 {
++        out.push(make_slice(&item.text[..b0], 0.0, f0, false));
++    }
++    out.push(make_slice(&item.text[b0..b1], f0, f1, true));
++    if b1 < item.text.len() {
++        out.push(make_slice(&item.text[b1..], f1, 1.0, false));
++    }
++    Some(out)
++}
++
++fn assign_strikethrough(items: &mut Vec<TextItem>, graphics: &[GraphicPrimitive]) {
+     // Reduce graphics to horizontal segments: (xmin, xmax, y_center).
+     let mut segs: Vec<(f32, f32, f32)> = Vec::new();
+     for g in graphics {
+@@ -678,24 +778,33 @@ fn assign_strikethrough(items: &mut [TextItem], graphics: &[GraphicPrimitive]) {
+         return;
+     }
+ 
+-    for item in items.iter_mut() {
+-        // A fraction bar runs through the middle of its math item.
+-        if item.math || item.width <= 0.0 || item.height <= 0.0 || item.text.trim().is_empty() {
+-            continue;
+-        }
+-        // Viewport space is top-left origin, so `y` is the top edge. The middle
+-        // band sits below the top and above the baseline, excluding over/underlines.
+-        let band_top = item.y + item.height * 0.20;
+-        let band_bot = item.y + item.height * 0.65;
+-        let (ix0, ix1) = (item.x, item.x + item.width);
+-        for &(sx0, sx1, sy) in &segs {
++    for &(sx0, sx1, sy) in &segs {
++        let mut i = 0;
++        while i < items.len() {
++            let item = &items[i];
++            if item.math || item.strike || item.width <= 0.0 || item.height <= 0.0 || item.text.trim().is_empty() {
++                i += 1;
++                continue;
++            }
++            let band_top = item.y + item.height * 0.20;
++            let band_bot = item.y + item.height * 0.65;
+             if sy < band_top || sy > band_bot {
++                i += 1;
+                 continue;
+             }
++            let (ix0, ix1) = (item.x, item.x + item.width);
+             let overlap = (ix1.min(sx1) - ix0.max(sx0)).max(0.0);
+             if overlap >= item.width * STRIKE_MIN_COVER_FRACTION {
+-                item.strike = true;
+-                break;
++                items[i].strike = true;
++                i += 1;
++            } else if let Some(pieces) =
++                split_item_for_inline_mark(item, sx0, sx1, |it| it.strike = true)
++            {
++                let added = pieces.len();
++                items.splice(i..=i, pieces);
++                i += added;
++            } else {
++                i += 1;
+             }
+         }
+     }
+@@ -705,8 +814,8 @@ fn assign_strikethrough(items: &mut [TextItem], graphics: &[GraphicPrimitive]) {
+ /// strikethrough, an underline is judged per line rather than per item: the text sitting on it
+ /// must cover most of its length, so table borders, rules and dividers (which run on past the
+ /// text above them) underline nothing, while one underline under several word items marks them
+-/// all.
+-fn assign_underline(items: &mut [TextItem], graphics: &[GraphicPrimitive]) {
++/// all. Partial-item underlines inside full-line runs split the item around the underlined words.
++fn assign_underline(items: &mut Vec<TextItem>, graphics: &[GraphicPrimitive]) {
+     let mut segs: Vec<(f32, f32, f32)> = Vec::new();
+     for g in graphics {
+         match g {
+@@ -740,7 +849,7 @@ fn assign_underline(items: &mut [TextItem], graphics: &[GraphicPrimitive]) {
+             continue;
+         }
+         // Items whose baseline region the line runs under: below the lower fifth of the box,
+-        // at most a quarter of the box height (2 pt floor) beneath it.
++        // at most 35% of the box height (3 pt floor) beneath it (captures underlines below descenders).
+         let on: Vec<usize> = items
+             .iter()
+             .enumerate()
+@@ -750,8 +859,8 @@ fn assign_underline(items: &mut [TextItem], graphics: &[GraphicPrimitive]) {
+                     && it.height > 0.0
+                     && it.rotation.rem_euclid(360.0) < 1.0
+                     && !it.text.trim().is_empty()
+-                    && sy >= it.y + it.height * 0.80
+-                    && sy <= it.y + it.height + (it.height * 0.25).max(2.0)
++                    && sy >= it.y + it.height * 0.78
++                    && sy <= it.y + it.height + (it.height * 0.35).max(3.0)
+                     && it.x < sx1
+                     && it.x + it.width > sx0
+             })
+@@ -767,7 +876,7 @@ fn assign_underline(items: &mut [TextItem], graphics: &[GraphicPrimitive]) {
+             .collect();
+         spans.sort_by(|a, b| a.0.total_cmp(&b.0));
+         let (mut covered, mut reach) = (0.0f32, f32::NEG_INFINITY);
+-        for (a, b) in spans {
++        for &(a, b) in &spans {
+             let a = a.max(reach);
+             if b > a {
+                 covered += b - a;
+@@ -777,11 +886,24 @@ fn assign_underline(items: &mut [TextItem], graphics: &[GraphicPrimitive]) {
+         if covered < len * 0.7 {
+             continue;
+         }
+-        for i in on {
+-            let it = &mut items[i];
+-            let overlap = ((it.x + it.width).min(sx1) - it.x.max(sx0)).max(0.0);
+-            if overlap >= it.width * 0.5 {
+-                it.underline = true;
++        // Reject margin callout connector lines (e.g. Word track-changes dashed links from an
++        // inline word out into the right margin gutter): a genuine underline does not overshoot
++        // past the outer edges of the text items it underlines into empty margin space.
++        let min_cov_x0 = spans.iter().map(|s| s.0).fold(f32::INFINITY, f32::min);
++        let max_cov_x1 = spans.iter().map(|s| s.1).fold(f32::NEG_INFINITY, f32::max);
++        if sx0 < min_cov_x0 - 3.5 || sx1 > max_cov_x1 + 3.5 {
++            continue;
++        }
++        // Apply in reverse index order so splicing a split TextItem never invalidates earlier indices.
++        for &i in on.iter().rev() {
++            let overlap = ((items[i].x + items[i].width).min(sx1) - items[i].x.max(sx0)).max(0.0);
++            if overlap >= items[i].width * 0.5 {
++                items[i].underline = true;
++            } else if !items[i].underline
++                && let Some(pieces) =
++                    split_item_for_inline_mark(&items[i], sx0, sx1, |it| it.underline = true)
++            {
++                items.splice(i..=i, pieces);
+             }
+         }
+     }
+@@ -4711,7 +4833,7 @@ mod tests {
+ 
+     #[test]
+     fn strike_midline_stroke_detected() {
+-        let mut items = [strike_item()];
++        let mut items = vec![strike_item()];
+         // Line through the vertical middle (y≈105) spanning the item width.
+         assign_strikethrough(&mut items, &[h_stroke(100.0, 140.0, 105.0)]);
+         assert!(items[0].strike);
+@@ -4719,7 +4841,7 @@ mod tests {
+ 
+     #[test]
+     fn strike_underline_not_detected() {
+-        let mut items = [strike_item()];
++        let mut items = vec![strike_item()];
+         // Line near the baseline (bottom, y≈110) is an underline, not a strike.
+         assign_strikethrough(&mut items, &[h_stroke(100.0, 140.0, 110.0)]);
+         assert!(!items[0].strike);
+@@ -4727,12 +4849,24 @@ mod tests {
+ 
+     #[test]
+     fn strike_short_line_not_detected() {
+-        let mut items = [strike_item()];
++        let mut items = vec![strike_item()];
+         // Mid-band but only covers ~25% of the item width.
+         assign_strikethrough(&mut items, &[h_stroke(100.0, 110.0, 105.0)]);
+         assert!(!items[0].strike);
+     }
+ 
++    #[test]
++    fn inline_underline_splits_multiword_item_cleanly() {
++        let mut items = vec![ti("hello world today", 100.0, 100.0, 170.0, 12.0)];
++        // Underline only under "world" (chars 6..11 of 17 -> x ≈ 160..210)
++        assign_underline(&mut items, &[h_stroke(160.0, 210.0, 112.5)]);
++        assert_eq!(items.len(), 3);
++        assert!(!items[0].underline);
++        assert_eq!(items[1].text, "world");
++        assert!(items[1].underline);
++        assert!(!items[2].underline);
++    }
++
+     fn ti(text: &str, x: f32, y: f32, w: f32, h: f32) -> TextItem {
+         TextItem {
+             text: text.to_string(),
+diff --git a/crates/liteparse/src/layout.rs b/crates/liteparse/src/layout.rs
+index 72bbd0f..6166497 100644
+--- a/crates/liteparse/src/layout.rs
++++ b/crates/liteparse/src/layout.rs
+@@ -710,6 +710,7 @@ mod tests {
+             model_tables: Vec::new(),
+             model_classes: Vec::new(),
+             model_blocks: Vec::new(),
++            chrome_blocks: Vec::new(),
+         };
+         let para = PositionedBlock::sourced(
+             Block::Paragraph {
+diff --git a/crates/liteparse/src/markdown_layout/classify.rs b/crates/liteparse/src/markdown_layout/classify.rs
+index 239fc2d..ef82449 100644
+--- a/crates/liteparse/src/markdown_layout/classify.rs
++++ b/crates/liteparse/src/markdown_layout/classify.rs
+@@ -316,6 +316,24 @@ pub fn classify_page_with_filters(
+             .map(|(i, _)| i)
+             .collect();
+         if inside.is_empty() {
++            // Allow neural/chart-derived ModelTables with populated cells (e.g. raster/image-only
++            // charts with no underlying PDF text layer) to render at their page bbox y-position.
++            let non_empty_cells = t
++                .grid
++                .cells
++                .iter()
++                .filter(|c| !c.text.trim().is_empty())
++                .count();
++            if non_empty_cells >= 4 {
++                let (rows, header_rows) = t.grid.to_span_rows();
++                model_tables.push((
++                    b.y,
++                    PositionedBlock::new(
++                        Block::MergedTable { rows, header_rows },
++                        Some(b.clone()),
++                    ),
++                ));
++            }
+             continue;
+         }
+         // a header band printed just above the table joins it (table_fix::absorb_header_band)
+@@ -1119,7 +1137,13 @@ fn classify_region(
+                 && prev.is_some_and(|p| !ends_sentence_final(&p.text));
+             let is_continuation =
+                 prev.is_some_and(|p| continues_paragraph(p, line)) || sentence_tail;
+-            !((starts_lower || prev_hyphen_wrap) && is_continuation)
++            // On scanned OCR pages, `font_size` is an estimated bbox height and jitters
++            // by 1-2px; a multi-word line starting lowercase ("her, but this time...",
++            // "a hard material, used as...") is body text, never a Markdown heading.
++            let ocr_lowercase_prose = line.font_size_is_estimated
++                && (starts_lower || text.starts_with('[') || text.starts_with('('))
++                && text.split_whitespace().count() >= 3;
++            !(((starts_lower || prev_hyphen_wrap) && is_continuation) || ocr_lowercase_prose)
+         });
+         // Long-text guard: a real heading is a label, not a sentence with
+         // multiple clauses. Footnotes / citations / captions that happen to
+diff --git a/crates/liteparse/src/markdown_layout/hr.rs b/crates/liteparse/src/markdown_layout/hr.rs
+index cd532a0..7766141 100644
+--- a/crates/liteparse/src/markdown_layout/hr.rs
++++ b/crates/liteparse/src/markdown_layout/hr.rs
+@@ -60,7 +60,7 @@ pub(super) fn detect_horizontal_rules(page: &ParsedPage) -> Vec<Rect> {
+             let bottom = line.bbox.y + line.bbox.height;
+             (y - bottom).abs() < HR_UNDERLINE_PROXIMITY_PT
+                 && xmin >= line.bbox.x - 2.0
+-                && xmax <= line.bbox.x + line.bbox.width + 2.0
++                && xmax <= line.bbox.x + line.bbox.width + 12.0
+         });
+         if is_underline {
+             continue;
+diff --git a/crates/liteparse/src/markdown_layout/inline.rs b/crates/liteparse/src/markdown_layout/inline.rs
+index d925479..f94fe17 100644
+--- a/crates/liteparse/src/markdown_layout/inline.rs
++++ b/crates/liteparse/src/markdown_layout/inline.rs
+@@ -84,6 +84,21 @@ pub(crate) fn math_runs(s: &str) -> Vec<(bool, &str)> {
+     let mut runs = Vec::new();
+     let (mut lit, mut i) = (0, 0);
+     while i < b.len() {
++        // Display math `$$...$$` passes through verbatim unescaped
++        if b[i] == b'$'
++            && (i == 0 || b[i - 1] != b'\\')
++            && b.get(i + 1) == Some(&b'$')
++            && let Some(rel) = s[i + 2..].find("$$")
++        {
++            let end = i + 2 + rel + 2;
++            if lit < i {
++                runs.push((false, &s[lit..i]));
++            }
++            runs.push((true, &s[i..end]));
++            i = end;
++            lit = i;
++            continue;
++        }
+         let opens = b[i] == b'$'
+             && (i == 0 || b[i - 1] != b'\\')
+             && b.get(i + 1)
+diff --git a/crates/liteparse/src/markdown_layout/repetition.rs b/crates/liteparse/src/markdown_layout/repetition.rs
+index 2b6fbdf..78452e3 100644
+--- a/crates/liteparse/src/markdown_layout/repetition.rs
++++ b/crates/liteparse/src/markdown_layout/repetition.rs
+@@ -325,17 +325,20 @@ pub fn model_furniture_lines(page: &ParsedPage) -> std::collections::HashSet<usi
+     use crate::table_model::BLOCK_CLASSES;
+     let mut out = std::collections::HashSet::new();
+     let h = page.page_height;
+-    if h <= 0.0 || page.model_blocks.is_empty() {
++    let src = if !page.model_blocks.is_empty() {
++        &page.model_blocks
++    } else {
++        &page.chrome_blocks
++    };
++    if h <= 0.0 || src.is_empty() {
+         return out;
+     }
+-    let furniture: Vec<&crate::types::Rect> = page
+-        .model_blocks
++    let furniture: Vec<&crate::types::Rect> = src
+         .iter()
+         .filter(|b| matches!(BLOCK_CLASSES[b.class], "PageHeader" | "PageFooter"))
+         .map(|b| &b.bbox)
+         .collect();
+-    let body: Vec<&crate::types::Rect> = page
+-        .model_blocks
++    let body: Vec<&crate::types::Rect> = src
+         .iter()
+         .filter(|b| !matches!(BLOCK_CLASSES[b.class], "PageHeader" | "PageFooter"))
+         .map(|b| &b.bbox)
+@@ -354,6 +357,16 @@ pub fn model_furniture_lines(page: &ParsedPage) -> std::collections::HashSet<usi
+         if !(b.y + b.height <= top || b.y >= bottom) {
+             continue;
+         }
++        // Never strip a line that belongs to a detected table (e.g. top-of-page table headers).
++        let in_table = page.model_tables.iter().any(|t| {
++            let r = &t.bbox;
++            let cx = b.x + b.width / 2.0;
++            let cy = b.y + b.height / 2.0;
++            cx >= r.x - 4.0 && cx <= r.x + r.width + 4.0 && cy >= r.y - 4.0 && cy <= r.y + r.height + 4.0
++        });
++        if in_table {
++            continue;
++        }
+         // At least half the line's width under furniture blocks at its height: a projected line can span two
+         // side-by-side header blocks (left / right running heads), with its centre in the gap between them.
+         let cy = b.y + b.height / 2.0;
+diff --git a/crates/liteparse/src/markdown_layout/test_helpers.rs b/crates/liteparse/src/markdown_layout/test_helpers.rs
+index 35244bf..54417f4 100644
+--- a/crates/liteparse/src/markdown_layout/test_helpers.rs
++++ b/crates/liteparse/src/markdown_layout/test_helpers.rs
+@@ -49,6 +49,7 @@ pub(crate) fn page(lines: Vec<ProjectedLine>) -> ParsedPage {
+         model_tables: Vec::new(),
+         model_classes: Vec::new(),
+         model_blocks: Vec::new(),
++        chrome_blocks: Vec::new(),
+         struct_nodes: vec![],
+         image_refs: vec![],
+         complexity: None,
+@@ -216,6 +217,7 @@ pub(crate) fn header_footer_page(n: usize, header: &str, footer: &str, body: &st
+         model_tables: Vec::new(),
+         model_classes: Vec::new(),
+         model_blocks: Vec::new(),
++        chrome_blocks: Vec::new(),
+         struct_nodes: vec![],
+         image_refs: vec![],
+         complexity: None,
+diff --git a/crates/liteparse/src/ocr/mod.rs b/crates/liteparse/src/ocr/mod.rs
+index 61bd832..149e512 100644
+--- a/crates/liteparse/src/ocr/mod.rs
++++ b/crates/liteparse/src/ocr/mod.rs
+@@ -4,6 +4,8 @@ use serde::{Deserialize, Serialize};
+ 
+ #[cfg(not(target_arch = "wasm32"))]
+ pub mod http_simple;
++#[cfg(all(feature = "nebula-ocr", not(target_arch = "wasm32")))]
++pub mod nebula;
+ #[cfg(all(feature = "oar-ocr", not(target_arch = "wasm32")))]
+ pub mod oar;
+ #[cfg(any(
+diff --git a/crates/liteparse/src/ocr_merge.rs b/crates/liteparse/src/ocr_merge.rs
+index 1df0786..21c610c 100644
+--- a/crates/liteparse/src/ocr_merge.rs
++++ b/crates/liteparse/src/ocr_merge.rs
+@@ -609,10 +609,11 @@ pub(crate) fn calculate_page_complexity(
+     if is_garbled {
+         reasons.push(ComplexityReason::Garbled);
+     }
+-    if top_level_scan
++    if (top_level_scan || full_page_image || largest_image_coverage >= 0.45)
+         && text_length >= MIN_NATIVE_TEXT_LEN
+         && (invisible_text_share(page_obj) >= INVISIBLE_LAYER_MIN_SHARE
+-            || hidden_under_scan_share(page_obj) >= INVISIBLE_LAYER_MIN_SHARE)
++            || hidden_under_scan_share(page_obj) >= INVISIBLE_LAYER_MIN_SHARE
++            || (text_length < SPARSE_TEXT_TRUSTED_LEN && is_noisy_scan_text_layer(page)))
+     {
+         reasons.push(ComplexityReason::InvisibleTextLayer);
+     }
+@@ -1832,7 +1833,14 @@ fn merge_ocr_outcomes(
+                 keep
+             });
+         }
+-        if !has_native_text {
++        let ocr_rot_chars: usize = page
++            .text_items
++            .iter()
++            .filter(|it| it.confidence.is_some() && canonical_quarter(it.rotation) != 0)
++            .map(|it| it.text.chars().count())
++            .sum();
++        let all_chars: usize = page.text_items.iter().map(|it| it.text.chars().count()).sum();
++        if !has_native_text || (all_chars >= 20 && ocr_rot_chars * 10 >= all_chars * 7) {
+             upright_rotated_scan(page);
+         }
+     }
+@@ -2012,11 +2020,74 @@ fn is_unusable_native(item: &TextItem) -> bool {
+ /// text item; rules and table borders are stroke-only and already excluded
+ /// upstream, and shading rects behind real text are subtracted away by the
+ /// text overlap. Coverage is approximated by summing per-item intersections
++/// Detect a sparse, heavily corrupted OCR text layer embedded behind a scanned page (e.g. an
++/// upside-down archival scan with broken third-party OCR like `"6yli;;{1 '1 ifJt 'j ;0 di@"`).
++/// When true on a `top_level_scan` with `< 500` chars, we replace it cleanly via full-page OCR
++/// instead of masking it out with white boxes.
++fn is_noisy_scan_text_layer(page: &Page) -> bool {
++    let mut total_non_ws = 0usize;
++    let mut junk_syms = 0usize;
++    let mut noisy_tokens = 0usize;
++    let mut total_tokens = 0usize;
++    for it in &page.text_items {
++        for tok in it.text.split_whitespace() {
++            total_tokens += 1;
++            let chars: Vec<char> = tok.chars().collect();
++            let mut has_alpha = false;
++            let mut has_digit = false;
++            let mut has_weird_in_tok = false;
++            let mut has_interior_upper = false;
++            for (ci, &ch) in chars.iter().enumerate() {
++                total_non_ws += 1;
++                if ch.is_alphabetic() {
++                    has_alpha = true;
++                    if ci > 0
++                        && chars.len() <= 7
++                        && ch.is_uppercase()
++                        && chars[ci - 1].is_lowercase()
++                        && !tok.starts_with("Mc")
++                        && !tok.starts_with("Mac")
++                    {
++                        has_interior_upper = true;
++                    }
++                } else if ch.is_ascii_digit() {
++                    has_digit = true;
++                } else if matches!(ch, '{' | '}' | ';' | '@' | '\\' | '^' | '~' | '`' | '|' | '$' | '&')
++                    || (ch == '!' && (tok.contains("!!") || (ci > 0 && ci + 1 < chars.len())))
++                    || (matches!(ch, '(' | ')' | '[' | ']') && ci > 0 && ci + 1 < chars.len())
++                {
++                    junk_syms += 1;
++                    has_weird_in_tok = true;
++                }
++            }
++            let weird_alnum_mix = has_alpha
++                && has_digit
++                && chars.len() >= 4
++                && chars
++                    .windows(2)
++                    .any(|w| w[0].is_ascii_digit() && w[1].is_alphabetic());
++            if (has_alpha && has_weird_in_tok) || weird_alnum_mix || has_interior_upper {
++                noisy_tokens += 1;
++            }
++        }
++    }
++    total_non_ws >= 20
++        && (junk_syms * 100 >= total_non_ws * 3
++            || (total_tokens >= 8 && noisy_tokens * 100 >= total_tokens * 12))
++}
++
+ /// (clamped to the path's own area), which can only over-estimate coverage —
+ /// i.e. err toward not triggering OCR.
++/// Filters out large solid rectangles/chart bars/shading banners (`w > 42 || h > 42`) and
++/// requires at least 10 uncovered glyph-sized filled paths so born-digital vector charts, shaded
++/// headings, and form boxes never waste full-page OCR while real outlined vector text still runs.
+ fn uncovered_path_area(paths: &[ImageBounds], items: &[TextItem]) -> f32 {
+     let mut uncovered = 0.0f32;
++    let mut uncovered_glyph_count = 0usize;
+     for p in paths {
++        if p.width > 42.0 || p.height > 42.0 {
++            continue;
++        }
+         let p_area = p.width * p.height;
+         if p_area <= 0.0 {
+             continue;
+@@ -2032,7 +2103,14 @@ fn uncovered_path_area(paths: &[ImageBounds], items: &[TextItem]) -> f32 {
+                 }
+             }
+         }
+-        uncovered += (p_area - covered).max(0.0);
++        let rem = (p_area - covered).max(0.0);
++        if rem > 1.0 {
++            uncovered += rem;
++            uncovered_glyph_count += 1;
++        }
++    }
++    if uncovered_glyph_count < 10 {
++        return 0.0;
+     }
+     uncovered
+ }
+@@ -2069,15 +2147,31 @@ const ACCENTED_VOWELS: &str = "àáâãäåāăąǎȁȃȧ\
+ fn count_letters_and_vowels(text: &str) -> (usize, usize) {
+     let mut letters = 0usize;
+     let mut vowels = 0usize;
+-    for ch in text.chars() {
+-        if ch.is_ascii_alphabetic() {
+-            letters += 1;
+-            if matches!(ch.to_ascii_lowercase(), 'a' | 'e' | 'i' | 'o' | 'u') {
++    for tok in text.split_whitespace() {
++        let clean = tok.trim_matches(|c: char| !c.is_alphanumeric());
++        if clean.is_empty() {
++            continue;
++        }
++        // Skip alphanumeric identifiers / VINs / serial codes (e.g. "1C4SJVDT0N") and
++        // 1–2 char all-caps table codes ("UT", "G", "F", "P", "Y") which legitimately have
++        // few or zero vowels without being substitution-garbled text.
++        if clean.chars().any(|c| c.is_ascii_digit()) {
++            continue;
++        }
++        let n_chars = clean.chars().count();
++        if n_chars <= 2 && clean.chars().all(|c| c.is_ascii_uppercase()) {
++            continue;
++        }
++        for ch in clean.chars() {
++            if ch.is_ascii_alphabetic() {
++                letters += 1;
++                if matches!(ch.to_ascii_lowercase(), 'a' | 'e' | 'i' | 'o' | 'u') {
++                    vowels += 1;
++                }
++            } else if !ch.is_ascii() && ch.to_lowercase().any(|c| ACCENTED_VOWELS.contains(c)) {
++                letters += 1;
+                 vowels += 1;
+             }
+-        } else if !ch.is_ascii() && ch.to_lowercase().any(|c| ACCENTED_VOWELS.contains(c)) {
+-            letters += 1;
+-            vowels += 1;
+         }
+     }
+     (letters, vowels)
+diff --git a/crates/liteparse/src/output/json.rs b/crates/liteparse/src/output/json.rs
+index ca8f7d2..63fc249 100644
+--- a/crates/liteparse/src/output/json.rs
++++ b/crates/liteparse/src/output/json.rs
+@@ -259,6 +259,7 @@ mod tests {
+             model_tables: Vec::new(),
+             model_classes: Vec::new(),
+             model_blocks: Vec::new(),
++            chrome_blocks: Vec::new(),
+             struct_nodes: vec![],
+             image_refs: vec![],
+             complexity: None,
+diff --git a/crates/liteparse/src/output/text.rs b/crates/liteparse/src/output/text.rs
+index 532f099..c594891 100644
+--- a/crates/liteparse/src/output/text.rs
++++ b/crates/liteparse/src/output/text.rs
+@@ -32,6 +32,7 @@ mod tests {
+             model_tables: Vec::new(),
+             model_classes: Vec::new(),
+             model_blocks: Vec::new(),
++            chrome_blocks: Vec::new(),
+             struct_nodes: vec![],
+             image_refs: vec![],
+             complexity: None,
+diff --git a/crates/liteparse/src/parser.rs b/crates/liteparse/src/parser.rs
+index 02b996d..5439edf 100644
+--- a/crates/liteparse/src/parser.rs
++++ b/crates/liteparse/src/parser.rs
+@@ -403,6 +403,32 @@ impl LiteParse {
+         } else {
+             std::collections::HashSet::new()
+         };
++        let max_long_edge = if matches!(
++            self.config.effective_ocr_backend(),
++            crate::config::OcrBackend::NebulaOcr
++                | crate::config::OcrBackend::NebulaOcrSmall
++                | crate::config::OcrBackend::NebulaOcrTiny
++                | crate::config::OcrBackend::NebulaOcrNano
++        ) {
++            if let Ok(v) = std::env::var("NEBULA_OCR_MAX_LONG_EDGE")
++                && let Ok(px) = v.trim().parse::<u32>()
++            {
++                if px == 0 {
++                    None
++                } else {
++                    Some(px.max(512))
++                }
++            } else if std::env::var("NEBULA_OCR_DEVICE")
++                .map(|d| d.trim().eq_ignore_ascii_case("cpu"))
++                .unwrap_or(false)
++            {
++                Some(1600)
++            } else {
++                None
++            }
++        } else {
++            None
++        };
+         stages::OcrRenderOptions {
+             // Limit direct `stages::render_for_ocr` calls to at most
+             // `num_workers.max(1)` rasters per call.
+@@ -411,7 +437,7 @@ impl LiteParse {
+             max_rasters: self.config.num_workers.max(1),
+             dpi: self.config.effective_dpi(),
+             page_images: self.config.ocr_page_images.clone(),
+-            max_long_edge: None,
++            max_long_edge,
+             grayscale,
+             render_form_fields: self.config.render_form_fields,
+             continue_on_page_error: self.config.continue_on_page_error,
+@@ -484,6 +510,35 @@ impl LiteParse {
+                     "this build has no ocria-nano OCR backend (the `ocria-nano` feature)".into(),
+                 );
+             }
++            if matches!(
++                self.config.effective_ocr_backend(),
++                crate::config::OcrBackend::NebulaOcr
++                    | crate::config::OcrBackend::NebulaOcrSmall
++                    | crate::config::OcrBackend::NebulaOcrTiny
++                    | crate::config::OcrBackend::NebulaOcrNano
++            ) {
++                #[cfg(feature = "nebula-ocr")]
++                {
++                    let variant = match self.config.effective_ocr_backend() {
++                        crate::config::OcrBackend::NebulaOcrSmall => {
++                            Some(nebula_ocr_core::ModelVariant::Small)
++                        }
++                        crate::config::OcrBackend::NebulaOcrTiny => {
++                            Some(nebula_ocr_core::ModelVariant::Tiny)
++                        }
++                        crate::config::OcrBackend::NebulaOcrNano => {
++                            Some(nebula_ocr_core::ModelVariant::Nano)
++                        }
++                        _ => None,
++                    };
++                    return crate::ocr::nebula::lazy_engine(variant)
++                        .map(|e| Some(e as std::sync::Arc<dyn OcrEngine>));
++                }
++                #[cfg(not(feature = "nebula-ocr"))]
++                return Err(
++                    "this build has no nebula-ocr backend (enable the `nebula-ocr` feature)".into(),
++                );
++            }
+             #[cfg(feature = "tesseract")]
+             {
+                 Ok(Some(std::sync::Arc::new(TesseractOcrEngine::new(
+@@ -743,6 +798,20 @@ impl LiteParse {
+         });
+         // a separate block-class model alongside the table model (a two-model setup): none ships
+         let layout_net: Option<&crate::table_model::net::TableNet> = None;
++        #[cfg(all(not(target_arch = "wasm32"), feature = "nebula-ocr"))]
++        let nebula_table_layout = if table_net.is_none()
++            && matches!(
++                self.config.effective_ocr_backend(),
++                crate::config::OcrBackend::NebulaOcr
++                    | crate::config::OcrBackend::NebulaOcrSmall
++                    | crate::config::OcrBackend::NebulaOcrTiny
++                    | crate::config::OcrBackend::NebulaOcrNano
++            )
++        {
++            crate::ocr::nebula::lazy_table_layout_engine()?
++        } else {
++            None
++        };
+ 
+         #[allow(unused_mut)] // mutated only by the native image-output writer
+         let (
+@@ -763,6 +832,7 @@ impl LiteParse {
+             repaired_input,
+             mut table_inputs,
+             defer_table_inputs,
++            nebula_page_rasters,
+         ) = {
+             let lib = Library::init();
+             #[cfg(not(target_arch = "wasm32"))]
+@@ -896,6 +966,44 @@ impl LiteParse {
+                     t_tin.elapsed().as_secs_f64() * 1000.0
+                 ));
+             }
++            let nebula_page_rasters: Vec<(usize, u32, u32, Vec<u8>)> = {
++                #[cfg(all(not(target_arch = "wasm32"), feature = "nebula-ocr"))]
++                {
++                    if let Some(engine) = nebula_table_layout.as_ref() {
++                        let need_blocks = engine.config().emit_layout_blocks;
++                        let need_chrome = !self.config.keep_headers_footers;
++                        let mut rasters = Vec::with_capacity(pages.len());
++                        for p in &pages {
++                            // Fast-path for plain single-column born-digital text pages:
++                            // skip PDFium raster + neural layout ONNX (~55 ms/page saved on 1C CPU)
++                            // when layout blocks & chrome stripping aren't requested and the page
++                            // has no images, no math, no table grid lines, and <4 multi-column rows.
++                            if !need_blocks && !need_chrome && is_plain_single_col_digital_page(p) {
++                                continue;
++                            }
++                            let long_pt = p.page_width.max(p.page_height).max(1.0);
++                            let max_layout_px = 1600.0f32;
++                            let dpi = 150.0f32.min(max_layout_px * 72.0 / long_pt);
++                            if let Ok(pdf_page) = analysis_document.page((p.page_number - 1) as i32)
++                                && let Ok(bmp) = pdf_page.render(dpi)
++                            {
++                                let w = bmp.width() as u32;
++                                let h = bmp.height() as u32;
++                                if w > 0 && h > 0 {
++                                    rasters.push((p.page_number, w, h, bmp.to_rgb()));
++                                }
++                            }
++                        }
++                        rasters
++                    } else {
++                        Vec::new()
++                    }
++                }
++                #[cfg(not(all(not(target_arch = "wasm32"), feature = "nebula-ocr")))]
++                {
++                    Vec::new()
++                }
++            };
+             #[cfg(target_arch = "wasm32")]
+             let repaired_input: Option<crate::types::PdfInput> = None;
+             // `lib` is dropped here, releasing the PDFium lock.
+@@ -917,6 +1025,7 @@ impl LiteParse {
+                 repaired_input,
+                 table_inputs,
+                 defer_table_inputs,
++                nebula_page_rasters,
+             )
+         };
+         let mut pages = pages;
+@@ -1186,6 +1295,37 @@ impl LiteParse {
+             ));
+         }
+ 
++        #[cfg(all(not(target_arch = "wasm32"), feature = "nebula-ocr"))]
++        if let Some(ref nl_engine) = nebula_table_layout
++            && !nebula_page_rasters.is_empty()
++        {
++            let t_nl = web_time::Instant::now();
++            let mut total_tables = 0usize;
++            for (page_number, w, h, rgb) in &nebula_page_rasters {
++                if let Some(pp) = parsed_pages
++                    .iter_mut()
++                    .find(|p| p.page_number == *page_number)
++                {
++                    match crate::ocr::nebula::populate_page_tables_and_layout(
++                        nl_engine, pp, rgb, *w, *h,
++                    ) {
++                        Ok((nt, _)) => total_tables += nt,
++                        Err(e) => log(&format!(
++                            "[liteparse] nebula table/layout failed on page {page_number}: {e}"
++                        )),
++                    }
++                }
++            }
++            log(&format!(
++                "[liteparse] nebula table/layout: {:.1}ms over {} pages ({} tables)",
++                t_nl.elapsed().as_secs_f64() * 1000.0,
++                nebula_page_rasters.len(),
++                total_tables
++            ));
++        }
++        #[cfg(not(all(not(target_arch = "wasm32"), feature = "nebula-ocr")))]
++        let _ = nebula_page_rasters;
++
+         // Attach per-page complexity signals, including the layout signals
+         // that need the projected page (same as `is_complex()` reports).
+         // Matched by page number, not position: a tolerant parse may have no
+@@ -1592,6 +1732,87 @@ impl ParseSession {
+     }
+ }
+ 
++/// Conservative fast-path predicate: returns `true` only when `p` is unambiguously a plain,
++/// upright, single-column born-digital text page with no images, no math, no table borders,
++/// and fewer than 4 multi-column / tabular rows — allowing us to skip PDFium rasterization
++/// and neural layout/table ONNX (~55 ms/page saved on 1-core CPU) with zero accuracy loss.
++#[cfg(all(not(target_arch = "wasm32"), feature = "nebula-ocr"))]
++fn is_plain_single_col_digital_page(p: &Page) -> bool {
++    if !p.image_refs.is_empty() || p.text_items.len() < 4 {
++        return false;
++    }
++    let mut non_ws_chars = 0usize;
++    let mut y_items: Vec<(f32, f32, f32)> = Vec::with_capacity(p.text_items.len());
++    for it in &p.text_items {
++        if it.math {
++            return false;
++        }
++        let rot = it.rotation.rem_euclid(360.0);
++        if rot > 1.0 && rot < 359.0 {
++            return false;
++        }
++        let n = it.text.chars().filter(|c| !c.is_whitespace()).count();
++        if n == 0 || it.width <= 0.0 || it.height <= 0.0 {
++            continue;
++        }
++        non_ws_chars += n;
++        y_items.push((it.y + it.height * 0.5, it.x, it.x + it.width));
++    }
++    if non_ws_chars < 80 {
++        return false;
++    }
++
++    // Any table ruling lines / boxes -> run neural layout + table recognizer.
++    let mut v_lines = 0usize;
++    let mut h_lines = 0usize;
++    for g in &p.graphics {
++        let (dx, dy) = match g {
++            crate::types::GraphicPrimitive::Stroke { x1, y1, x2, y2, .. } => {
++                ((x1 - x2).abs(), (y1 - y2).abs())
++            }
++            crate::types::GraphicPrimitive::Rect { bbox, .. } => (bbox.width, bbox.height),
++        };
++        if dx <= 2.5 && dy >= 12.0 {
++            v_lines += 1;
++            if v_lines >= 2 {
++                return false;
++            }
++        } else if dy <= 2.5 && dx >= 60.0 {
++            h_lines += 1;
++            if h_lines >= 3 {
++                return false;
++            }
++        }
++    }
++
++    // Group items into y-lines (4 pt tolerance) and count lines with >= 2 horizontally separated
++    // runs (gap >= 12 pt) — catches borderless tables and multi-column pages reliably.
++    y_items.sort_by(|a, b| a.0.total_cmp(&b.0).then_with(|| a.1.total_cmp(&b.1)));
++    let mut multi_col_lines = 0usize;
++    let mut i = 0;
++    while i < y_items.len() {
++        let y0 = y_items[i].0;
++        let mut j = i + 1;
++        while j < y_items.len() && (y_items[j].0 - y0).abs() <= 4.0 {
++            j += 1;
++        }
++        if j - i >= 2 {
++            // Sort this line's items left-to-right and check for >= 12 pt horizontal gap.
++            let mut row: Vec<(f32, f32)> = y_items[i..j].iter().map(|t| (t.1, t.2)).collect();
++            row.sort_by(|a, b| a.0.total_cmp(&b.0));
++            let has_gap = row.windows(2).any(|w| w[1].0 - w[0].1 >= 12.0);
++            if has_gap {
++                multi_col_lines += 1;
++                if multi_col_lines >= 4 {
++                    return false;
++                }
++            }
++        }
++        i = j;
++    }
++    true
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+@@ -1975,6 +2196,7 @@ mod tests {
+             model_tables: Vec::new(),
+             model_classes: Vec::new(),
+             model_blocks: Vec::new(),
++            chrome_blocks: Vec::new(),
+             struct_nodes: vec![],
+             image_refs: vec![],
+             complexity: None,
+diff --git a/crates/liteparse/src/projection.rs b/crates/liteparse/src/projection.rs
+index 08fb98c..f92ffdc 100644
+--- a/crates/liteparse/src/projection.rs
++++ b/crates/liteparse/src/projection.rs
+@@ -3272,6 +3272,7 @@ fn project_pages(pages: Vec<Page>, style_runs: bool) -> Vec<ParsedPage> {
+                 model_tables: Vec::new(),
+                 model_classes: Vec::new(),
+                 model_blocks: Vec::new(),
++                chrome_blocks: Vec::new(),
+                 struct_nodes: page.struct_nodes,
+                 image_refs: page.image_refs,
+                 complexity: None,
+diff --git a/crates/liteparse/src/stages.rs b/crates/liteparse/src/stages.rs
+index 0622c73..c68cd26 100644
+--- a/crates/liteparse/src/stages.rs
++++ b/crates/liteparse/src/stages.rs
+@@ -776,6 +776,7 @@ mod tests {
+             model_tables: Vec::new(),
+             model_classes: Vec::new(),
+             model_blocks: Vec::new(),
++            chrome_blocks: Vec::new(),
+             struct_nodes: vec![],
+             image_refs: vec![],
+             complexity: None,
+diff --git a/crates/liteparse/src/tex_math/mod.rs b/crates/liteparse/src/tex_math/mod.rs
+index 0f86e52..08f9fdd 100644
+--- a/crates/liteparse/src/tex_math/mod.rs
++++ b/crates/liteparse/src/tex_math/mod.rs
+@@ -69,7 +69,7 @@ impl MathSpan {
+     /// (or plain Greek) stays text, so table cells like "0.11 ± 0.02" keep
+     /// their form.
+     pub(crate) fn has_structure(&self) -> bool {
+-        const MARKS: [&str; 19] = [
++        const MARKS: [&str; 20] = [
+             r"\frac",
+             r"\sqrt",
+             r"\overline",
+@@ -89,6 +89,7 @@ impl MathSpan {
+             r"\vec",
+             r"\widehat",
+             r"\widetilde",
++            r"\|",
+         ];
+         self.tex.contains(['_', '^']) || MARKS.iter().any(|m| self.tex.contains(m))
+     }
+@@ -456,12 +457,23 @@ fn glyphs(chars: &[RawChar], page_h: f32) -> Vec<G> {
+             .clone();
+         // Note: PDFium flags glyphs it could not map; only those are read
+         // through the TeX encoding (a ToUnicode'd "{" must stay "{").
++        // Exception: in TeX OMS (`CMSY`), lowercase ASCII slots 97..=122 are
++        // ALWAYS math symbols (e.g. `107 = 'k'` is `\|`, `102 = 'f'` is `\{`),
++        // never lowercase letters; legacy dvips/pdfTeX CMaps occasionally map
++        // them to literal ASCII `'k'`, so decode via `Enc::Oms`.
+         let t = match c.text {
+             RawText::Unicode(ch) => {
+                 if ch.is_whitespace() {
+                     continue;
+                 }
+-                ch.to_string()
++                if enc == Some(Enc::Oms) && ch.is_ascii_lowercase() {
++                    match encodings::decode(Enc::Oms, ch as u32) {
++                        Some(dec) => format!("{PRE}{dec}"),
++                        None => ch.to_string(),
++                    }
++                } else {
++                    ch.to_string()
++                }
+             }
+             // Note: letters and the ASCII a cmmi font draws as itself stay
+             // plain text.
+@@ -930,12 +942,23 @@ fn spans_in_line(all: &[G], ln: &[usize]) -> Vec<Vec<usize>> {
+     while changed {
+         changed = false;
+         for k in 0..n {
+-            if math[k] || !in_text_math_ok(&g(k).t) {
++            if math[k] {
++                continue;
++            }
++            let is_amp = g(k).t == "&";
++            if !is_amp && !in_text_math_ok(&g(k).t) {
+                 continue;
+             }
+             let sz = g(k).size;
+             let left = k > 0 && math[k - 1] && g(k).x0 - g(k - 1).x1 < 0.6 * sz;
+             let right = k + 1 < n && math[k + 1] && g(k + 1).x0 - g(k).x1 < 0.6 * sz;
++            if is_amp {
++                if left && right {
++                    math[k] = true;
++                    changed = true;
++                }
++                continue;
++            }
+             if left || right {
+                 // Note: a sentence's full stop or comma after math stays text.
+                 if ".,;:".contains(g(k).t.as_str()) && !right {
+diff --git a/crates/liteparse/src/types.rs b/crates/liteparse/src/types.rs
+index 4a763b1..b7e6c0a 100644
+--- a/crates/liteparse/src/types.rs
++++ b/crates/liteparse/src/types.rs
+@@ -529,6 +529,10 @@ pub struct ParsedPage {
+     /// blocks in `blocks`. Empty otherwise.
+     #[serde(skip)]
+     pub model_blocks: Vec<crate::table_model::ModelBlock>,
++    /// Lightweight layout boxes used strictly for single-page header/footer furniture
++    /// suppression (`model_furniture_lines`) without replacing heuristic body segmentation.
++    #[serde(skip)]
++    pub chrome_blocks: Vec<crate::table_model::ModelBlock>,
+     /// Structure-tree nodes for this page (tagged PDFs only). Pre-flattened in
+     /// pre-order. Consumed by the markdown classifier for highest-priority
+     /// heading / figure / table detection.
+diff --git a/packages/node/src/lib.ts b/packages/node/src/lib.ts
+index a8d07a6..8e4e1fc 100644
+--- a/packages/node/src/lib.ts
++++ b/packages/node/src/lib.ts
+@@ -60,8 +60,8 @@ export interface LiteParseConfig {
+    */
+   ocrPageRequestFields?: Record<number, Record<string, string>>;
+   tessdataPath?: string;
+-  /** Built-in OCR engine when no `ocrServerUrl` is set: "tesseract" or "ocria-nano". Default: ocria-nano once pulled (`lit models pull ocria-nano`), else "tesseract". */
+-  ocrBackend?: "tesseract" | "ocria-nano";
++  /** Built-in OCR engine when no `ocrServerUrl` is set: "tesseract", "ocria-nano", "nebula-ocr", "nebula-ocr-small", or "nebula-ocr-tiny". */
++  ocrBackend?: "tesseract" | "ocria-nano" | "nebula-ocr" | "nebula-ocr-small" | "nebula-ocr-tiny";
+   maxPages: number;
+   targetPages?: string;
+   /** Render parsed pages to PNG and return them in `ParseResult.screenshots`. */
+diff --git a/packages/python/pyproject.toml b/packages/python/pyproject.toml
+index 7fcecb6..1ff441a 100644
+--- a/packages/python/pyproject.toml
++++ b/packages/python/pyproject.toml
+@@ -48,11 +48,13 @@ dev = [
+ manifest-path = "../../crates/liteparse-python/Cargo.toml"
+ python-source = "."
+ module-name = "liteparse._liteparse"
+-# Bundle libpdfium alongside the extension module
++# Bundle libpdfium and ONNX Runtime CUDA provider libs alongside the extension module
+ include = [
+     { path = "liteparse/libpdfium.dylib", format = "wheel" },
+     { path = "liteparse/libpdfium.so", format = "wheel" },
+     { path = "liteparse/pdfium.dll", format = "wheel" },
++    { path = "liteparse/libonnxruntime_providers_shared.so", format = "wheel" },
++    { path = "liteparse/libonnxruntime_providers_cuda.so", format = "wheel" },
+ ]
+ 
+ [tool.mypy]
+diff --git a/crates/liteparse/src/ocr/nebula.rs b/crates/liteparse/src/ocr/nebula.rs
+new file mode 100644
+index 0000000..a5fe57e
+--- /dev/null
++++ b/crates/liteparse/src/ocr/nebula.rs
+@@ -0,0 +1,1338 @@
++//! In-process commercial-safe (Apache-2.0) OCR backend backed by `nebula-ocr-core`.
++//!
++//! Runs PP-OCRv6 ONNX models directly inside LiteParse via ONNX Runtime (CPU or CUDA)
++//! with zero HTTP server or serialization overhead.
++
++use std::collections::HashMap;
++use std::sync::{Arc, Mutex, OnceLock};
++
++use nebula_ocr_core::{
++    ChartMathMode, ModelVariant, NebulaChartMathConfig, NebulaChartMathEngine, NebulaOcrConfig,
++    NebulaOcrEngine, NebulaTableLayoutConfig, NebulaTableLayoutEngine, TableMode, TextSpan,
++    WordSubSpan, parse_chart_output,
++};
++
++use super::{OcrEngine, OcrFuture, OcrOptions, OcrResult};
++use crate::error::LiteParseError;
++
++/// In-process `OcrEngine` adapter wrapping [`NebulaOcrEngine`].
++pub struct NebulaOcrLiteParseEngine {
++    engine: NebulaOcrEngine,
++    label: String,
++}
++
++impl NebulaOcrLiteParseEngine {
++    pub fn from_config(config: NebulaOcrConfig, label: impl Into<String>) -> Result<Self, LiteParseError> {
++        let engine = NebulaOcrEngine::new(config)
++            .map_err(|e| LiteParseError::Ocr(format!("nebula-ocr init failed: {e}")))?;
++        Ok(Self {
++            engine,
++            label: label.into(),
++        })
++    }
++}
++
++impl OcrEngine for NebulaOcrLiteParseEngine {
++    fn name(&self) -> &str {
++        &self.label
++    }
++
++    fn recognize<'a, 'b: 'a, 'c: 'a>(
++        &'a self,
++        image_data: &'c [u8],
++        width: u32,
++        height: u32,
++        options: &'b OcrOptions,
++    ) -> OcrFuture<'a> {
++        Box::pin(async move {
++            let regions = self
++                .engine
++                .recognize_rgb(image_data, width, height, &options.language)
++                .map_err(|e| -> Box<dyn std::error::Error + Send + Sync> { Box::new(e) })?;
++            Ok(regions
++                .into_iter()
++                .map(|r| OcrResult {
++                    text: r.text,
++                    bbox: r.bbox,
++                    confidence: r.confidence,
++                    polygon: r.polygon,
++                    words: Vec::new(),
++                    rotation: r.rotation,
++                    faint: false,
++                })
++                .collect())
++        })
++    }
++}
++
++static ENGINE_CACHE: OnceLock<Mutex<HashMap<String, Arc<NebulaOcrLiteParseEngine>>>> =
++    OnceLock::new();
++
++/// Lazily build or reuse a cached in-process `NebulaOcrLiteParseEngine` keyed by
++/// the active resolved configuration (model paths, device, unclip ratio, thread count).
++pub fn lazy_engine(
++    variant_override: Option<ModelVariant>,
++) -> Result<Arc<NebulaOcrLiteParseEngine>, LiteParseError> {
++    let cfg = NebulaOcrConfig::from_env(variant_override)
++        .map_err(|e| LiteParseError::Ocr(format!("nebula-ocr config error: {e}")))?;
++    let key = format!(
++        "{}|{}|{}|{:?}|{:.4}|{:?}|{}|{:?}|{:?}|{:?}",
++        cfg.det_model_path.display(),
++        cfg.rec_model_path.display(),
++        cfg.dict_path.display(),
++        cfg.device,
++        cfg.unclip_ratio,
++        cfg.intra_threads,
++        cfg.rec_batch_size,
++        cfg.script_filter,
++        cfg.det_limit_side_len,
++        cfg.doc_ori_model_path,
++    );
++
++    let cache = ENGINE_CACHE.get_or_init(|| Mutex::new(HashMap::new()));
++    let mut guard = cache
++        .lock()
++        .map_err(|_| LiteParseError::Ocr("nebula-ocr engine cache mutex poisoned".into()))?;
++    if let Some(existing) = guard.get(&key) {
++        return Ok(Arc::clone(existing));
++    }
++
++    let label = match variant_override {
++        Some(ModelVariant::Small) => "nebula-ocr-small",
++        Some(ModelVariant::Tiny) => "nebula-ocr-tiny",
++        Some(ModelVariant::Nano) => "nebula-ocr-nano",
++        None => "nebula-ocr",
++    };
++    let created = Arc::new(NebulaOcrLiteParseEngine::from_config(cfg, label)?);
++    guard.insert(key, Arc::clone(&created));
++    Ok(created)
++}
++
++static TABLE_LAYOUT_CACHE: OnceLock<Mutex<HashMap<String, Arc<NebulaTableLayoutEngine>>>> =
++    OnceLock::new();
++
++/// Lazily build or reuse a cached in-process [`NebulaTableLayoutEngine`] (`PP-DocLayoutV3` +
++/// `SLANet_plus`, Apache-2.0). Returns `Ok(None)` when `NEBULA_OCR_TABLE_MODE=off` or when in
++/// `Auto` mode and the layout models are not present on disk.
++pub fn lazy_table_layout_engine() -> Result<Option<Arc<NebulaTableLayoutEngine>>, LiteParseError> {
++    let cfg = NebulaTableLayoutConfig::from_env()
++        .map_err(|e| LiteParseError::Ocr(format!("nebula table/layout config error: {e}")))?;
++    match cfg.mode {
++        TableMode::Off => return Ok(None),
++        TableMode::Auto if !cfg.models_present() => return Ok(None),
++        TableMode::Auto | TableMode::Slanet => {}
++    }
++
++    let key = format!(
++        "{}|{}|{}|{}|{:.3}|{}|{:?}|{:?}",
++        cfg.layout_model_path.display(),
++        cfg.layout_model_name,
++        cfg.table_model_path.display(),
++        cfg.table_dict_path.display(),
++        cfg.table_score_threshold,
++        cfg.emit_layout_blocks,
++        cfg.device,
++        cfg.intra_threads,
++    );
++
++    let cache = TABLE_LAYOUT_CACHE.get_or_init(|| Mutex::new(HashMap::new()));
++    let mut guard = cache
++        .lock()
++        .map_err(|_| LiteParseError::Ocr("nebula table/layout cache mutex poisoned".into()))?;
++    if let Some(existing) = guard.get(&key) {
++        return Ok(Some(Arc::clone(existing)));
++    }
++
++    let created = Arc::new(
++        NebulaTableLayoutEngine::new(cfg)
++            .map_err(|e| LiteParseError::Ocr(format!("nebula table/layout init failed: {e}")))?,
++    );
++    guard.insert(key, Arc::clone(&created));
++    Ok(Some(created))
++}
++
++static CHARTMATH_CACHE: OnceLock<Mutex<HashMap<String, Arc<NebulaChartMathEngine>>>> =
++    OnceLock::new();
++
++/// Lazily build or reuse a cached in-process [`NebulaChartMathEngine`] (4-Token MTP
++/// Formula-to-LaTeX + Chart-to-Markdown-Table, Apache-2.0).
++/// Returns `Ok(None)` when disabled (`NEBULA_OCR_CHARTMATH=off`) or model files are absent.
++pub fn lazy_chartmath_engine() -> Result<Option<Arc<NebulaChartMathEngine>>, LiteParseError> {
++    let cfg = NebulaChartMathConfig::from_env()
++        .map_err(|e| LiteParseError::Ocr(format!("nebula chartmath config error: {e}")))?;
++    if !cfg.enabled || !cfg.models_present() {
++        return Ok(None);
++    }
++    let key = format!(
++        "{}|{}|{}|{:?}|{:?}",
++        cfg.encoder_path.display(),
++        cfg.decoder_path.display(),
++        cfg.vocab_path.display(),
++        cfg.device,
++        cfg.intra_threads,
++    );
++    let cache = CHARTMATH_CACHE.get_or_init(|| Mutex::new(HashMap::new()));
++    let mut guard = cache
++        .lock()
++        .map_err(|_| LiteParseError::Ocr("nebula chartmath cache mutex poisoned".into()))?;
++    if let Some(existing) = guard.get(&key) {
++        return Ok(Some(Arc::clone(existing)));
++    }
++    let created = Arc::new(
++        NebulaChartMathEngine::new(cfg)
++            .map_err(|e| LiteParseError::Ocr(format!("nebula chartmath init failed: {e}")))?,
++    );
++    guard.insert(key, Arc::clone(&created));
++    Ok(Some(created))
++}
++
++/// Lazily build or reuse a cached dedicated Chart-to-Markdown-Table specialist (`v2.2-Chart`,
++/// Apache-2.0, `NEBULA_OCR_CHART_DIR` / `NEBULA_OCR_CHART`).
++/// Returns `Ok(None)` when disabled (`NEBULA_OCR_CHART=off`) or model files are absent.
++pub fn lazy_chart_engine() -> Result<Option<Arc<NebulaChartMathEngine>>, LiteParseError> {
++    let cfg = NebulaChartMathConfig::from_chart_env()
++        .map_err(|e| LiteParseError::Ocr(format!("nebula chart config error: {e}")))?;
++    if !cfg.enabled || !cfg.models_present() {
++        return Ok(None);
++    }
++    let key = format!(
++        "chart|{}|{}|{}|{:?}|{:?}",
++        cfg.encoder_path.display(),
++        cfg.decoder_path.display(),
++        cfg.vocab_path.display(),
++        cfg.device,
++        cfg.intra_threads,
++    );
++    let cache = CHARTMATH_CACHE.get_or_init(|| Mutex::new(HashMap::new()));
++    let mut guard = cache
++        .lock()
++        .map_err(|_| LiteParseError::Ocr("nebula chart cache mutex poisoned".into()))?;
++    if let Some(existing) = guard.get(&key) {
++        return Ok(Some(Arc::clone(existing)));
++    }
++    let created = Arc::new(
++        NebulaChartMathEngine::new(cfg)
++            .map_err(|e| LiteParseError::Ocr(format!("nebula chart init failed: {e}")))?,
++    );
++    guard.insert(key, Arc::clone(&created));
++    Ok(Some(created))
++}
++
++#[derive(Clone)]
++struct ChartSpan {
++    x0: f32,
++    y0: f32,
++    x1: f32,
++    y1: f32,
++    text: String,
++    is_num: bool,
++}
++
++fn is_chart_numeric(s: &str) -> bool {
++    let t = s.trim();
++    if t.is_empty() {
++        return false;
++    }
++    let cleaned = t
++        .trim_start_matches(['$', '€', '£', '¥', '+', '-', '−', '~', '<', '>'])
++        .trim_end_matches(['%', 'K', 'M', 'B', 'k', 'm', 'b'])
++        .replace(',', "");
++    !cleaned.is_empty() && cleaned.parse::<f64>().is_ok()
++}
++
++/// True if a span group contains at least `min_rows` distinct y-rows where a non-numeric
++/// category label sits to the left of a numeric value on roughly the same y-row (<= 8 pt).
++/// Used by `split_chart_panels` so vertical splits ONLY happen between independent side-by-side
++/// chart panels (never slicing columns off a single multi-series chart!).
++fn has_labeled_data_rows(spans: &[ChartSpan], min_rows: usize) -> bool {
++    let mut row_ys: Vec<f32> = Vec::new();
++    for num in spans.iter().filter(|s| s.is_num) {
++        let ny = 0.5 * (num.y0 + num.y1);
++        let has_left_label = spans.iter().any(|lbl| {
++            !lbl.is_num
++                && lbl.x1 <= num.x0 + 4.0
++                && (0.5 * (lbl.y0 + lbl.y1) - ny).abs() <= 8.0
++        });
++        if has_left_label && !row_ys.iter().any(|&ry| (ry - ny).abs() <= 6.0) {
++            row_ys.push(ny);
++            if row_ys.len() >= min_rows {
++                return true;
++            }
++        }
++    }
++    false
++}
++
++/// Recursively split a multi-panel born-digital chart (e.g. a 3x2 small-multiples grid)
++/// along wide interior whitespace gutters ONLY when BOTH halves independently contain
++/// labeled data rows (>=2 rows with left label + numeric value).
++fn split_chart_panels(spans: Vec<ChartSpan>, depth: usize) -> Vec<Vec<ChartSpan>> {
++    if depth >= 4 || spans.len() < 8 {
++        return vec![spans];
++    }
++
++    // 1. Try horizontal splits (stacked rows of panels, y-gap >= 20 pt), widest gap first.
++    let mut by_y = spans.clone();
++    by_y.sort_by(|a, b| a.y0.total_cmp(&b.y0));
++    let mut max_y = by_y[0].y1;
++    let mut y_cuts: Vec<(f32, f32)> = Vec::new();
++    for s in &by_y[1..] {
++        let gap = s.y0 - max_y;
++        if gap >= 20.0 {
++            y_cuts.push((gap, 0.5 * (max_y + s.y0)));
++        }
++        max_y = max_y.max(s.y1);
++    }
++    y_cuts.sort_by(|a, b| b.0.total_cmp(&a.0));
++    for (_, y_cut) in y_cuts {
++        let (top, bot): (Vec<_>, Vec<_>) = spans
++            .iter()
++            .cloned()
++            .partition(|s| 0.5 * (s.y0 + s.y1) < y_cut);
++        if has_labeled_data_rows(&top, 2) && has_labeled_data_rows(&bot, 2) {
++            let mut out = split_chart_panels(top, depth + 1);
++            out.extend(split_chart_panels(bot, depth + 1));
++            return out;
++        }
++    }
++
++    // 2. Try vertical splits (side-by-side panels, x-gap >= 16 pt), widest gap first.
++    // Testing all candidate gaps (not just the single widest) ensures an internal bar-area
++    // whitespace gap doesn't mask a real inter-panel column gutter.
++    let mut by_x = spans.clone();
++    by_x.sort_by(|a, b| a.x0.total_cmp(&b.x0));
++    let mut max_x = by_x[0].x1;
++    let mut x_cuts: Vec<(f32, f32)> = Vec::new();
++    for s in &by_x[1..] {
++        let gap = s.x0 - max_x;
++        if gap >= 16.0 {
++            x_cuts.push((gap, 0.5 * (max_x + s.x0)));
++        }
++        max_x = max_x.max(s.x1);
++    }
++    x_cuts.sort_by(|a, b| b.0.total_cmp(&a.0));
++    for (_, x_cut) in x_cuts {
++        let (left, right): (Vec<_>, Vec<_>) = spans
++            .iter()
++            .cloned()
++            .partition(|s| 0.5 * (s.x0 + s.x1) < x_cut);
++        if has_labeled_data_rows(&left, 2) && has_labeled_data_rows(&right, 2) {
++            let mut out = split_chart_panels(left, depth + 1);
++            out.extend(split_chart_panels(right, depth + 1));
++            return out;
++        }
++    }
++
++    vec![spans]
++}
++
++/// Assemble a clean structured Markdown table (optional title + rows) from one vector chart panel.
++fn assemble_vector_chart_panel(panel: &[ChartSpan]) -> Option<([f32; 4], Option<String>, Vec<Vec<String>>)> {
++    if panel.len() < 4 {
++        return None;
++    }
++    let mut bx = [f32::INFINITY, f32::INFINITY, f32::NEG_INFINITY, f32::NEG_INFINITY];
++    for s in panel {
++        bx[0] = bx[0].min(s.x0);
++        bx[1] = bx[1].min(s.y0);
++        bx[2] = bx[2].max(s.x1);
++        bx[3] = bx[3].max(s.y1);
++    }
++
++    // Group spans into y-rows (5 pt tolerance)
++    let mut sorted = panel.to_vec();
++    sorted.sort_by(|a, b| {
++        let ay = 0.5 * (a.y0 + a.y1);
++        let by = 0.5 * (b.y0 + b.y1);
++        ay.total_cmp(&by).then_with(|| a.x0.total_cmp(&b.x0))
++    });
++    let mut y_rows: Vec<(f32, Vec<ChartSpan>)> = Vec::new();
++    for s in sorted {
++        let yc = 0.5 * (s.y0 + s.y1);
++        if let Some(last) = y_rows.last_mut()
++            && (yc - last.0).abs() <= 5.0
++        {
++            last.1.push(s);
++            let n = last.1.len() as f32;
++            last.0 = last.1.iter().map(|t| 0.5 * (t.y0 + t.y1)).sum::<f32>() / n;
++        } else {
++            y_rows.push((yc, vec![s]));
++        }
++    }
++    for (_, row) in &mut y_rows {
++        row.sort_by(|a, b| a.x0.total_cmp(&b.x0));
++    }
++
++    // Identify and filter pure numeric axis tick rows (e.g. "0.00  0.25  0.50  0.75  1.00")
++    let is_axis_tick_row = |row: &[ChartSpan]| -> bool {
++        if row.len() < 3 || !row.iter().all(|s| s.is_num) {
++            return false;
++        }
++        let nums: Vec<f64> = row
++            .iter()
++            .filter_map(|s| {
++                s.text
++                    .trim()
++                    .trim_start_matches(['$', '€', '£', '+', '-', '−'])
++                    .trim_end_matches(['%', 'K', 'M', 'B'])
++                    .replace(',', "")
++                    .parse::<f64>()
++                    .ok()
++            })
++            .collect();
++        nums.len() == row.len() && nums.windows(2).all(|w| w[1] > w[0])
++    };
++    let filtered_rows: Vec<(f32, Vec<ChartSpan>)> = y_rows
++        .into_iter()
++        .filter(|(_, r)| !is_axis_tick_row(r))
++        .collect();
++
++    // Cluster x-centers of numeric values across rows to find true data series columns
++    // (excludes lone trendline/reference annotations that only appear on 1 row).
++    let mut num_xs: Vec<f32> = Vec::new();
++    for (_, row) in &filtered_rows {
++        for s in row {
++            if s.is_num {
++                num_xs.push(0.5 * (s.x0 + s.x1));
++            }
++        }
++    }
++    if num_xs.len() < 3 {
++        return None;
++    }
++    num_xs.sort_by(|a, b| a.total_cmp(b));
++    let mut col_clusters: Vec<(f32, usize)> = Vec::new();
++    for x in num_xs {
++        if let Some(last) = col_clusters.last_mut()
++            && (x - last.0).abs() <= 10.0
++        {
++            last.0 = (last.0 * last.1 as f32 + x) / (last.1 + 1) as f32;
++            last.1 += 1;
++        } else {
++            col_clusters.push((x, 1));
++        }
++    }
++    let max_col_cnt = col_clusters.iter().map(|c| c.1).max().unwrap_or(0);
++    let min_col_cnt = 2usize.max((max_col_cnt + 1) / 2);
++    let val_cols: Vec<f32> = col_clusters
++        .into_iter()
++        .filter(|&(_, cnt)| cnt >= min_col_cnt)
++        .map(|(xc, _)| xc)
++        .collect();
++    if val_cols.is_empty() {
++        return None;
++    }
++    let min_val_x = val_cols[0];
++
++    // Identify data rows: rows having >= 1 numeric item matching a true value column
++    let mut data_row_indices: Vec<usize> = Vec::new();
++    for (ri, (_, row)) in filtered_rows.iter().enumerate() {
++        let hits = row
++            .iter()
++            .filter(|s| {
++                s.is_num
++                    && val_cols
++                        .iter()
++                        .any(|&vc| (0.5 * (s.x0 + s.x1) - vc).abs() <= 20.0)
++            })
++            .count();
++        if hits >= 1 {
++            data_row_indices.push(ri);
++        }
++    }
++    if data_row_indices.len() < 2 {
++        return None;
++    }
++    let first_data_y = filtered_rows[data_row_indices[0]].0;
++
++    // Collect row labels (including wrapped multi-line left labels attached to their nearest data row)
++    let mut row_labels: Vec<Vec<(f32, f32, String)>> = vec![Vec::new(); data_row_indices.len()];
++    let mut row_vals: Vec<Vec<String>> = vec![vec![String::new(); val_cols.len()]; data_row_indices.len()];
++
++    for (di, &ri) in data_row_indices.iter().enumerate() {
++        let (_, ref row) = filtered_rows[ri];
++        for s in row {
++            let xc = 0.5 * (s.x0 + s.x1);
++            if s.is_num {
++                if let Some((ci, _)) = val_cols
++                    .iter()
++                    .enumerate()
++                    .min_by(|a, b| (xc - a.1).abs().total_cmp(&(xc - b.1).abs()))
++                    && (xc - val_cols[ci]).abs() <= 22.0
++                {
++                    if row_vals[di][ci].is_empty() {
++                        row_vals[di][ci] = s.text.clone();
++                    }
++                }
++            } else if s.x1 <= min_val_x + 4.0 {
++                row_labels[di].push((0.5 * (s.y0 + s.y1), s.x0, s.text.clone()));
++            }
++        }
++    }
++
++    // Attach wrapped left-side label lines (non-data rows sitting to the left of min_val_x near a data row)
++    for (ri, (yc, row)) in filtered_rows.iter().enumerate() {
++        if data_row_indices.contains(&ri) || *yc < first_data_y - 12.0 {
++            continue;
++        }
++        let left_texts: Vec<&ChartSpan> = row
++            .iter()
++            .filter(|s| !s.is_num && s.x1 <= min_val_x + 4.0)
++            .collect();
++        if left_texts.is_empty() || left_texts.len() != row.len() {
++            continue;
++        }
++        if let Some((di, _)) = data_row_indices
++            .iter()
++            .enumerate()
++            .min_by(|a, b| (yc - filtered_rows[*a.1].0).abs().total_cmp(&(yc - filtered_rows[*b.1].0).abs()))
++            && (yc - filtered_rows[data_row_indices[di]].0).abs() <= 14.0
++        {
++            for s in left_texts {
++                row_labels[di].push((0.5 * (s.y0 + s.y1), s.x0, s.text.clone()));
++            }
++        }
++    }
++
++    // Build header row + optional panel title from non-numeric items above the first data row
++    let mut col_headers: Vec<String> = (0..val_cols.len())
++        .map(|i| {
++            if val_cols.len() == 1 {
++                "Value".to_string()
++            } else {
++                format!("Series {}", i + 1)
++            }
++        })
++        .collect();
++    let mut title_parts: Vec<String> = Vec::new();
++    for (ri, (yc, row)) in filtered_rows.iter().enumerate() {
++        if data_row_indices.contains(&ri) || *yc >= first_data_y - 5.0 {
++            continue;
++        }
++        // Skip repeated binary legend rows like "Yes No Yes No Yes No..."
++        let uniq: std::collections::HashSet<&str> = row.iter().map(|s| s.text.trim()).collect();
++        if row.len() >= 4 && uniq.len() <= 2 {
++            continue;
++        }
++        // Skip trendline legend entries ("Linear (...)")
++        let non_trend: Vec<&ChartSpan> = row
++            .iter()
++            .filter(|s| !s.text.trim().to_ascii_lowercase().starts_with("linear"))
++            .collect();
++        if non_trend.is_empty() {
++            continue;
++        }
++        if val_cols.len() == 1 {
++            // Single-series chart: leftmost non-trend header is the series/panel name!
++            if col_headers[0] == "Value" {
++                col_headers[0] = non_trend[0].text.trim().to_string();
++            }
++        } else if non_trend.len() >= 2 {
++            // Multi-column header row: map each item to its nearest value column
++            for s in &non_trend {
++                let xc = 0.5 * (s.x0 + s.x1);
++                if let Some((ci, _)) = val_cols
++                    .iter()
++                    .enumerate()
++                    .min_by(|a, b| (xc - a.1).abs().total_cmp(&(xc - b.1).abs()))
++                    && (xc - val_cols[ci]).abs() <= 30.0
++                {
++                    col_headers[ci] = s.text.trim().to_string();
++                }
++            }
++        } else if non_trend.len() == 1 && non_trend[0].text.len() >= 12 {
++            title_parts.push(non_trend[0].text.trim().to_string());
++        }
++    }
++
++    let mut rows: Vec<Vec<String>> = Vec::with_capacity(data_row_indices.len() + 1);
++    let mut hdr = Vec::with_capacity(val_cols.len() + 1);
++    hdr.push("Category".to_string());
++    hdr.extend(col_headers);
++    rows.push(hdr);
++
++    let mut non_empty_label_rows = 0usize;
++    for di in 0..data_row_indices.len() {
++        let mut lbls = row_labels[di].clone();
++        lbls.sort_by(|a, b| a.0.total_cmp(&b.0).then_with(|| a.1.total_cmp(&b.1)));
++        let label = lbls
++            .into_iter()
++            .map(|(_, _, t)| t)
++            .collect::<Vec<_>>()
++            .join(" ");
++        if label.is_empty() {
++            continue;
++        }
++        non_empty_label_rows += 1;
++        let mut r = Vec::with_capacity(val_cols.len() + 1);
++        r.push(label);
++        r.extend(row_vals[di].clone());
++        rows.push(r);
++    }
++    if non_empty_label_rows < 2 {
++        return None;
++    }
++
++    let title = if title_parts.is_empty() {
++        None
++    } else {
++        Some(title_parts.join(" "))
++    };
++    Some((bx, title, rows))
++}
++
++/// Try to extract structured chart table(s) directly from born-digital PDF vector `TextItem`s
++/// inside a detected `chart` bounding box `bx`. Returns empty `Vec` for raster/scanned/unlabeled
++/// charts so the caller falls back cleanly to the neural `v2.2-Chart` specialist!
++fn try_extract_vector_chart_tables(
++    page: &crate::types::ParsedPage,
++    bx: [f32; 4],
++) -> Vec<([f32; 4], Option<String>, Vec<Vec<String>>)> {
++    let spans: Vec<ChartSpan> = page
++        .text_items
++        .iter()
++        .filter(|it| {
++            it.confidence.is_none()
++                && !it.text.trim().is_empty()
++                && it.width > 0.0
++                && it.height > 0.0
++                && {
++                    let cx = it.x + 0.5 * it.width;
++                    let cy = it.y + 0.5 * it.height;
++                    cx >= bx[0] - 10.0
++                        && cx <= bx[2] + 10.0
++                        && cy >= bx[1] - 18.0
++                        && cy <= bx[3] + 10.0
++                }
++        })
++        .map(|it| {
++            let txt = it.text.trim().to_string();
++            let is_num = is_chart_numeric(&txt);
++            ChartSpan {
++                x0: it.x,
++                y0: it.y,
++                x1: it.x + it.width,
++                y1: it.y + it.height,
++                text: txt,
++                is_num,
++            }
++        })
++        .collect();
++    if spans.len() < 6 || spans.len() > 240 || spans.iter().filter(|s| s.is_num).count() < 4 {
++        return Vec::new();
++    }
++    let panels = split_chart_panels(spans, 0);
++    panels
++        .into_iter()
++        .filter_map(|p| assemble_vector_chart_panel(&p))
++        .collect()
++}
++
++fn push_chart_table_and_caption(
++    tables: &mut Vec<crate::table_model::ModelTable>,
++    page: &mut crate::types::ParsedPage,
++    bx: [f32; 4],
++    rows: &[Vec<String>],
++    caption: Option<String>,
++) {
++    if rows.len() >= 2 {
++        let n_cols = rows.iter().map(|r| r.len()).max().unwrap_or(0);
++        if n_cols >= 2 {
++            let n_rows = rows.len();
++            let row_h = ((bx[3] - bx[1]).max(1.0)) / (n_rows as f32);
++            let col_w = ((bx[2] - bx[0]).max(1.0)) / (n_cols as f32);
++            let mut cells = Vec::with_capacity(n_rows * n_cols);
++            for (r, row) in rows.iter().enumerate() {
++                for c in 0..n_cols {
++                    let text = row.get(c).cloned().unwrap_or_default();
++                    let x0 = bx[0] + (c as f32) * col_w;
++                    let y0 = bx[1] + (r as f32) * row_h;
++                    cells.push(crate::table_model::decode::GridCell {
++                        r0: r,
++                        c0: c,
++                        r1: r,
++                        c1: c,
++                        text,
++                        bx: [
++                            x0 as f64,
++                            y0 as f64,
++                            (x0 + col_w) as f64,
++                            (y0 + row_h) as f64,
++                        ],
++                    });
++                }
++            }
++            tables.push(crate::table_model::ModelTable {
++                bbox: crate::types::Rect {
++                    x: bx[0],
++                    y: bx[1],
++                    width: (bx[2] - bx[0]).max(0.0),
++                    height: (bx[3] - bx[1]).max(0.0),
++                },
++                grid: crate::table_model::decode::Grid {
++                    cells,
++                    head_rows: vec![0],
++                    n_rows,
++                    n_cols,
++                },
++            });
++        }
++    }
++    if let Some(caption) = caption {
++        let cap_rect = crate::types::Rect {
++            x: bx[0],
++            y: (bx[1] - 10.0).max(0.0),
++            width: (bx[2] - bx[0]).max(1.0),
++            height: 9.0,
++        };
++        let cap_item = crate::types::TextItem {
++            text: caption.clone(),
++            x: cap_rect.x,
++            y: cap_rect.y,
++            width: cap_rect.width,
++            height: cap_rect.height,
++            font_size: Some(9.5),
++            ..Default::default()
++        };
++        let new_item_idx = page.text_items.len();
++        page.text_items.push(cap_item.clone());
++        let insert_at = page
++            .projected_lines
++            .iter()
++            .position(|pl| pl.bbox.y > cap_rect.y)
++            .unwrap_or(page.projected_lines.len());
++        let region_path = if !page.projected_lines.is_empty() {
++            page.projected_lines[insert_at.min(page.projected_lines.len() - 1)]
++                .region_path
++                .clone()
++        } else {
++            Vec::new()
++        };
++        page.projected_lines.insert(
++            insert_at,
++            crate::types::ProjectedLine {
++                text: caption,
++                bbox: cap_rect,
++                anchor: crate::types::Anchor::Left,
++                indent_x: bx[0],
++                dominant_font_size: 9.5,
++                font_size_is_estimated: false,
++                heading_font_size: None,
++                dominant_font_name: None,
++                all_bold: false,
++                all_italic: false,
++                all_mono: false,
++                all_strike: false,
++                spans: vec![cap_item],
++                span_item_indices: vec![new_item_idx],
++                rtl: false,
++                region_path,
++                mcid: None,
++                in_figure: false,
++            },
++        );
++    }
++}
++
++/// Convert a [`crate::types::ParsedPage`]'s merged text items (born-digital words + OCR regions)
++/// into page-point [`TextSpan`]s and populate `page.model_tables` (and optionally
++/// `page.model_blocks`) using `engine`.
++pub fn populate_page_tables_and_layout(
++    engine: &NebulaTableLayoutEngine,
++    page: &mut crate::types::ParsedPage,
++    rgb_data: &[u8],
++    img_w: u32,
++    img_h: u32,
++) -> Result<(usize, usize), LiteParseError> {
++    let mut spans = Vec::with_capacity(page.text_items.len());
++    for item in &page.text_items {
++        if item.text.trim().is_empty() || item.width <= 0.0 || item.height <= 0.0 {
++            continue;
++        }
++        let words = item
++            .words
++            .iter()
++            .filter(|w| !w.text.trim().is_empty() && w.width > 0.0 && w.height > 0.0)
++            .map(|w| WordSubSpan {
++                bbox: [w.x, w.y, w.x + w.width, w.y + w.height],
++                text: w.text.clone(),
++            })
++            .collect();
++        spans.push(TextSpan {
++            bbox: [item.x, item.y, item.x + item.width, item.y + item.height],
++            text: item.text.clone(),
++            words,
++            rotation: item.rotation,
++        });
++    }
++    if spans.is_empty() {
++        return Ok((0, 0));
++    }
++
++    let res = engine
++        .analyze_page_rgb(
++            rgb_data,
++            img_w,
++            img_h,
++            page.page_width,
++            page.page_height,
++            &spans,
++        )
++        .map_err(|e| LiteParseError::Ocr(format!("nebula table/layout failed: {e}")))?;
++
++    let mut tables = Vec::with_capacity(res.tables.len());
++    for t in res.tables {
++        let cells = t
++            .cells
++            .into_iter()
++            .map(|c| crate::table_model::decode::GridCell {
++                r0: c.r0,
++                c0: c.c0,
++                r1: c.r1,
++                c1: c.c1,
++                text: c.text,
++                bx: [
++                    c.bbox[0] as f64,
++                    c.bbox[1] as f64,
++                    c.bbox[2] as f64,
++                    c.bbox[3] as f64,
++                ],
++            })
++            .collect();
++        tables.push(crate::table_model::ModelTable {
++            bbox: crate::types::Rect {
++                x: t.bbox[0],
++                y: t.bbox[1],
++                width: (t.bbox[2] - t.bbox[0]).max(0.0),
++                height: (t.bbox[3] - t.bbox[1]).max(0.0),
++            },
++            grid: crate::table_model::decode::Grid {
++                cells,
++                head_rows: t.head_rows,
++                n_rows: t.n_rows,
++                n_cols: t.n_cols,
++            },
++        });
++    }
++
++    let mut blocks = Vec::with_capacity(res.blocks.len());
++    for b in res.blocks {
++        blocks.push(crate::table_model::ModelBlock {
++            bbox: crate::types::Rect {
++                x: b.bbox[0],
++                y: b.bbox[1],
++                width: (b.bbox[2] - b.bbox[0]).max(0.0),
++                height: (b.bbox[3] - b.bbox[1]).max(0.0),
++            },
++            class: b.class_idx.min(crate::table_model::BLOCK_CLASSES.len() - 1),
++            text: b.text,
++        });
++    }
++
++    let mut chrome_blocks = Vec::with_capacity(res.chrome_blocks.len());
++    for b in &res.chrome_blocks {
++        chrome_blocks.push(crate::table_model::ModelBlock {
++            bbox: crate::types::Rect {
++                x: b.bbox[0],
++                y: b.bbox[1],
++                width: (b.bbox[2] - b.bbox[0]).max(0.0),
++                height: (b.bbox[3] - b.bbox[1]).max(0.0),
++            },
++            class: b.class_idx.min(crate::table_model::BLOCK_CLASSES.len() - 1),
++            text: String::new(),
++        });
++    }
++
++    // Specialist passes:
++    // 1. Formula-to-LaTeX (`v2.1-Math`, opt-in via NEBULA_OCR_CHARTMATH=on)
++    // 2. Hybrid LlamaParse-style Chart-to-Markdown-Table (born-digital vector chart table
++    //    assembler + dedicated neural `v2.2-Chart` specialist for raster/scanned/unlabeled charts,
++    //    active by default unless NEBULA_OCR_CHART=off; 0.00ms on pages without charts!).
++    let math_engine = lazy_chartmath_engine().ok().flatten();
++    let chart_opt_out = std::env::var("NEBULA_OCR_CHART")
++        .map(|v| matches!(v.trim().to_ascii_lowercase().as_str(), "0" | "false" | "off" | "no"))
++        .unwrap_or(false);
++    let chart_enabled = !chart_opt_out;
++
++    // Collect detected table boxes (SLANet+ tables = score 1.0, plus layout "table" blocks)
++    // so a low-confidence false-positive "chart" detection NEVER overwrites a real table,
++    // while genuine charts (chart_score > table_score, no SLANet+ table) still pass through!
++    let mut table_boxes_guard: Vec<([f32; 4], f32)> = tables
++        .iter()
++        .map(|t| {
++            (
++                [t.bbox.x, t.bbox.y, t.bbox.x + t.bbox.width, t.bbox.y + t.bbox.height],
++                1.0f32,
++            )
++        })
++        .collect();
++    for b in &res.chrome_blocks {
++        if b.label.eq_ignore_ascii_case("table") && b.score >= 0.25 {
++            table_boxes_guard.push((b.bbox, b.score));
++        }
++    }
++    let overlaps_stronger_table = |bx: [f32; 4], chart_score: f32| -> bool {
++        let a = ((bx[2] - bx[0]).max(0.0) * (bx[3] - bx[1]).max(0.0)).max(1.0);
++        table_boxes_guard.iter().any(|(tb, tscore)| {
++            *tscore >= chart_score && {
++                let iw = (bx[2].min(tb[2]) - bx[0].max(tb[0])).max(0.0);
++                let ih = (bx[3].min(tb[3]) - bx[1].max(tb[1])).max(0.0);
++                let ta = ((tb[2] - tb[0]).max(0.0) * (tb[3] - tb[1]).max(0.0)).max(1.0);
++                (iw * ih) / a.min(ta) > 0.25
++            }
++        })
++    };
++    let looks_like_dense_table = |bx: [f32; 4]| -> bool {
++        let mut ys: Vec<f32> = page
++            .text_items
++            .iter()
++            .filter(|it| {
++                let cx = it.x + 0.5 * it.width;
++                let cy = it.y + 0.5 * it.height;
++                cx >= bx[0] - 2.0 && cx <= bx[2] + 2.0 && cy >= bx[1] - 2.0 && cy <= bx[3] + 2.0
++            })
++            .map(|it| it.y + 0.5 * it.height)
++            .collect();
++        if ys.len() > 240 {
++            return true;
++        }
++        ys.sort_by(|a, b| a.total_cmp(b));
++        let mut distinct_rows = 0usize;
++        let mut prev_y = f32::NEG_INFINITY;
++        for y in ys {
++            if y - prev_y > 5.0 {
++                distinct_rows += 1;
++                prev_y = y;
++            }
++        }
++        distinct_rows > 26
++    };
++
++    // Third field = allow neural Path B fallback (true only for explicit "chart" detections;
++    // "image"/"figure" detections only run zero-cost Path A born-digital vector chart-to-table,
++    // which self-gates on structured labeled numeric rows so photos/logos have 0 false positives!).
++    let mut raw_targets: Vec<(ChartMathMode, [f32; 4], f32, bool)> = res
++        .chrome_blocks
++        .iter()
++        .filter_map(|b| match b.label.trim().to_ascii_lowercase().as_str() {
++            "display_formula" | "formula" if math_engine.is_some() && b.score >= 0.33 => {
++                Some((ChartMathMode::Math, b.bbox, b.score, true))
++            }
++            "chart"
++                if chart_enabled
++                    && b.score >= 0.24
++                    && !overlaps_stronger_table(b.bbox, b.score)
++                    && !looks_like_dense_table(b.bbox) =>
++            {
++                Some((ChartMathMode::Chart, b.bbox, b.score, true))
++            }
++            "image" | "figure"
++                if chart_enabled
++                    && b.score >= 0.35
++                    && !overlaps_stronger_table(b.bbox, b.score)
++                    && !looks_like_dense_table(b.bbox) =>
++            {
++                Some((ChartMathMode::Chart, b.bbox, b.score, false))
++            }
++            _ => None,
++        })
++        .collect();
++    raw_targets.sort_by(|a, b| b.2.total_cmp(&a.2));
++    let mut targets: Vec<(ChartMathMode, [f32; 4], f32, bool)> = Vec::new();
++    for (mode, bx, score, allow_neural) in raw_targets {
++        let area = ((bx[2] - bx[0]).max(0.0) * (bx[3] - bx[1]).max(0.0)).max(1.0);
++        let dup = targets.iter().any(|(km, kb, _, _)| {
++            *km == mode && {
++                let iw = (bx[2].min(kb[2]) - bx[0].max(kb[0])).max(0.0);
++                let ih = (bx[3].min(kb[3]) - bx[1].max(kb[1])).max(0.0);
++                let ka = ((kb[2] - kb[0]).max(0.0) * (kb[3] - kb[1]).max(0.0)).max(1.0);
++                (iw * ih) / area.min(ka) > 0.55
++            }
++        });
++        if !dup {
++            targets.push((mode, bx, score, allow_neural));
++        }
++    }
++
++    if !targets.is_empty() && page.page_width > 0.0 && page.page_height > 0.0 {
++        let px_x = (img_w as f32) / page.page_width;
++        let px_y = (img_h as f32) / page.page_height;
++        let mut full_img_opt: Option<image::RgbImage> = None;
++        let mut chart_engine_loaded = false;
++        let mut chart_engine: Option<Arc<NebulaChartMathEngine>> = None;
++
++        for (mode, bx, score, allow_neural) in targets {
++            let cx0 = ((bx[0] * px_x) - 4.0).floor().max(0.0) as u32;
++            let cy0 = ((bx[1] * px_y) - 4.0).floor().max(0.0) as u32;
++            let cx1 = ((bx[2] * px_x) + 4.0).ceil().min(img_w as f32) as u32;
++            let cy1 = ((bx[3] * px_y) + 4.0).ceil().min(img_h as f32) as u32;
++            let cw = cx1.saturating_sub(cx0);
++            let ch = cy1.saturating_sub(cy0);
++            let min_dim = match mode {
++                ChartMathMode::Math => (24, 14),
++                ChartMathMode::Chart => (48, 48),
++            };
++            if cw < min_dim.0 || ch < min_dim.1 {
++                continue;
++            }
++            match mode {
++                ChartMathMode::Chart => {
++                    // Path A: Born-digital vector chart-to-table (0.1ms, exact PDFium text,
++                    // splits multi-panel grids cleanly).
++                    let vec_tables = try_extract_vector_chart_tables(page, bx);
++                    if !vec_tables.is_empty() {
++                        // Do NOT delete `page.projected_lines` here: `markdown_layout::classify`
++                        // matches each ModelTable against its enclosed `projected_lines` to place
++                        // it in reading order and suppress matched spans automatically!
++                        for (pbx, title, rows) in vec_tables {
++                            push_chart_table_and_caption(&mut tables, page, pbx, &rows, title);
++                        }
++                        continue;
++                    }
++
++                    // Path B: Raster / scanned / unlabeled chart -> neural `v2.2-Chart` specialist!
++                    // Only invoke neural Chart-to-Table on high-confidence chart boxes that are
++                    // NOT dense native text blocks (avoids false positives on cover pages/tables).
++                    let native_items_in_bx = page
++                        .text_items
++                        .iter()
++                        .filter(|it| {
++                            it.confidence.is_none()
++                                && !it.text.trim().is_empty()
++                                && {
++                                    let icx = it.x + 0.5 * it.width;
++                                    let icy = it.y + 0.5 * it.height;
++                                    icx >= bx[0] - 2.0
++                                        && icx <= bx[2] + 2.0
++                                        && icy >= bx[1] - 2.0
++                                        && icy <= bx[3] + 2.0
++                                }
++                        })
++                        .count();
++                    if !allow_neural || score < 0.35 || native_items_in_bx >= 25 {
++                        continue;
++                    }
++                    if !chart_engine_loaded {
++                        chart_engine = lazy_chart_engine().ok().flatten();
++                        chart_engine_loaded = true;
++                    }
++                    let Some(c_eng) = chart_engine.as_ref() else {
++                        continue;
++                    };
++                    if full_img_opt.is_none() {
++                        full_img_opt = image::RgbImage::from_raw(img_w, img_h, rgb_data.to_vec());
++                    }
++                    let Some(full_img) = full_img_opt.as_ref() else {
++                        continue;
++                    };
++                    let crop = image::imageops::crop_imm(full_img, cx0, cy0, cw, ch).to_image();
++                    let Ok(pred) = c_eng.recognize_crop(&crop, ChartMathMode::Chart) else {
++                        continue;
++                    };
++                    if pred.is_empty() {
++                        continue;
++                    }
++                    let parsed = parse_chart_output(&pred);
++                    if parsed.rows.len() >= 2 {
++                        push_chart_table_and_caption(
++                            &mut tables,
++                            page,
++                            bx,
++                            &parsed.rows,
++                            parsed.caption,
++                        );
++                    }
++                }
++                ChartMathMode::Math => {
++                    let Some(cm_engine) = math_engine.as_ref() else {
++                        continue;
++                    };
++                    // Never overwrite clean native vector PDF text (e.g. born-digital arXiv PDFs)
++                    // with OCR-predicted LaTeX; only invoke the visual math head when the box is
++                    // OCR-sourced, empty, has broken Unicode/font mappings, or exhibits legacy
++                    // Computer Modern math-font glyph collisions (e.g. `\|` mapped to `k` -> `ka∧bk`).
++                    let mut native_cnt = 0usize;
++                    let mut native_has_corruption = false;
++                    for it in &page.text_items {
++                        let icx = it.x + 0.5 * it.width;
++                        let icy = it.y + 0.5 * it.height;
++                        if icx >= bx[0] - 2.0
++                            && icx <= bx[2] + 2.0
++                            && icy >= bx[1] - 2.0
++                            && icy <= bx[3] + 2.0
++                            && it.confidence.is_none()
++                            && !it.text.trim().is_empty()
++                        {
++                            native_cnt += 1;
++                            if it.has_unicode_map_error
++                                || it.font_is_buggy
++                                || it.text.chars().any(|c| ('\u{E000}'..='\u{F8FF}').contains(&c))
++                                || ((it.text.contains("ka") || it.text.contains("bk") || it.text.contains("kak"))
++                                    && (it.text.contains('∧')
++                                        || it.text.contains('∗')
++                                        || it.text.contains('&')
++                                        || it.text.contains('=')))
++                            {
++                                native_has_corruption = true;
++                            }
++                        }
++                    }
++                    if native_cnt > 0 && !native_has_corruption {
++                        continue;
++                    }
++                    if full_img_opt.is_none() {
++                        full_img_opt = image::RgbImage::from_raw(img_w, img_h, rgb_data.to_vec());
++                    }
++                    let Some(full_img) = full_img_opt.as_ref() else {
++                        continue;
++                    };
++                    let crop = image::imageops::crop_imm(full_img, cx0, cy0, cw, ch).to_image();
++                    let Ok(pred) = cm_engine.recognize_crop(&crop, ChartMathMode::Math) else {
++                        continue;
++                    };
++                    if pred.is_empty() {
++                        continue;
++                    }
++                    let formula_text = format!("$$ {pred} $$");
++                    let formula_rect = crate::types::Rect {
++                        x: bx[0],
++                        y: bx[1],
++                        width: (bx[2] - bx[0]).max(1.0),
++                        height: (bx[3] - bx[1]).max(1.0),
++                    };
++                    let formula_item = crate::types::TextItem {
++                        text: formula_text.clone(),
++                        x: formula_rect.x,
++                        y: formula_rect.y,
++                        width: formula_rect.width,
++                        height: formula_rect.height,
++                        font_size: Some(10.0),
++                        ..Default::default()
++                    };
++                    page.text_items.retain(|it| {
++                        let icx = it.x + 0.5 * it.width;
++                        let icy = it.y + 0.5 * it.height;
++                        !(icx >= bx[0] - 2.0
++                            && icx <= bx[2] + 2.0
++                            && icy >= bx[1] - 2.0
++                            && icy <= bx[3] + 2.0)
++                    });
++                    let new_item_idx = page.text_items.len();
++                    page.text_items.push(formula_item.clone());
++
++                    // Update page.projected_lines in-place (preserving XY-cut region_path & order)
++                    let mut first_pos: Option<usize> = None;
++                    let mut template_region_path: Vec<u16> = Vec::new();
++                    let mut template_font_size: f32 = 10.0;
++                    let mut i = 0usize;
++                    while i < page.projected_lines.len() {
++                        let pl = &page.projected_lines[i];
++                        let pcx = pl.bbox.x + 0.5 * pl.bbox.width;
++                        let pcy = pl.bbox.y + 0.5 * pl.bbox.height;
++                        if pcx >= bx[0] - 2.0
++                            && pcx <= bx[2] + 2.0
++                            && pcy >= bx[1] - 2.0
++                            && pcy <= bx[3] + 2.0
++                        {
++                            if first_pos.is_none() {
++                                first_pos = Some(i);
++                                template_region_path = pl.region_path.clone();
++                                template_font_size = pl.dominant_font_size;
++                            }
++                            page.projected_lines.remove(i);
++                        } else {
++                            i += 1;
++                        }
++                    }
++                    let insert_at = first_pos.unwrap_or_else(|| {
++                        page.projected_lines
++                            .iter()
++                            .position(|pl| pl.bbox.y > formula_rect.y)
++                            .unwrap_or(page.projected_lines.len())
++                    });
++                    if template_region_path.is_empty() && !page.projected_lines.is_empty() {
++                        let neighbor = insert_at.min(page.projected_lines.len() - 1);
++                        template_region_path = page.projected_lines[neighbor].region_path.clone();
++                        template_font_size = page.projected_lines[neighbor].dominant_font_size;
++                    }
++                    page.projected_lines.insert(
++                        insert_at,
++                        crate::types::ProjectedLine {
++                            text: formula_text,
++                            bbox: formula_rect,
++                            anchor: crate::types::Anchor::Left,
++                            indent_x: bx[0],
++                            dominant_font_size: template_font_size,
++                            font_size_is_estimated: false,
++                            heading_font_size: None,
++                            dominant_font_name: None,
++                            all_bold: false,
++                            all_italic: false,
++                            all_mono: false,
++                            all_strike: false,
++                            spans: vec![formula_item],
++                            span_item_indices: vec![new_item_idx],
++                            rtl: false,
++                            region_path: template_region_path,
++                            mcid: None,
++                            in_figure: false,
++                        },
++                    );
++                }
++            }
++        }
++    }
++
++    let n_tables = tables.len();
++    let n_blocks = blocks.len();
++    if !tables.is_empty() {
++        page.model_tables = tables;
++    }
++    if !chrome_blocks.is_empty() {
++        // Synthesize lightweight `UnitClass` hints for `markdown_layout::classify::model_vetoes_table`
++        // when PP-DocLayout found 0 tables AND >= 3 confident prose/heading blocks (including >= 1
++        // heading) on a non-numeric-table page — stops LiteParse's heuristic `global_ruled_tables`
++        // from swallowing multi-column bordered prose cards (e.g. proxy statement roadmaps) into a
++        // single giant fake table, while preserving 100% of genuine borderless numeric tables!
++        let has_layout_table = res
++            .chrome_blocks
++            .iter()
++            .any(|b| b.label.eq_ignore_ascii_case("table") && b.score >= 0.25);
++        let prose_blocks: Vec<&nebula_ocr_core::table_layout::DetectedLayoutBlock> = res
++            .chrome_blocks
++            .iter()
++            .filter(|b| {
++                b.score >= 0.50
++                    && matches!(
++                        b.label.trim().to_ascii_lowercase().as_str(),
++                        "text" | "paragraph_title" | "doc_title" | "abstract"
++                    )
++            })
++            .collect();
++        let heading_blocks = prose_blocks
++            .iter()
++            .filter(|b| {
++                matches!(
++                    b.label.trim().to_ascii_lowercase().as_str(),
++                    "paragraph_title" | "doc_title"
++                )
++            })
++            .count();
++        // Also catch bordered multi-column prose cards on lightweight CPU layout models
++        // (`pp-doclayout-s`) where the whole card is detected as a large non-table region
++        // (`image`/`chart` >= 45% page area) plus `>= 3` text regions and `0` tables, while
++        // the page text items inside are prose sentences rather than numeric table cells.
++        let page_area = (page.page_width * page.page_height).max(1.0);
++        let large_non_table_card = res.chrome_blocks.iter().find(|b| {
++            b.score >= 0.45
++                && b.label.eq_ignore_ascii_case("image")
++                && ((b.bbox[2] - b.bbox[0]) * (b.bbox[3] - b.bbox[1])) >= 0.42 * page_area
++        });
++        let cpu_prose_card = n_tables == 0
++            && !has_layout_table
++            && large_non_table_card.is_some_and(|card| {
++                let mut inside_cnt = 0usize;
++                let mut inside_chars = 0usize;
++                let mut long_prose_cnt = 0usize;
++                for it in &page.text_items {
++                    let s = it.text.trim();
++                    let ch = s.chars().count();
++                    if ch == 0 {
++                        continue;
++                    }
++                    let icx = it.x + 0.5 * it.width;
++                    let icy = it.y + 0.5 * it.height;
++                    if icx >= card.bbox[0] - 4.0
++                        && icx <= card.bbox[2] + 4.0
++                        && icy >= card.bbox[1] - 4.0
++                        && icy <= card.bbox[3] + 4.0
++                    {
++                        inside_cnt += 1;
++                        inside_chars += ch;
++                        if ch >= 45 && s.contains(' ') {
++                            long_prose_cnt += 1;
++                        }
++                    }
++                }
++                inside_cnt >= 20 && inside_chars >= inside_cnt * 14 && long_prose_cnt >= 2
++            });
++        if n_tables == 0
++            && !has_layout_table
++            && ((prose_blocks.len() >= 3 && heading_blocks >= 1) || cpu_prose_card)
++        {
++            // Check page isn't predominantly a numeric financial/dense table
++            let numeric_items = page
++                .text_items
++                .iter()
++                .filter(|it| {
++                    let s = it.text.trim();
++                    !s.is_empty()
++                        && s.len() <= 20
++                        && s.chars().any(|c| c.is_ascii_digit())
++                        && s.chars().all(|c| {
++                            c.is_ascii_digit()
++                                || matches!(c, '$' | '%' | ',' | '.' | '(' | ')' | '-' | '+' | ' ')
++                        })
++                })
++                .count();
++            if numeric_items * 4 < page.text_items.len().max(1) {
++                let mut unit_classes = Vec::with_capacity(page.text_items.len());
++                for it in &page.text_items {
++                    let chars = it.text.trim().chars().count();
++                    if chars == 0 {
++                        continue;
++                    }
++                    let icx = it.x + 0.5 * it.width;
++                    let icy = it.y + 0.5 * it.height;
++                    let matched: Option<(usize, f32)> = prose_blocks
++                        .iter()
++                        .find(|b| {
++                            icx >= b.bbox[0] - 2.0
++                                && icx <= b.bbox[2] + 2.0
++                                && icy >= b.bbox[1] - 2.0
++                                && icy <= b.bbox[3] + 2.0
++                        })
++                        .map(|pb| (pb.class_idx, pb.score))
++                        .or_else(|| {
++                            if cpu_prose_card
++                                && let Some(card) = large_non_table_card
++                                && icx >= card.bbox[0] - 2.0
++                                && icx <= card.bbox[2] + 2.0
++                                && icy >= card.bbox[1] - 2.0
++                                && icy <= card.bbox[3] + 2.0
++                            {
++                                // Text class (index 1 in BLOCK_CLASSES: Title=0, Text=1)
++                                Some((1usize, 0.85f32))
++                            } else {
++                                None
++                            }
++                        });
++                    if let Some((raw_cidx, score)) = matched {
++                        let mut probs = vec![0.0f32; crate::table_model::BLOCK_CLASSES.len()];
++                        let cidx = raw_cidx.min(probs.len() - 1);
++                        probs[cidx] = score.clamp(0.5, 0.99);
++                        unit_classes.push(crate::table_model::UnitClass {
++                            bbox: crate::types::Rect {
++                                x: it.x,
++                                y: it.y,
++                                width: it.width,
++                                height: it.height,
++                            },
++                            chars,
++                            probs,
++                        });
++                    }
++                }
++                if unit_classes.len() >= 6 {
++                    page.model_classes = unit_classes;
++                }
++            }
++        }
++        page.chrome_blocks = chrome_blocks;
++    }
++    if !blocks.is_empty() {
++        page.model_blocks = blocks;
++        crate::resegment::resegment_by_model_blocks(page);
++    }
++    Ok((n_tables, n_blocks))
++}

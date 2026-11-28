@@ -1,0 +1,42 @@
+[project]
+name = "training"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.12"
+dependencies = [
+    "albumentations>=2.0.8",
+    "lmdb>=3.0.0",
+    "matplotlib>=3.11.2",
+    "ml-dtypes>=0.7.0",
+    "onnx>=1.17.0",
+    "onnxruntime>=1.32.0",
+    "opencv-python-headless>=5.1.0.95",
+    "packaging>=26.4",
+    "paddle2onnx>=2.1.0",
+    "paddlepaddle-gpu==3.3.0",
+    "pillow>=12.1.0",
+    "pyarrow>=26.0.1",
+    "pyclipper>=1.4.0",
+    "pyyaml>=6.0.4",
+    "rapidfuzz>=3.14.6",
+    "requests>=2.34.2",
+    "scikit-image>=0.26.0",
+    "scipy>=1.18.1",
+    "shapely>=2.2.0",
+    "tqdm>=4.70.1",
+]
+
+[project.scripts]
+training = "training:main"
+
+[[tool.uv.index]]
+name = "paddle-cu130"
+url = "https://www.paddlepaddle.org.cn/packages/stable/cu130/"
+explicit = true
+
+[tool.uv.sources]
+paddlepaddle-gpu = { index = "paddle-cu130" }
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"

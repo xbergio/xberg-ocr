@@ -1,0 +1,115 @@
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:68: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[nebula-layout-1c] Model params=3,472,090 (~13.89 MB FP32)
+[nebula-layout-1c] Loaded PP-DocLayoutV3 Distill Corpus: train=9432 val=560
+step     1/8000 | w= 512 bs= 32 | loss=40.2929 (ema=40.2929) | lr=5.00e-06 | 0.03 steps/s | 29.8s [cls=16.230 giou=1.137 l1=0.400 ord=0.289]
+step   100/8000 | w= 512 bs= 32 | loss= 7.0902 (ema= 7.1095) | lr=5.00e-04 | 1.81 steps/s | 55.3s [cls=1.670 giou=0.531 l1=0.188 ord=0.179]
+step   200/8000 | w= 512 bs= 32 | loss= 5.8849 (ema= 5.9369) | lr=1.00e-03 | 2.42 steps/s | 82.6s [cls=1.484 giou=0.415 l1=0.138 ord=0.144]
+step   300/8000 | w= 512 bs= 32 | loss= 5.2317 (ema= 5.1935) | lr=1.50e-03 | 2.74 steps/s | 109.6s [cls=1.409 giou=0.352 l1=0.097 ord=0.119]
+step   400/8000 | w= 512 bs= 32 | loss= 4.8989 (ema= 4.8506) | lr=1.50e-03 | 2.95 steps/s | 135.6s [cls=1.391 giou=0.318 l1=0.082 ord=0.083]
+step   500/8000 | w= 512 bs= 32 | loss= 4.5130 (ema= 4.5349) | lr=1.50e-03 | 3.10 steps/s | 161.4s [cls=1.313 giou=0.283 l1=0.076 ord=0.069]
+  [EVAL step=500] REAL_CER=69.25% (exact=30.75%) | SYNTH_CER=52.63% (exact=47.37%) | Rec@0.5=49.4% Prec=22.3% TableRec=47.4% ChartRec=94.7% mIoU=0.706
+/home/ubuntu/nebula-ocr/training/train_nebula_layout_1c.py:287: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(
+/home/ubuntu/nebula-ocr/training/train_nebula_layout_1c.py:276: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  num = torch.tensor([self.topk], dtype=torch.int32)
+  [EXPORT] New best (score=54.67%)! Saved /home/ubuntu/nebula-ocr/models/nebula-layout-1c/nebula-layout-1c.onnx (14.27 MB FP32, F1=30.7%, TableRec=47.4%)
+step   600/8000 | w= 512 bs= 32 | loss= 4.5303 (ema= 4.3675) | lr=1.49e-03 | 3.09 steps/s | 194.2s [cls=1.402 giou=0.252 l1=0.068 ord=0.085]
+step   700/8000 | w= 512 bs= 32 | loss= 4.1513 (ema= 4.1433) | lr=1.49e-03 | 3.19 steps/s | 219.8s [cls=1.249 giou=0.246 l1=0.058 ord=0.077]
+step   800/8000 | w= 512 bs= 32 | loss= 4.6123 (ema= 4.1825) | lr=1.48e-03 | 3.26 steps/s | 245.5s [cls=1.463 giou=0.248 l1=0.059 ord=0.089]
+step   900/8000 | w= 512 bs= 32 | loss= 3.7554 (ema= 3.9767) | lr=1.48e-03 | 3.30 steps/s | 272.6s [cls=1.197 giou=0.197 l1=0.048 ord=0.080]
+step  1000/8000 | w= 512 bs= 32 | loss= 3.8536 (ema= 3.8995) | lr=1.47e-03 | 3.35 steps/s | 298.2s [cls=1.151 giou=0.232 l1=0.049 ord=0.076]
+  [EVAL step=1000] REAL_CER=60.36% (exact=39.64%) | SYNTH_CER=39.91% (exact=60.09%) | Rec@0.5=56.5% Prec=30.5% TableRec=60.1% ChartRec=96.8% mIoU=0.737
+  [EXPORT] New best (score=45.65%)! Saved /home/ubuntu/nebula-ocr/models/nebula-layout-1c/nebula-layout-1c.onnx (14.27 MB FP32, F1=39.6%, TableRec=60.1%)
+step  1100/8000 | w= 512 bs= 32 | loss= 3.8542 (ema= 3.8763) | lr=1.46e-03 | 3.35 steps/s | 327.9s [cls=1.217 giou=0.204 l1=0.052 ord=0.084]
+step  1200/8000 | w= 512 bs= 32 | loss= 3.7980 (ema= 3.8314) | lr=1.45e-03 | 3.38 steps/s | 355.1s [cls=1.175 giou=0.211 l1=0.044 ord=0.090]
+step  1300/8000 | w= 512 bs= 32 | loss= 3.6727 (ema= 3.7383) | lr=1.44e-03 | 3.41 steps/s | 380.8s [cls=1.154 giou=0.204 l1=0.046 ord=0.063]
+step  1400/8000 | w= 512 bs= 32 | loss= 3.6831 (ema= 3.7122) | lr=1.43e-03 | 3.44 steps/s | 406.4s [cls=1.215 giou=0.183 l1=0.040 ord=0.075]
+step  1500/8000 | w= 512 bs= 32 | loss= 3.4754 (ema= 3.6377) | lr=1.41e-03 | 3.46 steps/s | 433.8s [cls=1.070 giou=0.193 l1=0.051 ord=0.074]
+  [EVAL step=1500] REAL_CER=54.78% (exact=45.22%) | SYNTH_CER=21.49% (exact=78.51%) | Rec@0.5=62.5% Prec=35.4% TableRec=78.5% ChartRec=97.9% mIoU=0.770
+  [EXPORT] New best (score=36.89%)! Saved /home/ubuntu/nebula-ocr/models/nebula-layout-1c/nebula-layout-1c.onnx (14.27 MB FP32, F1=45.2%, TableRec=78.5%)
+step  1600/8000 | w= 512 bs= 32 | loss= 3.6747 (ema= 3.6087) | lr=1.40e-03 | 3.45 steps/s | 463.5s [cls=1.202 giou=0.191 l1=0.047 ord=0.053]
+step  1700/8000 | w= 512 bs= 32 | loss= 3.6606 (ema= 3.5574) | lr=1.38e-03 | 3.47 steps/s | 489.3s [cls=1.214 giou=0.176 l1=0.049 ord=0.071]
+step  1800/8000 | w= 512 bs= 32 | loss= 3.5575 (ema= 3.5309) | lr=1.37e-03 | 3.49 steps/s | 516.4s [cls=1.134 giou=0.178 l1=0.043 ord=0.101]
+step  1900/8000 | w= 512 bs= 32 | loss= 3.4208 (ema= 3.4898) | lr=1.35e-03 | 3.50 steps/s | 542.3s [cls=1.134 giou=0.167 l1=0.037 ord=0.071]
+step  2000/8000 | w= 512 bs= 32 | loss= 3.5605 (ema= 3.5216) | lr=1.33e-03 | 3.52 steps/s | 568.0s [cls=1.156 giou=0.187 l1=0.039 ord=0.060]
+  [EVAL step=2000] REAL_CER=52.76% (exact=47.24%) | SYNTH_CER=21.49% (exact=78.51%) | Rec@0.5=63.7% Prec=37.6% TableRec=78.5% ChartRec=98.9% mIoU=0.792
+  [EXPORT] New best (score=35.62%)! Saved /home/ubuntu/nebula-ocr/models/nebula-layout-1c/nebula-layout-1c.onnx (14.27 MB FP32, F1=47.2%, TableRec=78.5%)
+step  2100/8000 | w= 512 bs= 32 | loss= 3.5329 (ema= 3.4388) | lr=1.31e-03 | 3.50 steps/s | 599.3s [cls=1.133 giou=0.181 l1=0.051 ord=0.073]
+step  2200/8000 | w= 512 bs= 32 | loss= 3.3518 (ema= 3.3846) | lr=1.29e-03 | 3.52 steps/s | 625.0s [cls=1.114 giou=0.162 l1=0.039 ord=0.068]
+step  2300/8000 | w= 512 bs= 32 | loss= 3.3543 (ema= 3.3589) | lr=1.27e-03 | 3.53 steps/s | 650.8s [cls=1.087 giou=0.171 l1=0.037 ord=0.075]
+step  2400/8000 | w= 512 bs= 32 | loss= 3.2100 (ema= 3.3111) | lr=1.25e-03 | 3.54 steps/s | 678.1s [cls=1.068 giou=0.151 l1=0.038 ord=0.074]
+step  2500/8000 | w= 512 bs= 32 | loss= 3.2562 (ema= 3.3512) | lr=1.22e-03 | 3.55 steps/s | 703.9s [cls=1.092 giou=0.159 l1=0.032 ord=0.058]
+  [EVAL step=2500] REAL_CER=52.39% (exact=47.61%) | SYNTH_CER=28.51% (exact=71.49%) | Rec@0.5=66.1% Prec=37.2% TableRec=71.5% ChartRec=95.8% mIoU=0.776
+step  2600/8000 | w= 512 bs= 32 | loss= 3.4094 (ema= 3.2894) | lr=1.20e-03 | 3.54 steps/s | 733.7s [cls=1.173 giou=0.147 l1=0.037 ord=0.080]
+step  2700/8000 | w= 512 bs= 32 | loss= 3.3500 (ema= 3.2541) | lr=1.17e-03 | 3.55 steps/s | 760.9s [cls=1.125 giou=0.164 l1=0.036 ord=0.053]
+step  2800/8000 | w= 512 bs= 32 | loss= 3.2718 (ema= 3.3281) | lr=1.15e-03 | 3.56 steps/s | 786.5s [cls=1.131 giou=0.142 l1=0.036 ord=0.068]
+step  2900/8000 | w= 512 bs= 32 | loss= 3.2664 (ema= 3.2371) | lr=1.12e-03 | 3.57 steps/s | 812.2s [cls=1.091 giou=0.159 l1=0.036 ord=0.061]
+step  3000/8000 | w= 512 bs= 32 | loss= 3.2587 (ema= 3.2257) | lr=1.10e-03 | 3.57 steps/s | 839.5s [cls=1.075 giou=0.156 l1=0.040 ord=0.075]
+  [EVAL step=3000] REAL_CER=51.86% (exact=48.14%) | SYNTH_CER=28.95% (exact=71.05%) | Rec@0.5=64.6% Prec=38.4% TableRec=71.1% ChartRec=98.9% mIoU=0.787
+step  3100/8000 | w= 512 bs= 32 | loss= 3.1022 (ema= 3.1916) | lr=1.07e-03 | 3.57 steps/s | 868.2s [cls=1.077 giou=0.141 l1=0.027 ord=0.053]
+step  3200/8000 | w= 512 bs= 32 | loss= 3.0970 (ema= 3.1483) | lr=1.04e-03 | 3.58 steps/s | 894.0s [cls=1.068 giou=0.137 l1=0.029 ord=0.066]
+step  3300/8000 | w= 512 bs= 32 | loss= 3.0383 (ema= 3.0984) | lr=1.01e-03 | 3.58 steps/s | 921.2s [cls=1.064 giou=0.137 l1=0.027 ord=0.044]
+step  3400/8000 | w= 512 bs= 32 | loss= 3.1048 (ema= 3.1083) | lr=9.86e-04 | 3.59 steps/s | 947.1s [cls=1.102 giou=0.135 l1=0.028 ord=0.045]
+step  3500/8000 | w= 512 bs= 32 | loss= 3.0785 (ema= 3.0968) | lr=9.58e-04 | 3.60 steps/s | 972.9s [cls=1.066 giou=0.140 l1=0.028 ord=0.053]
+  [EVAL step=3500] REAL_CER=49.55% (exact=50.45%) | SYNTH_CER=23.25% (exact=76.75%) | Rec@0.5=68.0% Prec=40.1% TableRec=76.8% ChartRec=97.9% mIoU=0.796
+  [EXPORT] New best (score=34.54%)! Saved /home/ubuntu/nebula-ocr/models/nebula-layout-1c/nebula-layout-1c.onnx (14.27 MB FP32, F1=50.5%, TableRec=76.8%)
+step  3600/8000 | w= 512 bs= 32 | loss= 3.0768 (ema= 3.1009) | lr=9.29e-04 | 3.59 steps/s | 1004.0s [cls=1.098 giou=0.130 l1=0.027 ord=0.048]
+step  3700/8000 | w= 512 bs= 32 | loss= 3.0083 (ema= 3.0433) | lr=8.99e-04 | 3.59 steps/s | 1029.9s [cls=1.029 giou=0.140 l1=0.027 ord=0.058]
+step  3800/8000 | w= 512 bs= 32 | loss= 3.1214 (ema= 3.0529) | lr=8.70e-04 | 3.60 steps/s | 1055.7s [cls=1.114 giou=0.133 l1=0.032 ord=0.040]
+step  3900/8000 | w= 512 bs= 32 | loss= 2.8700 (ema= 2.9857) | lr=8.40e-04 | 3.60 steps/s | 1082.8s [cls=1.056 giou=0.112 l1=0.027 ord=0.039]
+step  4000/8000 | w= 512 bs= 32 | loss= 2.9684 (ema= 2.9997) | lr=8.10e-04 | 3.61 steps/s | 1108.6s [cls=1.060 giou=0.127 l1=0.030 ord=0.039]
+  [EVAL step=4000] REAL_CER=48.40% (exact=51.60%) | SYNTH_CER=21.93% (exact=78.07%) | Rec@0.5=70.8% Prec=40.6% TableRec=78.1% ChartRec=96.8% mIoU=0.805
+  [EXPORT] New best (score=33.67%)! Saved /home/ubuntu/nebula-ocr/models/nebula-layout-1c/nebula-layout-1c.onnx (14.27 MB FP32, F1=51.6%, TableRec=78.1%)
+step  4100/8000 | w= 512 bs= 32 | loss= 3.1584 (ema= 3.0091) | lr=7.80e-04 | 3.60 steps/s | 1138.3s [cls=1.075 giou=0.146 l1=0.037 ord=0.057]
+step  4200/8000 | w= 512 bs= 32 | loss= 2.9364 (ema= 2.9476) | lr=7.50e-04 | 3.60 steps/s | 1165.7s [cls=1.020 giou=0.137 l1=0.031 ord=0.033]
+step  4300/8000 | w= 512 bs= 32 | loss= 2.9581 (ema= 2.9344) | lr=7.20e-04 | 3.61 steps/s | 1191.5s [cls=1.067 giou=0.124 l1=0.022 ord=0.044]
+step  4400/8000 | w= 512 bs= 32 | loss= 2.9502 (ema= 2.9249) | lr=6.90e-04 | 3.61 steps/s | 1217.3s [cls=1.025 giou=0.137 l1=0.024 ord=0.042]
+step  4500/8000 | w= 512 bs= 32 | loss= 2.8354 (ema= 2.9138) | lr=6.60e-04 | 3.62 steps/s | 1244.7s [cls=0.983 giou=0.134 l1=0.024 ord=0.036]
+  [EVAL step=4500] REAL_CER=47.91% (exact=52.09%) | SYNTH_CER=21.05% (exact=78.95%) | Rec@0.5=70.1% Prec=41.4% TableRec=78.9% ChartRec=98.9% mIoU=0.802
+  [EXPORT] New best (score=32.82%)! Saved /home/ubuntu/nebula-ocr/models/nebula-layout-1c/nebula-layout-1c.onnx (14.27 MB FP32, F1=52.1%, TableRec=78.9%)
+step  4600/8000 | w= 512 bs= 32 | loss= 2.8357 (ema= 2.9042) | lr=6.31e-04 | 3.61 steps/s | 1274.4s [cls=1.045 giou=0.107 l1=0.025 ord=0.045]
+step  4700/8000 | w= 512 bs= 32 | loss= 2.8728 (ema= 2.8804) | lr=6.01e-04 | 3.62 steps/s | 1300.1s [cls=1.025 giou=0.124 l1=0.026 ord=0.037]
+step  4800/8000 | w= 512 bs= 32 | loss= 2.8624 (ema= 2.8922) | lr=5.72e-04 | 3.62 steps/s | 1327.5s [cls=1.051 giou=0.108 l1=0.022 ord=0.054]
+step  4900/8000 | w= 512 bs= 32 | loss= 2.6751 (ema= 2.8390) | lr=5.44e-04 | 3.62 steps/s | 1353.5s [cls=0.987 giou=0.104 l1=0.022 ord=0.039]
+step  5000/8000 | w= 512 bs= 32 | loss= 2.9856 (ema= 2.8148) | lr=5.15e-04 | 3.62 steps/s | 1381.0s [cls=1.014 giou=0.144 l1=0.028 ord=0.049]
+  [EVAL step=5000] REAL_CER=47.55% (exact=52.45%) | SYNTH_CER=24.12% (exact=75.88%) | Rec@0.5=71.4% Prec=41.4% TableRec=75.9% ChartRec=96.8% mIoU=0.800
+step  5100/8000 | w= 512 bs= 32 | loss= 2.9737 (ema= 2.8584) | lr=4.87e-04 | 3.62 steps/s | 1409.7s [cls=1.078 giou=0.119 l1=0.026 ord=0.050]
+step  5200/8000 | w= 512 bs= 32 | loss= 2.7638 (ema= 2.7926) | lr=4.60e-04 | 3.62 steps/s | 1435.5s [cls=1.018 giou=0.111 l1=0.025 ord=0.027]
+step  5300/8000 | w= 512 bs= 32 | loss= 2.8464 (ema= 2.8133) | lr=4.33e-04 | 3.62 steps/s | 1462.8s [cls=1.004 giou=0.130 l1=0.022 ord=0.035]
+step  5400/8000 | w= 512 bs= 32 | loss= 2.8116 (ema= 2.7805) | lr=4.06e-04 | 3.63 steps/s | 1488.7s [cls=1.019 giou=0.118 l1=0.023 ord=0.034]
+step  5500/8000 | w= 512 bs= 32 | loss= 2.7373 (ema= 2.7611) | lr=3.80e-04 | 3.63 steps/s | 1514.5s [cls=1.016 giou=0.107 l1=0.020 ord=0.032]
+  [EVAL step=5500] REAL_CER=46.39% (exact=53.61%) | SYNTH_CER=20.61% (exact=79.39%) | Rec@0.5=71.6% Prec=42.8% TableRec=79.4% ChartRec=98.9% mIoU=0.810
+  [EXPORT] New best (score=31.86%)! Saved /home/ubuntu/nebula-ocr/models/nebula-layout-1c/nebula-layout-1c.onnx (14.27 MB FP32, F1=53.6%, TableRec=79.4%)
+step  5600/8000 | w= 512 bs= 32 | loss= 2.6265 (ema= 2.7571) | lr=3.55e-04 | 3.62 steps/s | 1545.7s [cls=0.964 giou=0.108 l1=0.021 ord=0.026]
+step  5700/8000 | w= 512 bs= 32 | loss= 2.7073 (ema= 2.7574) | lr=3.31e-04 | 3.63 steps/s | 1571.4s [cls=1.003 giou=0.104 l1=0.020 ord=0.039]
+step  5800/8000 | w= 512 bs= 32 | loss= 2.6304 (ema= 2.7426) | lr=3.07e-04 | 3.63 steps/s | 1597.2s [cls=0.978 giou=0.099 l1=0.020 ord=0.041]
+step  5900/8000 | w= 512 bs= 32 | loss= 2.7719 (ema= 2.7710) | lr=2.84e-04 | 3.63 steps/s | 1624.4s [cls=1.006 giou=0.114 l1=0.022 ord=0.039]
+step  6000/8000 | w= 512 bs= 32 | loss= 2.6810 (ema= 2.7545) | lr=2.61e-04 | 3.64 steps/s | 1650.2s [cls=1.026 giou=0.096 l1=0.020 ord=0.025]
+  [EVAL step=6000] REAL_CER=45.33% (exact=54.67%) | SYNTH_CER=24.56% (exact=75.44%) | Rec@0.5=72.8% Prec=43.8% TableRec=75.4% ChartRec=98.9% mIoU=0.822
+step  6100/8000 | w= 512 bs= 32 | loss= 2.6401 (ema= 2.7276) | lr=2.40e-04 | 3.63 steps/s | 1678.8s [cls=0.967 giou=0.108 l1=0.021 ord=0.031]
+step  6200/8000 | w= 512 bs= 32 | loss= 2.7996 (ema= 2.7035) | lr=2.19e-04 | 3.63 steps/s | 1706.0s [cls=1.004 giou=0.121 l1=0.023 ord=0.034]
+step  6300/8000 | w= 512 bs= 32 | loss= 2.6270 (ema= 2.6847) | lr=2.00e-04 | 3.64 steps/s | 1731.8s [cls=0.964 giou=0.105 l1=0.022 ord=0.033]
+step  6400/8000 | w= 512 bs= 32 | loss= 2.7180 (ema= 2.7026) | lr=1.81e-04 | 3.64 steps/s | 1757.5s [cls=0.984 giou=0.113 l1=0.024 ord=0.034]
+step  6500/8000 | w= 512 bs= 32 | loss= 2.6559 (ema= 2.6625) | lr=1.63e-04 | 3.64 steps/s | 1784.8s [cls=1.005 giou=0.095 l1=0.019 ord=0.040]
+  [EVAL step=6500] REAL_CER=43.75% (exact=56.25%) | SYNTH_CER=24.12% (exact=75.88%) | Rec@0.5=71.9% Prec=46.2% TableRec=75.9% ChartRec=98.9% mIoU=0.825
+  [EXPORT] New best (score=31.46%)! Saved /home/ubuntu/nebula-ocr/models/nebula-layout-1c/nebula-layout-1c.onnx (14.27 MB FP32, F1=56.3%, TableRec=75.9%)
+step  6600/8000 | w= 512 bs= 32 | loss= 2.5041 (ema= 2.6605) | lr=1.47e-04 | 3.64 steps/s | 1814.4s [cls=0.946 giou=0.088 l1=0.021 ord=0.038]
+step  6700/8000 | w= 512 bs= 32 | loss= 2.6237 (ema= 2.6572) | lr=1.31e-04 | 3.64 steps/s | 1840.0s [cls=0.976 giou=0.105 l1=0.020 ord=0.023]
+step  6800/8000 | w= 512 bs= 32 | loss= 2.6227 (ema= 2.6512) | lr=1.16e-04 | 3.64 steps/s | 1867.2s [cls=0.997 giou=0.094 l1=0.020 ord=0.031]
+step  6900/8000 | w= 512 bs= 32 | loss= 2.6723 (ema= 2.6533) | lr=1.03e-04 | 3.65 steps/s | 1893.0s [cls=0.964 giou=0.117 l1=0.021 ord=0.023]
+step  7000/8000 | w= 512 bs= 32 | loss= 2.6116 (ema= 2.6546) | lr=9.03e-05 | 3.65 steps/s | 1918.8s [cls=0.953 giou=0.106 l1=0.022 ord=0.035]
+  [EVAL step=7000] REAL_CER=44.29% (exact=55.71%) | SYNTH_CER=25.00% (exact=75.00%) | Rec@0.5=72.5% Prec=45.2% TableRec=75.0% ChartRec=98.9% mIoU=0.825
+step  7100/8000 | w= 512 bs= 32 | loss= 2.6494 (ema= 2.6468) | lr=7.90e-05 | 3.64 steps/s | 1949.0s [cls=0.985 giou=0.102 l1=0.020 ord=0.035]
+step  7200/8000 | w= 512 bs= 32 | loss= 2.6592 (ema= 2.6520) | lr=6.88e-05 | 3.65 steps/s | 1974.8s [cls=1.003 giou=0.097 l1=0.022 ord=0.034]
+step  7300/8000 | w= 512 bs= 32 | loss= 2.7673 (ema= 2.6444) | lr=5.98e-05 | 3.65 steps/s | 2000.6s [cls=1.013 giou=0.115 l1=0.021 ord=0.027]
+step  7400/8000 | w= 512 bs= 32 | loss= 2.5454 (ema= 2.6151) | lr=5.19e-05 | 3.65 steps/s | 2027.8s [cls=0.981 giou=0.087 l1=0.018 ord=0.031]
+step  7500/8000 | w= 512 bs= 32 | loss= 2.6885 (ema= 2.6302) | lr=4.52e-05 | 3.65 steps/s | 2053.6s [cls=1.005 giou=0.104 l1=0.017 ord=0.033]
+  [EVAL step=7500] REAL_CER=43.77% (exact=56.23%) | SYNTH_CER=24.56% (exact=75.44%) | Rec@0.5=72.5% Prec=45.9% TableRec=75.4% ChartRec=98.9% mIoU=0.825
+step  7600/8000 | w= 512 bs= 32 | loss= 2.6169 (ema= 2.6439) | lr=3.98e-05 | 3.65 steps/s | 2082.2s [cls=0.968 giou=0.103 l1=0.022 ord=0.030]
+step  7700/8000 | w= 512 bs= 32 | loss= 2.6528 (ema= 2.6134) | lr=3.55e-05 | 3.65 steps/s | 2109.4s [cls=0.997 giou=0.100 l1=0.021 ord=0.028]
+step  7800/8000 | w= 512 bs= 32 | loss= 2.6656 (ema= 2.6048) | lr=3.24e-05 | 3.65 steps/s | 2135.1s [cls=0.985 giou=0.105 l1=0.022 ord=0.032]
+step  7900/8000 | w= 512 bs= 32 | loss= 2.5494 (ema= 2.6193) | lr=3.06e-05 | 3.66 steps/s | 2160.8s [cls=0.960 giou=0.094 l1=0.019 ord=0.034]
+step  8000/8000 | w= 512 bs= 32 | loss= 2.8263 (ema= 2.6496) | lr=3.00e-05 | 3.66 steps/s | 2188.0s [cls=1.035 giou=0.111 l1=0.023 ord=0.045]
+  [EVAL step=8000] REAL_CER=43.59% (exact=56.41%) | SYNTH_CER=24.56% (exact=75.44%) | Rec@0.5=72.3% Prec=46.3% TableRec=75.4% ChartRec=98.9% mIoU=0.825
+[nebula-layout-1c] DONE in 2190.9s | best_score=31.46% | out=/home/ubuntu/nebula-ocr/models/nebula-layout-1c

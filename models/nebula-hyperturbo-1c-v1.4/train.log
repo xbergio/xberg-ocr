@@ -1,0 +1,190 @@
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:68: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[nebula-v1.4] Student vocab=332, Teacher vocab=298 (exact 1:1 map)
+[shard] Loaded  48032 real crops from docmatix_clean_train
+[shard] Loaded  11717 real crops from cordv2_clean_train
+[shard] Loaded  19151 real crops from olmocr_archival_train
+[shard] Loaded   1071 real crops from clean_commercial_val
+[nebula-v1.4] Loaded frozen v1.0-SOTA Teacher (4,304,514 params)
+[nebula-v1.4] Model params=681,868 (~2.73 MB FP32, 0.00ms delta!)
+  [EVAL step=0] REAL_VAL_CER=3.75% (exact=97.00%) | LATINEXT_VAL_CER=0.82% (exact=83.33%)
+step     1/4000 | w= 320 bs=160 | loss= 0.0081 (ema= 0.0081) | lr=2.00e-06 | 0.08 steps/s | 12.2s [kl=1.7571]
+step   100/4000 | w= 480 bs=160 | loss= 0.0428 (ema= 0.0439) | lr=2.00e-04 | 0.92 steps/s | 108.8s [kl=0.4979]
+step   200/4000 | w= 480 bs=160 | loss= 0.0288 (ema= 0.0370) | lr=4.00e-04 | 1.37 steps/s | 145.5s [kl=0.3102]
+step   300/4000 | w= 480 bs=160 | loss= 0.0287 (ema= 0.0318) | lr=3.99e-04 | 1.74 steps/s | 172.2s [kl=0.2560]
+step   400/4000 | w= 480 bs=160 | loss= 0.0234 (ema= 0.0310) | lr=3.97e-04 | 2.10 steps/s | 190.1s [kl=0.2198]
+step   500/4000 | w= 480 bs=160 | loss= 0.0393 (ema= 0.0318) | lr=3.94e-04 | 2.37 steps/s | 210.8s [kl=0.2163]
+  [EVAL step=500] REAL_VAL_CER=4.15% (exact=92.00%) | LATINEXT_VAL_CER=1.24% (exact=78.33%)
+    [REAL     ] GT  : AQUA BOTTLE
+    [REAL     ] PRED: AQUA BOTTLE
+    [REAL     ] GT  : LONGAN
+    [REAL     ] PRED: LONGAN
+    [YORUBA   ] GT  : Wákàtí ọmọ bọ̀ ẹ̀rọ ńlá àsìkò ìràwọ̀ ẹnu
+    [YORUBA   ] PRED: Wákàtí ọmọ bọ̀ ẹ̀rọ ńlá àsìkò ìràwọ̀ ẹnu
+    [YORUBA   ] GT  : àlọ́ òtítọ́ jẹ́
+    [YORUBA   ] PRED: àlọ́ òtítọ́ jẹ́
+    [EURO_SCAN] GT  : If you are using a Mellanox HCA, make sure
+    [EURO_SCAN] PRED: If you are using a Mellanx HCA, make sure
+    [EURO_SCAN] GT  : (ii) Handleidings Gdańsk forêt. señor
+    [EURO_SCAN] PRED: (ii) Handleidings Gdańsk forêt. señor
+    [IPA      ] GT  : /təˈrɪfɪk/ adj. excellent; wonderful ->
+    [IPA      ] PRED: /təˈrɪfɪk/ adj. excellent; wonderful ->
+    [IPA      ] GT  : terminate /ˈtɜːmɪneɪt/ -> TERMINATE
+    [IPA      ] PRED: terminate /ˈtːmɪnen/ -> TERMINATE
+  [EXPORT] New best (score=3.33%)! Saved /home/ubuntu/nebula-ocr/models/nebula-hyperturbo-1c-v1.4/nebula_nano_rec.onnx (2.72 MB FP32)
+step   600/4000 | w= 480 bs=160 | loss= 0.0506 (ema= 0.0388) | lr=3.89e-04 | 2.64 steps/s | 227.0s [kl=0.2291]
+step   700/4000 | w= 480 bs=160 | loss= 0.0139 (ema= 0.0292) | lr=3.83e-04 | 2.88 steps/s | 243.1s [kl=0.1671]
+step   800/4000 | w= 480 bs=160 | loss= 0.0398 (ema= 0.0314) | lr=3.76e-04 | 3.10 steps/s | 258.0s [kl=0.2313]
+step   900/4000 | w= 480 bs=160 | loss= 0.0330 (ema= 0.0274) | lr=3.68e-04 | 3.26 steps/s | 276.1s [kl=0.2185]
+step  1000/4000 | w= 480 bs=160 | loss= 0.0157 (ema= 0.0256) | lr=3.58e-04 | 3.42 steps/s | 292.7s [kl=0.1506]
+  [EVAL step=1000] REAL_VAL_CER=3.59% (exact=94.00%) | LATINEXT_VAL_CER=1.18% (exact=77.78%)
+    [REAL     ] GT  : AQUA BOTTLE
+    [REAL     ] PRED: AQUA BOTTLE
+    [REAL     ] GT  : LONGAN
+    [REAL     ] PRED: LONGAN
+    [YORUBA   ] GT  : Wákàtí ọmọ bọ̀ ẹ̀rọ ńlá àsìkò ìràwọ̀ ẹnu
+    [YORUBA   ] PRED: Wákàtí ọmọ bọ̀ ẹ̀rọ ńlá àsìkò ìràwọ̀ ẹnu
+    [YORUBA   ] GT  : àlọ́ òtítọ́ jẹ́
+    [YORUBA   ] PRED: àlọ́ òtítọ́ jẹ́
+    [EURO_SCAN] GT  : If you are using a Mellanox HCA, make sure
+    [EURO_SCAN] PRED: If you are using a Mellanox HCA, make sure
+    [EURO_SCAN] GT  : (ii) Handleidings Gdańsk forêt. señor
+    [EURO_SCAN] PRED: (ii) Handleidings Gdańsk forêt. señor
+    [IPA      ] GT  : /təˈrɪfɪk/ adj. excellent; wonderful ->
+    [IPA      ] PRED: /təˈrɪfɪk/ adj. excellent; wonderful ->
+    [IPA      ] GT  : terminate /ˈtɜːmɪneɪt/ -> TERMINATE
+    [IPA      ] PRED: terminate /ˈtːmɪnen/ -> TERMINATE
+  [EXPORT] New best (score=2.92%)! Saved /home/ubuntu/nebula-ocr/models/nebula-hyperturbo-1c-v1.4/nebula_nano_rec.onnx (2.72 MB FP32)
+step  1100/4000 | w= 480 bs=160 | loss= 0.0381 (ema= 0.0354) | lr=3.48e-04 | 3.57 steps/s | 308.5s [kl=0.1833]
+step  1200/4000 | w= 480 bs=160 | loss= 0.0145 (ema= 0.0259) | lr=3.36e-04 | 3.72 steps/s | 322.4s [kl=0.1696]
+step  1300/4000 | w= 480 bs=160 | loss= 0.0283 (ema= 0.0311) | lr=3.24e-04 | 3.84 steps/s | 338.1s [kl=0.1784]
+step  1400/4000 | w= 480 bs=160 | loss= 0.0239 (ema= 0.0298) | lr=3.10e-04 | 3.96 steps/s | 353.1s [kl=0.1821]
+step  1500/4000 | w= 480 bs=160 | loss= 0.0316 (ema= 0.0262) | lr=2.96e-04 | 4.07 steps/s | 368.6s [kl=0.1743]
+  [EVAL step=1500] REAL_VAL_CER=3.75% (exact=94.25%) | LATINEXT_VAL_CER=1.17% (exact=78.33%)
+    [REAL     ] GT  : AQUA BOTTLE
+    [REAL     ] PRED: AQUA BOTTLE
+    [REAL     ] GT  : LONGAN
+    [REAL     ] PRED: LONGAN
+    [YORUBA   ] GT  : Wákàtí ọmọ bọ̀ ẹ̀rọ ńlá àsìkò ìràwọ̀ ẹnu
+    [YORUBA   ] PRED: Wákàtí ọmọ bọ̀ ẹ̀rọ ńlá àsìkò ìràwọ̀ ẹnu
+    [YORUBA   ] GT  : àlọ́ òtítọ́ jẹ́
+    [YORUBA   ] PRED: àlọ́ òtítọ́ jẹ́
+    [EURO_SCAN] GT  : If you are using a Mellanox HCA, make sure
+    [EURO_SCAN] PRED: If you are using a Mellanox HCA, make sure
+    [EURO_SCAN] GT  : (ii) Handleidings Gdańsk forêt. señor
+    [EURO_SCAN] PRED: (ii) Handleidings Gdańsk forêt. señor
+    [IPA      ] GT  : /təˈrɪfɪk/ adj. excellent; wonderful ->
+    [IPA      ] PRED: /təˈrɪfɪk/ adj. excellent; wonderful ->
+    [IPA      ] GT  : terminate /ˈtɜːmɪneɪt/ -> TERMINATE
+    [IPA      ] PRED: terminate /ˈtːmɪneɪ/ -> TERMINATE
+step  1600/4000 | w= 480 bs=160 | loss= 0.0359 (ema= 0.0241) | lr=2.82e-04 | 4.17 steps/s | 384.0s [kl=0.1771]
+step  1700/4000 | w= 480 bs=160 | loss= 0.0263 (ema= 0.0201) | lr=2.66e-04 | 4.27 steps/s | 398.5s [kl=0.1672]
+step  1800/4000 | w= 480 bs=160 | loss= 0.0373 (ema= 0.0245) | lr=2.51e-04 | 4.37 steps/s | 412.1s [kl=0.1683]
+step  1900/4000 | w= 480 bs=160 | loss= 0.0225 (ema= 0.0291) | lr=2.35e-04 | 4.45 steps/s | 427.1s [kl=0.1477]
+step  2000/4000 | w= 480 bs=160 | loss= 0.0186 (ema= 0.0272) | lr=2.19e-04 | 4.55 steps/s | 440.0s [kl=0.1638]
+  [EVAL step=2000] REAL_VAL_CER=4.18% (exact=93.50%) | LATINEXT_VAL_CER=1.17% (exact=77.22%)
+    [REAL     ] GT  : AQUA BOTTLE
+    [REAL     ] PRED: AQUA BOTTLE
+    [REAL     ] GT  : LONGAN
+    [REAL     ] PRED: LONGAN
+    [YORUBA   ] GT  : Wákàtí ọmọ bọ̀ ẹ̀rọ ńlá àsìkò ìràwọ̀ ẹnu
+    [YORUBA   ] PRED: Wákàtí ọmọ bọ̀ ẹ̀rọ ńlá àsìkò ìràwọ̀ ẹnu
+    [YORUBA   ] GT  : àlọ́ òtítọ́ jẹ́
+    [YORUBA   ] PRED: àlọ́ òtítọ́ jẹ́
+    [EURO_SCAN] GT  : If you are using a Mellanox HCA, make sure
+    [EURO_SCAN] PRED: If you are using a Mellanox HCA, make sure
+    [EURO_SCAN] GT  : (ii) Handleidings Gdańsk forêt. señor
+    [EURO_SCAN] PRED: (ii) Handleidings Gdańsk forêt. señor
+    [IPA      ] GT  : /təˈrɪfɪk/ adj. excellent; wonderful ->
+    [IPA      ] PRED: /təˈrɪfɪk/ adj. excellent; wonderful ->
+    [IPA      ] GT  : terminate /ˈtɜːmɪneɪt/ -> TERMINATE
+    [IPA      ] PRED: terminate /ˈtːmɪneɪ/ -> TERMINATE
+step  2100/4000 | w= 480 bs=160 | loss= 0.0259 (ema= 0.0256) | lr=2.02e-04 | 4.63 steps/s | 453.4s [kl=0.1474]
+step  2200/4000 | w= 480 bs=160 | loss= 0.0267 (ema= 0.0278) | lr=1.86e-04 | 4.72 steps/s | 466.4s [kl=0.1227]
+step  2300/4000 | w= 480 bs=160 | loss= 0.0183 (ema= 0.0270) | lr=1.70e-04 | 4.78 steps/s | 481.2s [kl=0.1502]
+step  2400/4000 | w= 480 bs=160 | loss= 0.0203 (ema= 0.0269) | lr=1.54e-04 | 4.86 steps/s | 494.2s [kl=0.1318]
+step  2500/4000 | w= 480 bs=160 | loss= 0.0163 (ema= 0.0220) | lr=1.38e-04 | 4.92 steps/s | 507.9s [kl=0.1441]
+  [EVAL step=2500] REAL_VAL_CER=3.98% (exact=93.25%) | LATINEXT_VAL_CER=1.14% (exact=78.89%)
+    [REAL     ] GT  : AQUA BOTTLE
+    [REAL     ] PRED: AQUA BOTTLE
+    [REAL     ] GT  : LONGAN
+    [REAL     ] PRED: LONGAN
+    [YORUBA   ] GT  : Wákàtí ọmọ bọ̀ ẹ̀rọ ńlá àsìkò ìràwọ̀ ẹnu
+    [YORUBA   ] PRED: Wákàtí ọmọ bọ̀ ẹ̀rọ ńlá àsìkò ìràwọ̀ ẹnu
+    [YORUBA   ] GT  : àlọ́ òtítọ́ jẹ́
+    [YORUBA   ] PRED: àfọ́ òtítọ́ jẹ́
+    [EURO_SCAN] GT  : If you are using a Mellanox HCA, make sure
+    [EURO_SCAN] PRED: If you are using a Mellanox HCA, make sure
+    [EURO_SCAN] GT  : (ii) Handleidings Gdańsk forêt. señor
+    [EURO_SCAN] PRED: (ii) Handleidings Gdańsk forêt. señor
+    [IPA      ] GT  : /təˈrɪfɪk/ adj. excellent; wonderful ->
+    [IPA      ] PRED: /təˈrɪfɪk/ adj. excellent; wonderful ->
+    [IPA      ] GT  : terminate /ˈtɜːmɪneɪt/ -> TERMINATE
+    [IPA      ] PRED: terminate /ˈtːmɪneɪ/ -> TERMINATE
+step  2600/4000 | w= 480 bs=160 | loss= 0.0297 (ema= 0.0257) | lr=1.23e-04 | 4.99 steps/s | 521.3s [kl=0.1406]
+step  2700/4000 | w= 480 bs=160 | loss= 0.0182 (ema= 0.0234) | lr=1.08e-04 | 5.04 steps/s | 535.4s [kl=0.1478]
+step  2800/4000 | w= 480 bs=160 | loss= 0.0174 (ema= 0.0246) | lr=9.38e-05 | 5.11 steps/s | 548.4s [kl=0.1359]
+step  2900/4000 | w= 480 bs=160 | loss= 0.0235 (ema= 0.0237) | lr=8.05e-05 | 5.15 steps/s | 562.7s [kl=0.1611]
+step  3000/4000 | w= 480 bs=160 | loss= 0.0210 (ema= 0.0256) | lr=6.80e-05 | 5.20 steps/s | 576.5s [kl=0.1473]
+  [EVAL step=3000] REAL_VAL_CER=4.07% (exact=94.00%) | LATINEXT_VAL_CER=1.13% (exact=78.33%)
+    [REAL     ] GT  : AQUA BOTTLE
+    [REAL     ] PRED: AQUA BOTTLE
+    [REAL     ] GT  : LONGAN
+    [REAL     ] PRED: LONGAN
+    [YORUBA   ] GT  : Wákàtí ọmọ bọ̀ ẹ̀rọ ńlá àsìkò ìràwọ̀ ẹnu
+    [YORUBA   ] PRED: Wákàtí ọmọ bọ̀ ẹ̀rọ ńlá àsìkò ìràwọ̀ ẹnu
+    [YORUBA   ] GT  : àlọ́ òtítọ́ jẹ́
+    [YORUBA   ] PRED: àlọ́ òtítọ́ jẹ́
+    [EURO_SCAN] GT  : If you are using a Mellanox HCA, make sure
+    [EURO_SCAN] PRED: If you are using a Mellanox HCA, make sure
+    [EURO_SCAN] GT  : (ii) Handleidings Gdańsk forêt. señor
+    [EURO_SCAN] PRED: (ii) Handleidings Gdańsk forêt. señor
+    [IPA      ] GT  : /təˈrɪfɪk/ adj. excellent; wonderful ->
+    [IPA      ] PRED: /təˈrɪfɪk/ adj. excellent; wonderful ->
+    [IPA      ] GT  : terminate /ˈtɜːmɪneɪt/ -> TERMINATE
+    [IPA      ] PRED: terminate /ˈtːmɪneɪ/ -> TERMINATE
+step  3100/4000 | w= 480 bs=160 | loss= 0.0149 (ema= 0.0227) | lr=5.64e-05 | 5.25 steps/s | 590.8s [kl=0.1513]
+step  3200/4000 | w= 480 bs=160 | loss= 0.0190 (ema= 0.0230) | lr=4.59e-05 | 5.30 steps/s | 603.8s [kl=0.1418]
+step  3300/4000 | w= 480 bs=160 | loss= 0.0311 (ema= 0.0245) | lr=3.63e-05 | 5.35 steps/s | 616.8s [kl=0.1812]
+step  3400/4000 | w= 480 bs=160 | loss= 0.0184 (ema= 0.0242) | lr=2.79e-05 | 5.40 steps/s | 629.8s [kl=0.1790]
+step  3500/4000 | w= 480 bs=160 | loss= 0.0176 (ema= 0.0250) | lr=2.07e-05 | 5.44 steps/s | 643.6s [kl=0.1349]
+  [EVAL step=3500] REAL_VAL_CER=4.05% (exact=93.75%) | LATINEXT_VAL_CER=1.16% (exact=77.78%)
+    [REAL     ] GT  : AQUA BOTTLE
+    [REAL     ] PRED: AQUA BOTTLE
+    [REAL     ] GT  : LONGAN
+    [REAL     ] PRED: LONGAN
+    [YORUBA   ] GT  : Wákàtí ọmọ bọ̀ ẹ̀rọ ńlá àsìkò ìràwọ̀ ẹnu
+    [YORUBA   ] PRED: Wákàtí ọmọ bọ̀ ẹ̀rọ ńlá àsìkò ìràwọ̀ ẹnu
+    [YORUBA   ] GT  : àlọ́ òtítọ́ jẹ́
+    [YORUBA   ] PRED: àfọ́ òtítọ́ jẹ́
+    [EURO_SCAN] GT  : If you are using a Mellanox HCA, make sure
+    [EURO_SCAN] PRED: If you are using a Mellanox HCA, make sure
+    [EURO_SCAN] GT  : (ii) Handleidings Gdańsk forêt. señor
+    [EURO_SCAN] PRED: (ii) Handleidings Gdańsk forêt. señor
+    [IPA      ] GT  : /təˈrɪfɪk/ adj. excellent; wonderful ->
+    [IPA      ] PRED: /təˈrɪfɪk/ adj. excellent; wonderful ->
+    [IPA      ] GT  : terminate /ˈtɜːmɪneɪt/ -> TERMINATE
+    [IPA      ] PRED: terminate /ˈtːmɪneɪ/ -> TERMINATE
+step  3600/4000 | w= 480 bs=160 | loss= 0.0219 (ema= 0.0248) | lr=1.48e-05 | 5.48 steps/s | 657.2s [kl=0.1470]
+step  3700/4000 | w= 480 bs=160 | loss= 0.0135 (ema= 0.0255) | lr=1.01e-05 | 5.51 steps/s | 672.1s [kl=0.1413]
+step  3800/4000 | w= 480 bs=160 | loss= 0.0303 (ema= 0.0222) | lr=6.73e-06 | 5.55 steps/s | 685.1s [kl=0.1664]
+step  3900/4000 | w= 480 bs=160 | loss= 0.0193 (ema= 0.0231) | lr=4.69e-06 | 5.59 steps/s | 698.1s [kl=0.1776]
+step  4000/4000 | w= 480 bs=160 | loss= 0.0333 (ema= 0.0263) | lr=4.00e-06 | 5.63 steps/s | 711.1s [kl=0.1446]
+  [EVAL step=4000] REAL_VAL_CER=4.06% (exact=93.50%) | LATINEXT_VAL_CER=1.13% (exact=78.33%)
+    [REAL     ] GT  : AQUA BOTTLE
+    [REAL     ] PRED: AQUA BOTTLE
+    [REAL     ] GT  : LONGAN
+    [REAL     ] PRED: LONGAN
+    [YORUBA   ] GT  : Wákàtí ọmọ bọ̀ ẹ̀rọ ńlá àsìkò ìràwọ̀ ẹnu
+    [YORUBA   ] PRED: Wákàtí ọmọ bọ̀ ẹ̀rọ ńlá àsìkò ìràwọ̀ ẹnu
+    [YORUBA   ] GT  : àlọ́ òtítọ́ jẹ́
+    [YORUBA   ] PRED: àfọ́ òtítọ́ jẹ́
+    [EURO_SCAN] GT  : If you are using a Mellanox HCA, make sure
+    [EURO_SCAN] PRED: If you are using a Mellanox HCA, make sure
+    [EURO_SCAN] GT  : (ii) Handleidings Gdańsk forêt. señor
+    [EURO_SCAN] PRED: (ii) Handleidings Gdańsk forêt. señor
+    [IPA      ] GT  : /təˈrɪfɪk/ adj. excellent; wonderful ->
+    [IPA      ] PRED: /təˈrɪfɪk/ adj. excellent; wonderful ->
+    [IPA      ] GT  : terminate /ˈtɜːmɪneɪt/ -> TERMINATE
+    [IPA      ] PRED: terminate /ˈtːmɪneɪ/ -> TERMINATE
+[nebula-v1.4] DONE in 711.6s | best_score=2.92% | out=/home/ubuntu/nebula-ocr/models/nebula-hyperturbo-1c-v1.4

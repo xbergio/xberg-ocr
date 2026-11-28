@@ -1,0 +1,23 @@
+[package]
+name = "nebula-ocr-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Commercial-safe (Apache-2.0) in-process OCR engine wrapping oar-ocr with DBNet unclip tuning and fixed-width recognition bucketing"
+
+[features]
+default = ["download-binaries", "simd"]
+simd = ["oar-ocr-core/simd"]
+cuda = ["oar-ocr-core/cuda"]
+download-binaries = ["oar-ocr-core/download-binaries"]
+
+[dependencies]
+image = "0.25.10"
+ndarray = "0.17"
+oar-ocr-core = { path = "../../repos/oar-ocr/oar-ocr-core", default-features = false }
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["ndarray"] }
+rayon = "1.8"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+tracing = "0.1"

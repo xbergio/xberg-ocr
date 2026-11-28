@@ -1,0 +1,953 @@
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:68: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[chartmath] Loaded im2latex-100k (CC0-1.0): train=52268, val=5770
+[chartmath] Loaded latex-ocr-styled (CC-BY-4.0) train: +80000
+[chartmath] Loaded latex-ocr-styled (CC-BY-4.0) validation: +1500
+[chartmath] Loaded ChartX (Apache-2.0): train=4138, val=300
+[chartmath] Built specialist tokenizer: vocab_size=768 (math_only=True) -> /home/ubuntu/nebula-ocr/models/nebula-math-v2.1/chartmath_vocab.json
+[nebula-train] Initialized NebulaChartMath v2.1-Math (RepDW+SE 2D Enc 144tok + 4L d=256 4-Token MTP Dec, vocab=768, params=5,498,912, ~22.00 MB FP32, Clean CC0+CC-BY) on CUDA(0)
+step     1/20000 | w= 384 bs= 96 | loss=158.7816 (ema=158.7816) | lr=3.33e-06 | 0.07 steps/s | 15.1s
+step    50/20000 | w= 384 bs= 96 | loss=17.2116 (ema=40.9360) | lr=1.67e-04 | 2.26 steps/s | 22.1s
+step   100/20000 | w= 384 bs= 96 | loss= 5.1742 (ema= 6.5050) | lr=3.33e-04 | 3.40 steps/s | 29.4s
+step   150/20000 | w= 384 bs= 96 | loss= 3.6434 (ema= 3.8830) | lr=5.00e-04 | 4.09 steps/s | 36.7s
+step   200/20000 | w= 384 bs= 96 | loss= 3.1193 (ema= 3.1169) | lr=6.67e-04 | 4.56 steps/s | 43.9s
+step   250/20000 | w= 384 bs= 96 | loss= 2.8939 (ema= 2.9379) | lr=8.33e-04 | 4.89 steps/s | 51.2s
+step   300/20000 | w= 384 bs= 96 | loss= 3.2379 (ema= 2.8692) | lr=1.00e-03 | 5.13 steps/s | 58.5s
+step   350/20000 | w= 384 bs= 96 | loss= 2.8312 (ema= 2.7633) | lr=1.17e-03 | 5.32 steps/s | 65.8s
+step   400/20000 | w= 384 bs= 96 | loss= 2.8278 (ema= 2.7129) | lr=1.33e-03 | 5.47 steps/s | 73.1s
+step   450/20000 | w= 384 bs= 96 | loss= 2.5824 (ema= 2.6546) | lr=1.50e-03 | 5.59 steps/s | 80.4s
+step   500/20000 | w= 384 bs= 96 | loss= 2.8203 (ema= 2.5642) | lr=1.67e-03 | 5.70 steps/s | 87.8s
+  [EVAL step=500] REAL_CER=77.85% (exact=0.00%) | SYNTH_CER=78.04% (exact=0.00%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] { } _ { } { } { } { } } { } { } } { } { } { } } { } } { } } { } } { } } { } { } } { } { } 
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] { } _ { } { } { } { } } { } { } } { } { } { } } { } } { } } { } } { } } { } { } } { } { } 
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] { \cal } _ { } { } { } { } { } } { } { } { } { } } { } } _ { } } { } } { } { } } { } } { }
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] { } _ { } { } { } { } } { } { } } { } { } { } } { } } { } } { } } { } } { } { } } { } { } 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] { } _ { } { } { } { } } { } { } } { } { } { } } { } } { } } { } } { } } { } { } } { }
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] { } _ { } { } { } { } } { } { } } { } { } { } } { } } { } } { } } { } } { } { } } { }
+/home/ubuntu/nebula-ocr/training/train_nebula_chartmath.py:693: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(
+/home/ubuntu/nebula-ocr/training/train_nebula_chartmath.py:704: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(
+  [EXPORT] New best (score=77.93%)! Saved /home/ubuntu/nebula-ocr/models/nebula-math-v2.1/chartmath_encoder.onnx (enc=3.92MB + dec=18.94MB FP32, 4-Token MTP)
+step   550/20000 | w= 384 bs= 96 | loss= 2.3694 (ema= 2.4533) | lr=1.83e-03 | 3.87 steps/s | 142.3s
+step   600/20000 | w= 384 bs= 96 | loss= 2.3571 (ema= 2.3580) | lr=2.00e-03 | 4.01 steps/s | 149.5s
+step   650/20000 | w= 384 bs= 96 | loss= 2.2525 (ema= 2.2969) | lr=2.00e-03 | 4.15 steps/s | 156.8s
+step   700/20000 | w= 384 bs= 96 | loss= 2.2184 (ema= 2.2707) | lr=2.00e-03 | 4.27 steps/s | 164.1s
+step   750/20000 | w= 384 bs= 96 | loss= 2.1866 (ema= 2.2077) | lr=2.00e-03 | 4.38 steps/s | 171.3s
+step   800/20000 | w= 384 bs= 96 | loss= 2.0602 (ema= 2.1337) | lr=2.00e-03 | 4.48 steps/s | 178.6s
+step   850/20000 | w= 384 bs= 96 | loss= 2.0896 (ema= 2.1040) | lr=2.00e-03 | 4.57 steps/s | 185.9s
+step   900/20000 | w= 384 bs= 96 | loss= 2.0391 (ema= 2.0706) | lr=2.00e-03 | 4.66 steps/s | 193.3s
+step   950/20000 | w= 384 bs= 96 | loss= 2.0979 (ema= 2.0427) | lr=2.00e-03 | 4.73 steps/s | 200.7s
+step  1000/20000 | w= 384 bs= 96 | loss= 1.9421 (ema= 2.0115) | lr=2.00e-03 | 4.81 steps/s | 208.0s
+  [EVAL step=1000] REAL_CER=76.30% (exact=0.00%) | SYNTH_CER=74.76% (exact=0.00%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] { \cal L } _ { \mu } = \frac { 1 } { 2 } } { 2 } ^ { \mu } ^ { \mu } ^ { \mu } ^ { \mu } ^
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { 2 } ^ { 2 } } = \int _ { 0 } ^ { 2 } + \frac { 1 } { 2 } } { 2 } ^ { 2 } } ^
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] { \cal L } _ { \mu } = ( x _ { \mu } ) = 0 , \; \; \; \; \; \; \; \; \; \; \; \; \; \; \; 
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] { \cal L } _ { n } = \frac { 1 } { 2 } } { \frac { 1 } { 2 } } { 2 } } { \frac { 1 } { 2 }
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] { \cal L } _ { \mu } = \frac { 1 } { 2 } } { 2 } ^ { \mu } ^ { \mu } ^ { \mu } ^ { \m
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { 2 } } \left( \frac { 1 } { 2 } { 2 } \right) ^ { 2 } } \left( { \frac {
+  [EXPORT] New best (score=75.69%)! Saved /home/ubuntu/nebula-ocr/models/nebula-math-v2.1/chartmath_encoder.onnx (enc=3.92MB + dec=18.94MB FP32, 4-Token MTP)
+step  1050/20000 | w= 384 bs= 96 | loss= 1.9965 (ema= 1.9766) | lr=2.00e-03 | 4.19 steps/s | 250.5s
+step  1100/20000 | w= 384 bs= 96 | loss= 1.9034 (ema= 1.9360) | lr=2.00e-03 | 4.27 steps/s | 257.8s
+step  1150/20000 | w= 384 bs= 96 | loss= 2.0777 (ema= 1.9357) | lr=2.00e-03 | 4.34 steps/s | 265.1s
+step  1200/20000 | w= 384 bs= 96 | loss= 1.8888 (ema= 1.8669) | lr=2.00e-03 | 4.40 steps/s | 272.5s
+step  1250/20000 | w= 384 bs= 96 | loss= 1.8084 (ema= 1.8461) | lr=1.99e-03 | 4.47 steps/s | 279.9s
+step  1300/20000 | w= 384 bs= 96 | loss= 1.8196 (ema= 1.8245) | lr=1.99e-03 | 4.53 steps/s | 287.3s
+step  1350/20000 | w= 384 bs= 96 | loss= 1.8766 (ema= 1.7995) | lr=1.99e-03 | 4.58 steps/s | 294.7s
+step  1400/20000 | w= 384 bs= 96 | loss= 1.6651 (ema= 1.7718) | lr=1.99e-03 | 4.64 steps/s | 302.0s
+step  1450/20000 | w= 384 bs= 96 | loss= 1.5162 (ema= 1.7320) | lr=1.99e-03 | 4.69 steps/s | 309.3s
+step  1500/20000 | w= 384 bs= 96 | loss= 1.7469 (ema= 1.7133) | lr=1.99e-03 | 4.74 steps/s | 316.8s
+  [EVAL step=1500] REAL_CER=58.82% (exact=0.00%) | SYNTH_CER=64.19% (exact=0.00%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] \delta ( x ) = \frac { 1 } { 2 } ( x ) , \qquad x , \quad , \quad x , y ) ,
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { 2 } \int _ { 0 } ^ { 2 } ( - 1 ) + i ( 1 + 1 ) + i ( 1 + 1 ) + 1 ,
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] e ^ { ( 1 + 2 ) } + e ^ { - 1 } ( x , y ) + i ( x , y ) + i n ^ { 2 } ,
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \rho ( x ) = 1 - \frac { 2 \pi ^ { 2 } } { 2 } } + 2 \pi ^ { 2 } + \sum _ { i } ^ { 2 } + 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] H ( x ) = \frac { 1 } { 2 } } ( x ) , \quad ,
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { 2 } \left( \begin{array} { c c } { 2 } & { 2 } \\ { c } \\ { c } & { 0 
+  [EXPORT] New best (score=60.97%)! Saved /home/ubuntu/nebula-ocr/models/nebula-math-v2.1/chartmath_encoder.onnx (enc=3.92MB + dec=18.94MB FP32, 4-Token MTP)
+step  1550/20000 | w= 384 bs= 96 | loss= 1.7382 (ema= 1.6764) | lr=1.99e-03 | 4.41 steps/s | 351.7s
+step  1600/20000 | w= 384 bs= 96 | loss= 1.6022 (ema= 1.6242) | lr=1.99e-03 | 4.46 steps/s | 359.1s
+step  1650/20000 | w= 384 bs= 96 | loss= 1.6207 (ema= 1.6159) | lr=1.99e-03 | 4.50 steps/s | 366.4s
+step  1700/20000 | w= 384 bs= 96 | loss= 1.5397 (ema= 1.5957) | lr=1.98e-03 | 4.55 steps/s | 373.9s
+step  1750/20000 | w= 384 bs= 96 | loss= 1.5873 (ema= 1.5795) | lr=1.98e-03 | 4.59 steps/s | 381.2s
+step  1800/20000 | w= 384 bs= 96 | loss= 1.4858 (ema= 1.5287) | lr=1.98e-03 | 4.63 steps/s | 388.6s
+step  1850/20000 | w= 384 bs= 96 | loss= 1.4811 (ema= 1.5091) | lr=1.98e-03 | 4.67 steps/s | 396.0s
+step  1900/20000 | w= 384 bs= 96 | loss= 1.3903 (ema= 1.4748) | lr=1.98e-03 | 4.71 steps/s | 403.3s
+step  1950/20000 | w= 384 bs= 96 | loss= 1.4775 (ema= 1.4714) | lr=1.98e-03 | 4.75 steps/s | 410.9s
+step  2000/20000 | w= 384 bs= 96 | loss= 1.4131 (ema= 1.4395) | lr=1.97e-03 | 4.78 steps/s | 418.4s
+  [EVAL step=2000] REAL_CER=52.88% (exact=0.00%) | SYNTH_CER=53.54% (exact=0.00%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] H ( r ) = \frac { i } { 2 \pi } \partial ^ { 2 } \partial _ { i } ( r ) \; \; \; \; \; \; 
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { 2 } \int _ { 0 } ^ { 2 } ( x ^ { 2 } + x _ { 0 } ) - d x _ { 0 } ^ { 2 } + y
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] e ^ { i } ( x + 2 \pi _ { i } + 2 ) - e ^ { i } ( x , x ) + 2 \pi ^ { i } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { i } ( x ) = 1 - \frac { 2 \pi ^ { 2 } } { 2 } + m _ { i } ^ { 2 } + m ^ { 2 } + \s
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] H ( x ) = \frac { i } { \partial x } \partial _ { i } \partial _ { i } ( x ) \; \; \;
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { 2 } \sum _ { i = 1 } ^ { 2 } \left( f _ { i } ^ { i } + v _ { i } ^ { i
+  [EXPORT] New best (score=53.14%)! Saved /home/ubuntu/nebula-ocr/models/nebula-math-v2.1/chartmath_encoder.onnx (enc=3.92MB + dec=18.94MB FP32, 4-Token MTP)
+step  2050/20000 | w= 384 bs= 96 | loss= 1.4433 (ema= 1.4245) | lr=1.97e-03 | 4.51 steps/s | 454.5s
+step  2100/20000 | w= 384 bs= 96 | loss= 1.4086 (ema= 1.3988) | lr=1.97e-03 | 4.55 steps/s | 461.8s
+step  2150/20000 | w= 384 bs= 96 | loss= 1.3019 (ema= 1.3767) | lr=1.97e-03 | 4.58 steps/s | 469.2s
+step  2200/20000 | w= 384 bs= 96 | loss= 1.3431 (ema= 1.3502) | lr=1.97e-03 | 4.62 steps/s | 476.5s
+step  2250/20000 | w= 384 bs= 96 | loss= 1.3212 (ema= 1.3652) | lr=1.96e-03 | 4.65 steps/s | 483.8s
+step  2300/20000 | w= 384 bs= 96 | loss= 1.3327 (ema= 1.3559) | lr=1.96e-03 | 4.68 steps/s | 491.1s
+step  2350/20000 | w= 384 bs= 96 | loss= 1.3263 (ema= 1.3256) | lr=1.96e-03 | 4.71 steps/s | 498.4s
+step  2400/20000 | w= 384 bs= 96 | loss= 1.2839 (ema= 1.3035) | lr=1.96e-03 | 4.74 steps/s | 505.8s
+step  2450/20000 | w= 384 bs= 96 | loss= 1.3044 (ema= 1.2721) | lr=1.96e-03 | 4.77 steps/s | 513.2s
+step  2500/20000 | w= 384 bs= 96 | loss= 1.2659 (ema= 1.2628) | lr=1.95e-03 | 4.80 steps/s | 520.5s
+  [EVAL step=2500] REAL_CER=42.12% (exact=0.00%) | SYNTH_CER=48.71% (exact=0.00%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] B ( v ) = \frac { d } { d t } E ( t ) \qquad v _ { t } .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { 2 } \sum _ { i = 1 } ^ { N } ( r _ { i } ^ { 2 } + r _ { i } ^ { 2 } + r _ {
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { 2 } ( x + 2 x , \tau ) = x ^ { 2 } ( x , \tau ) + 2 x T ^ { 2 } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { 2 } ( \sigma ) = 1 - \frac { \pi ^ { 2 } } { 3 } + 2 \pi ^ { \infty } \frac { m ^ 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] { \cal D } ( p ) = \frac { d } { d t } T r ( p ) ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ 
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { 2 } \sum _ { i = 1 } ^ { 2 } ( r _ { i } ^ { 2 } + r _ { i } ^ { 2 } + 
+  [EXPORT] New best (score=44.75%)! Saved /home/ubuntu/nebula-ocr/models/nebula-math-v2.1/chartmath_encoder.onnx (enc=3.92MB + dec=18.94MB FP32, 4-Token MTP)
+step  2550/20000 | w= 384 bs= 96 | loss= 1.3089 (ema= 1.2324) | lr=1.95e-03 | 4.58 steps/s | 556.7s
+step  2600/20000 | w= 384 bs= 96 | loss= 1.2520 (ema= 1.2209) | lr=1.95e-03 | 4.61 steps/s | 564.1s
+step  2650/20000 | w= 384 bs= 96 | loss= 1.1719 (ema= 1.2041) | lr=1.95e-03 | 4.64 steps/s | 571.4s
+step  2700/20000 | w= 384 bs= 96 | loss= 1.0895 (ema= 1.1824) | lr=1.94e-03 | 4.67 steps/s | 578.7s
+step  2750/20000 | w= 384 bs= 96 | loss= 1.1642 (ema= 1.1953) | lr=1.94e-03 | 4.69 steps/s | 586.1s
+step  2800/20000 | w= 384 bs= 96 | loss= 1.1507 (ema= 1.1564) | lr=1.94e-03 | 4.72 steps/s | 593.5s
+step  2850/20000 | w= 384 bs= 96 | loss= 1.1823 (ema= 1.1450) | lr=1.94e-03 | 4.74 steps/s | 601.0s
+step  2900/20000 | w= 384 bs= 96 | loss= 1.1217 (ema= 1.1484) | lr=1.93e-03 | 4.77 steps/s | 608.4s
+step  2950/20000 | w= 384 bs= 96 | loss= 1.1137 (ema= 1.1319) | lr=1.93e-03 | 4.79 steps/s | 615.9s
+step  3000/20000 | w= 384 bs= 96 | loss= 1.1440 (ema= 1.1215) | lr=1.93e-03 | 4.81 steps/s | 623.3s
+  [EVAL step=3000] REAL_CER=31.70% (exact=0.00%) | SYNTH_CER=33.94% (exact=0.00%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] H ( v ) = \frac { d } { d t } F ( t ) \qquad | v ,
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { T } \sum _ { i = 1 } ^ { N } ( t _ { i } ^ { 2 } + \eta _ { i } ) - \mu ^ { 
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { i } ( \sigma + 2 \pi , \tau ) = x ^ { i } ( \sigma , \tau ) + 2 \pi L ^ { i } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { c } ( r ) = 1 - \frac { \pi ^ { 2 } } { 3 } + 8 \pi r ^ { 2 } \sum _ { n = 1 } ^ {
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] K ( v ) = \frac { d } { d t } K ( v ) \quad | v ,
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { H } \prod _ { i = 1 } ^ { N } ( t _ { i } ^ { 2 } + v _ { i } ) - \mu ^
+  [EXPORT] New best (score=32.60%)! Saved /home/ubuntu/nebula-ocr/models/nebula-math-v2.1/chartmath_encoder.onnx (enc=3.92MB + dec=18.94MB FP32, 4-Token MTP)
+step  3050/20000 | w= 384 bs= 96 | loss= 1.0378 (ema= 1.0867) | lr=1.92e-03 | 4.64 steps/s | 657.0s
+step  3100/20000 | w= 384 bs= 96 | loss= 1.0877 (ema= 1.0896) | lr=1.92e-03 | 4.67 steps/s | 664.3s
+step  3150/20000 | w= 384 bs= 96 | loss= 1.0881 (ema= 1.0773) | lr=1.92e-03 | 4.69 steps/s | 671.7s
+step  3200/20000 | w= 384 bs= 96 | loss= 1.0023 (ema= 1.0554) | lr=1.91e-03 | 4.71 steps/s | 679.2s
+step  3250/20000 | w= 384 bs= 96 | loss= 1.0529 (ema= 1.0589) | lr=1.91e-03 | 4.73 steps/s | 686.5s
+step  3300/20000 | w= 384 bs= 96 | loss= 0.9621 (ema= 1.0438) | lr=1.91e-03 | 4.76 steps/s | 693.9s
+step  3350/20000 | w= 384 bs= 96 | loss= 0.9851 (ema= 1.0497) | lr=1.90e-03 | 4.78 steps/s | 701.4s
+step  3400/20000 | w= 384 bs= 96 | loss= 1.0175 (ema= 1.0320) | lr=1.90e-03 | 4.80 steps/s | 708.8s
+step  3450/20000 | w= 384 bs= 96 | loss= 0.9837 (ema= 1.0057) | lr=1.90e-03 | 4.82 steps/s | 716.4s
+step  3500/20000 | w= 384 bs= 96 | loss= 1.0078 (ema= 1.0052) | lr=1.89e-03 | 4.83 steps/s | 724.0s
+  [EVAL step=3500] REAL_CER=29.60% (exact=0.00%) | SYNTH_CER=34.95% (exact=0.00%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( v ) = \frac { i } { 4 i } F _ { 2 } ( v ) \qquad | v _ { 2 } \, .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { N } ( r _ { i } ^ { 2 } + r _ { i } ) - \n
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { i } ( \sigma + 2 \tau , \tau ) = x ^ { i } ( \sigma , \tau ) + 2 \tau L ^ { i } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { 2 } } { 3 } + 8 \pi e ^ { - 2 \pi e ^ 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] E ( y ) = \frac { d } { d t } \, T _ { 0 } ( y ) \quad \forall .
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { N } ( r _ { i } ^ { 2 } + r _ { i } )
+  [EXPORT] New best (score=31.74%)! Saved /home/ubuntu/nebula-ocr/models/nebula-math-v2.1/chartmath_encoder.onnx (enc=3.92MB + dec=18.94MB FP32, 4-Token MTP)
+step  3550/20000 | w= 384 bs= 96 | loss= 0.9841 (ema= 1.0080) | lr=1.89e-03 | 4.68 steps/s | 757.8s
+step  3600/20000 | w= 384 bs= 96 | loss= 1.0561 (ema= 0.9941) | lr=1.89e-03 | 4.70 steps/s | 765.2s
+step  3650/20000 | w= 384 bs= 96 | loss= 0.9506 (ema= 1.0040) | lr=1.88e-03 | 4.72 steps/s | 772.5s
+step  3700/20000 | w= 384 bs= 96 | loss= 1.0049 (ema= 1.0010) | lr=1.88e-03 | 4.74 steps/s | 780.0s
+step  3750/20000 | w= 384 bs= 96 | loss= 1.0271 (ema= 0.9865) | lr=1.87e-03 | 4.76 steps/s | 787.4s
+step  3800/20000 | w= 384 bs= 96 | loss= 0.8924 (ema= 0.9639) | lr=1.87e-03 | 4.78 steps/s | 794.8s
+step  3850/20000 | w= 384 bs= 96 | loss= 1.0094 (ema= 0.9648) | lr=1.87e-03 | 4.80 steps/s | 802.2s
+step  3900/20000 | w= 384 bs= 96 | loss= 0.9325 (ema= 0.9547) | lr=1.86e-03 | 4.82 steps/s | 809.7s
+step  3950/20000 | w= 384 bs= 96 | loss= 0.9291 (ema= 0.9507) | lr=1.86e-03 | 4.83 steps/s | 817.2s
+step  4000/20000 | w= 384 bs= 96 | loss= 0.9008 (ema= 0.9526) | lr=1.85e-03 | 4.85 steps/s | 824.6s
+  [EVAL step=4000] REAL_CER=28.82% (exact=0.00%) | SYNTH_CER=34.68% (exact=0.00%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( \nu ) = \frac { d } { d \phi } E ( g ) \qquad \forall .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L _ { 2 } ^ { 2 } } \prod _ { s = 1 } ^ { N } ( r _ { s } ^ { 2 } + g _ { s 
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { f } ( \sigma + 2 \pi , \tau ) = x ^ { f } ( \sigma , \tau ) + 2 \pi L ^ { f } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ^ { \prime } ( \sigma ) = 1 - \frac { \pi ^ { \prime } } { 2 } + 8 \pi e 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] B ( y ) = \frac { d } { d t } E ( y ) \qquad \forall .
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L _ { L } ^ { 2 } } \prod _ { i = 1 } ^ { N } ( r _ { i } ^ { 2 } + g _
+  [EXPORT] New best (score=31.16%)! Saved /home/ubuntu/nebula-ocr/models/nebula-math-v2.1/chartmath_encoder.onnx (enc=3.92MB + dec=18.94MB FP32, 4-Token MTP)
+step  4050/20000 | w= 384 bs= 96 | loss= 0.9386 (ema= 0.9370) | lr=1.85e-03 | 4.72 steps/s | 858.2s
+step  4100/20000 | w= 384 bs= 96 | loss= 0.9541 (ema= 0.9507) | lr=1.85e-03 | 4.74 steps/s | 865.6s
+step  4150/20000 | w= 384 bs= 96 | loss= 0.8603 (ema= 0.9187) | lr=1.84e-03 | 4.75 steps/s | 873.0s
+step  4200/20000 | w= 384 bs= 96 | loss= 0.9098 (ema= 0.9099) | lr=1.84e-03 | 4.77 steps/s | 880.5s
+step  4250/20000 | w= 384 bs= 96 | loss= 0.8790 (ema= 0.9139) | lr=1.83e-03 | 4.79 steps/s | 888.0s
+step  4300/20000 | w= 384 bs= 96 | loss= 0.8569 (ema= 0.9019) | lr=1.83e-03 | 4.80 steps/s | 895.5s
+step  4350/20000 | w= 384 bs= 96 | loss= 0.9389 (ema= 0.9083) | lr=1.82e-03 | 4.82 steps/s | 903.0s
+step  4400/20000 | w= 384 bs= 96 | loss= 0.8781 (ema= 0.9052) | lr=1.82e-03 | 4.83 steps/s | 910.4s
+step  4450/20000 | w= 384 bs= 96 | loss= 0.9616 (ema= 0.9053) | lr=1.81e-03 | 4.85 steps/s | 917.7s
+step  4500/20000 | w= 384 bs= 96 | loss= 0.8774 (ema= 0.8964) | lr=1.81e-03 | 4.86 steps/s | 925.0s
+  [EVAL step=4500] REAL_CER=22.22% (exact=2.08%) | SYNTH_CER=27.29% (exact=2.08%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] { \cal E } ( v ) = \frac { d } { d t } { \cal E } ( g ) \qquad \Psi _ { c } \, .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { \infty } ( r _ { i } ^ { 2 } + q _ { i } )
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] { \bf B } ( y ) = \frac { 2 } { \operatorname { s i g } } { \bf B ( y ) } \quad { \bf
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { i } ^ { 2 } + q _ { i } )
+  [EXPORT] New best (score=24.25%)! Saved /home/ubuntu/nebula-ocr/models/nebula-math-v2.1/chartmath_encoder.onnx (enc=3.92MB + dec=18.94MB FP32, 4-Token MTP)
+step  4550/20000 | w= 384 bs= 96 | loss= 0.8771 (ema= 0.8998) | lr=1.80e-03 | 4.74 steps/s | 959.8s
+step  4600/20000 | w= 384 bs= 96 | loss= 0.9208 (ema= 0.8912) | lr=1.80e-03 | 4.76 steps/s | 967.0s
+step  4650/20000 | w= 384 bs= 96 | loss= 0.9276 (ema= 0.8752) | lr=1.79e-03 | 4.77 steps/s | 974.3s
+step  4700/20000 | w= 384 bs= 96 | loss= 0.8221 (ema= 0.8665) | lr=1.79e-03 | 4.79 steps/s | 981.7s
+step  4750/20000 | w= 384 bs= 96 | loss= 0.8186 (ema= 0.8842) | lr=1.78e-03 | 4.80 steps/s | 988.9s
+step  4800/20000 | w= 384 bs= 96 | loss= 0.8454 (ema= 0.8616) | lr=1.78e-03 | 4.82 steps/s | 996.3s
+step  4850/20000 | w= 384 bs= 96 | loss= 0.8731 (ema= 0.8654) | lr=1.77e-03 | 4.83 steps/s | 1003.7s
+step  4900/20000 | w= 384 bs= 96 | loss= 0.8726 (ema= 0.8584) | lr=1.77e-03 | 4.85 steps/s | 1011.0s
+step  4950/20000 | w= 384 bs= 96 | loss= 0.9249 (ema= 0.8438) | lr=1.76e-03 | 4.86 steps/s | 1018.3s
+step  5000/20000 | w= 384 bs= 96 | loss= 0.8595 (ema= 0.8519) | lr=1.76e-03 | 4.88 steps/s | 1025.6s
+  [EVAL step=5000] REAL_CER=21.40% (exact=4.17%) | SYNTH_CER=27.35% (exact=2.08%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( y ) = \frac { d } { d t } E ( g ) \qquad \Psi g \, .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 8 } ( r _ { i } ^ { 2 } + q _ { i } - \mu 
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] { \cal R } ( y ) = \frac { d } { d t } H ( y ) \qquad \Psi .
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { i } ^ { 2 } + g _ { i } )
+  [EXPORT] New best (score=23.78%)! Saved /home/ubuntu/nebula-ocr/models/nebula-math-v2.1/chartmath_encoder.onnx (enc=3.92MB + dec=18.94MB FP32, 4-Token MTP)
+step  5050/20000 | w= 384 bs= 96 | loss= 0.7730 (ema= 0.8454) | lr=1.75e-03 | 4.77 steps/s | 1059.1s
+step  5100/20000 | w= 384 bs= 96 | loss= 0.8573 (ema= 0.8503) | lr=1.75e-03 | 4.78 steps/s | 1066.5s
+step  5150/20000 | w= 384 bs= 96 | loss= 0.8325 (ema= 0.8408) | lr=1.74e-03 | 4.80 steps/s | 1073.9s
+step  5200/20000 | w= 384 bs= 96 | loss= 0.9263 (ema= 0.8342) | lr=1.74e-03 | 4.81 steps/s | 1081.2s
+step  5250/20000 | w= 384 bs= 96 | loss= 0.8796 (ema= 0.8418) | lr=1.73e-03 | 4.82 steps/s | 1088.6s
+step  5300/20000 | w= 384 bs= 96 | loss= 0.8526 (ema= 0.8206) | lr=1.73e-03 | 4.84 steps/s | 1096.0s
+step  5350/20000 | w= 384 bs= 96 | loss= 0.8297 (ema= 0.8245) | lr=1.72e-03 | 4.85 steps/s | 1103.4s
+step  5400/20000 | w= 384 bs= 96 | loss= 0.8634 (ema= 0.8242) | lr=1.72e-03 | 4.86 steps/s | 1110.8s
+step  5450/20000 | w= 384 bs= 96 | loss= 0.8129 (ema= 0.8130) | lr=1.71e-03 | 4.87 steps/s | 1118.3s
+step  5500/20000 | w= 384 bs= 96 | loss= 0.8265 (ema= 0.8165) | lr=1.70e-03 | 4.89 steps/s | 1125.7s
+  [EVAL step=5500] REAL_CER=33.08% (exact=0.00%) | SYNTH_CER=36.90% (exact=0.00%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( w ) = \frac { d } { d t } P q )
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 3 } ^ { 3 } \zeta _ { i } ^ { 2 } + s _ { 0 } - \m
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \pi ) = x ^ { I } ( \sigma , \pi ) + 2 \pi x L ^ { I }
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] { \cal B } { \bf \Phi } { \bf B } = { \frac { d } { d x } } { \bf B } { \bf B } { \bf
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 3 } ^ { 3 } \zeta _ { i } ^ { a } + g _ { 0 }
+step  5550/20000 | w= 384 bs= 96 | loss= 0.8160 (ema= 0.8249) | lr=1.70e-03 | 4.79 steps/s | 1159.7s
+step  5600/20000 | w= 384 bs= 96 | loss= 0.8019 (ema= 0.8038) | lr=1.69e-03 | 4.80 steps/s | 1167.1s
+step  5650/20000 | w= 384 bs= 96 | loss= 0.8042 (ema= 0.8091) | lr=1.69e-03 | 4.81 steps/s | 1174.5s
+step  5700/20000 | w= 384 bs= 96 | loss= 0.7510 (ema= 0.7931) | lr=1.68e-03 | 4.82 steps/s | 1181.9s
+step  5750/20000 | w= 384 bs= 96 | loss= 0.7998 (ema= 0.8039) | lr=1.68e-03 | 4.83 steps/s | 1189.2s
+step  5800/20000 | w= 384 bs= 96 | loss= 0.8108 (ema= 0.8100) | lr=1.67e-03 | 4.85 steps/s | 1196.7s
+step  5850/20000 | w= 384 bs= 96 | loss= 0.8176 (ema= 0.7978) | lr=1.66e-03 | 4.86 steps/s | 1204.1s
+step  5900/20000 | w= 384 bs= 96 | loss= 0.8528 (ema= 0.8034) | lr=1.66e-03 | 4.87 steps/s | 1211.5s
+step  5950/20000 | w= 384 bs= 96 | loss= 0.8443 (ema= 0.7976) | lr=1.65e-03 | 4.88 steps/s | 1219.0s
+step  6000/20000 | w= 384 bs= 96 | loss= 0.7951 (ema= 0.7938) | lr=1.65e-03 | 4.89 steps/s | 1226.4s
+  [EVAL step=6000] REAL_CER=14.91% (exact=10.42%) | SYNTH_CER=18.98% (exact=4.17%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( v ) = \frac { d } { d t } P ( g ) \qquad \forall t \, .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 8 } ( r _ { + } ^ { 2 } + g _ { i } ) - \m
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi _ { \sigma \sigma ^ { \prime } } { 3 } + 8 \
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] E ( y ) = \frac { d } { d t } E ( y ) \qquad \forall t \, .
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { i } ^ { * } + g _ { i } )
+  [EXPORT] New best (score=16.53%)! Saved /home/ubuntu/nebula-ocr/models/nebula-math-v2.1/chartmath_encoder.onnx (enc=3.92MB + dec=18.94MB FP32, 4-Token MTP)
+step  6050/20000 | w= 384 bs= 96 | loss= 0.8203 (ema= 0.7905) | lr=1.64e-03 | 4.80 steps/s | 1260.9s
+step  6100/20000 | w= 384 bs= 96 | loss= 0.7885 (ema= 0.7809) | lr=1.63e-03 | 4.81 steps/s | 1268.4s
+step  6150/20000 | w= 384 bs= 96 | loss= 0.7396 (ema= 0.7834) | lr=1.63e-03 | 4.82 steps/s | 1275.9s
+step  6200/20000 | w= 384 bs= 96 | loss= 0.7720 (ema= 0.7897) | lr=1.62e-03 | 4.83 steps/s | 1283.4s
+step  6250/20000 | w= 384 bs= 96 | loss= 0.7961 (ema= 0.7764) | lr=1.61e-03 | 4.84 steps/s | 1290.9s
+step  6300/20000 | w= 384 bs= 96 | loss= 0.7826 (ema= 0.7789) | lr=1.61e-03 | 4.85 steps/s | 1298.5s
+step  6350/20000 | w= 384 bs= 96 | loss= 0.8165 (ema= 0.7904) | lr=1.60e-03 | 4.86 steps/s | 1306.0s
+step  6400/20000 | w= 384 bs= 96 | loss= 0.8354 (ema= 0.7736) | lr=1.59e-03 | 4.87 steps/s | 1313.5s
+step  6450/20000 | w= 384 bs= 96 | loss= 0.7926 (ema= 0.7821) | lr=1.59e-03 | 4.88 steps/s | 1321.0s
+step  6500/20000 | w= 384 bs= 96 | loss= 0.7415 (ema= 0.7741) | lr=1.58e-03 | 4.89 steps/s | 1328.5s
+  [EVAL step=6500] REAL_CER=14.56% (exact=6.25%) | SYNTH_CER=19.11% (exact=2.08%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { i } ^ { 2 } + q _ { i } ) - \m
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] E ( y ) = \frac { d } { d \bar { w } } B ( q ) \qquad \forall t \, .
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { i } ^ { 2 } + q _ { i } )
+  [EXPORT] New best (score=16.38%)! Saved /home/ubuntu/nebula-ocr/models/nebula-math-v2.1/chartmath_encoder.onnx (enc=3.92MB + dec=18.94MB FP32, 4-Token MTP)
+step  6550/20000 | w= 384 bs= 96 | loss= 0.8457 (ema= 0.7754) | lr=1.58e-03 | 4.80 steps/s | 1363.3s
+step  6600/20000 | w= 384 bs= 96 | loss= 0.7273 (ema= 0.7619) | lr=1.57e-03 | 4.81 steps/s | 1370.8s
+step  6650/20000 | w= 384 bs= 96 | loss= 0.7621 (ema= 0.7677) | lr=1.56e-03 | 4.82 steps/s | 1378.3s
+step  6700/20000 | w= 384 bs= 96 | loss= 0.7830 (ema= 0.7730) | lr=1.56e-03 | 4.83 steps/s | 1385.9s
+step  6750/20000 | w= 384 bs= 96 | loss= 0.7130 (ema= 0.7545) | lr=1.55e-03 | 4.84 steps/s | 1393.5s
+step  6800/20000 | w= 384 bs= 96 | loss= 0.7620 (ema= 0.7662) | lr=1.54e-03 | 4.85 steps/s | 1401.0s
+step  6850/20000 | w= 384 bs= 96 | loss= 0.8176 (ema= 0.7676) | lr=1.53e-03 | 4.86 steps/s | 1408.5s
+step  6900/20000 | w= 384 bs= 96 | loss= 0.7182 (ema= 0.7548) | lr=1.53e-03 | 4.87 steps/s | 1416.1s
+step  6950/20000 | w= 384 bs= 96 | loss= 0.7796 (ema= 0.7691) | lr=1.52e-03 | 4.88 steps/s | 1423.7s
+step  7000/20000 | w= 384 bs= 96 | loss= 0.7492 (ema= 0.7474) | lr=1.51e-03 | 4.89 steps/s | 1431.2s
+  [EVAL step=7000] REAL_CER=12.29% (exact=6.25%) | SYNTH_CER=16.55% (exact=2.08%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) - \m
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } ,
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \nu } ( \sigma ) = 1 - \frac { \pi e ^ { \rho } } { 3 } + 8 \pi e ^ { \sigma } \su
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] R ( v ) = \frac { d } { d v } B ( q ) \qquad | t \, ,
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { i } ^ { 2 } + q _ { i } )
+  [EXPORT] New best (score=13.99%)! Saved /home/ubuntu/nebula-ocr/models/nebula-math-v2.1/chartmath_encoder.onnx (enc=3.92MB + dec=18.94MB FP32, 4-Token MTP)
+step  7050/20000 | w= 384 bs= 96 | loss= 0.7129 (ema= 0.7441) | lr=1.51e-03 | 4.81 steps/s | 1465.8s
+step  7100/20000 | w= 384 bs= 96 | loss= 0.7397 (ema= 0.7477) | lr=1.50e-03 | 4.82 steps/s | 1473.3s
+step  7150/20000 | w= 384 bs= 96 | loss= 0.7566 (ema= 0.7488) | lr=1.49e-03 | 4.83 steps/s | 1480.8s
+step  7200/20000 | w= 384 bs= 96 | loss= 0.7840 (ema= 0.7428) | lr=1.49e-03 | 4.84 steps/s | 1488.4s
+step  7250/20000 | w= 384 bs= 96 | loss= 0.7275 (ema= 0.7444) | lr=1.48e-03 | 4.85 steps/s | 1496.0s
+step  7300/20000 | w= 384 bs= 96 | loss= 0.7298 (ema= 0.7446) | lr=1.47e-03 | 4.86 steps/s | 1503.6s
+step  7350/20000 | w= 384 bs= 96 | loss= 0.7204 (ema= 0.7448) | lr=1.47e-03 | 4.86 steps/s | 1511.2s
+step  7400/20000 | w= 384 bs= 96 | loss= 0.7286 (ema= 0.7354) | lr=1.46e-03 | 4.87 steps/s | 1518.8s
+step  7450/20000 | w= 384 bs= 96 | loss= 0.7390 (ema= 0.7352) | lr=1.45e-03 | 4.88 steps/s | 1526.3s
+step  7500/20000 | w= 384 bs= 96 | loss= 0.7426 (ema= 0.7364) | lr=1.44e-03 | 4.89 steps/s | 1533.8s
+  [EVAL step=7500] REAL_CER=10.40% (exact=10.42%) | SYNTH_CER=13.13% (exact=4.17%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) - \m
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] E ( v ) = \frac { d } { d v } E ( q ) \qquad | t \, .
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } )
+  [EXPORT] New best (score=11.49%)! Saved /home/ubuntu/nebula-ocr/models/nebula-math-v2.1/chartmath_encoder.onnx (enc=3.92MB + dec=18.94MB FP32, 4-Token MTP)
+step  7550/20000 | w= 384 bs= 96 | loss= 0.7751 (ema= 0.7382) | lr=1.44e-03 | 4.82 steps/s | 1567.8s
+step  7600/20000 | w= 384 bs= 96 | loss= 0.7245 (ema= 0.7334) | lr=1.43e-03 | 4.82 steps/s | 1575.3s
+step  7650/20000 | w= 384 bs= 96 | loss= 0.6973 (ema= 0.7309) | lr=1.42e-03 | 4.83 steps/s | 1582.8s
+step  7700/20000 | w= 384 bs= 96 | loss= 0.8080 (ema= 0.7417) | lr=1.41e-03 | 4.84 steps/s | 1590.4s
+step  7750/20000 | w= 384 bs= 96 | loss= 0.7510 (ema= 0.7250) | lr=1.41e-03 | 4.85 steps/s | 1597.8s
+step  7800/20000 | w= 384 bs= 96 | loss= 0.6929 (ema= 0.7249) | lr=1.40e-03 | 4.86 steps/s | 1605.2s
+step  7850/20000 | w= 384 bs= 96 | loss= 0.6931 (ema= 0.7240) | lr=1.39e-03 | 4.87 steps/s | 1612.6s
+step  7900/20000 | w= 384 bs= 96 | loss= 0.7680 (ema= 0.7264) | lr=1.39e-03 | 4.88 steps/s | 1620.0s
+step  7950/20000 | w= 384 bs= 96 | loss= 0.7546 (ema= 0.7280) | lr=1.38e-03 | 4.88 steps/s | 1627.5s
+step  8000/20000 | w= 384 bs= 96 | loss= 0.7417 (ema= 0.7248) | lr=1.37e-03 | 4.89 steps/s | 1634.9s
+  [EVAL step=8000] REAL_CER=27.90% (exact=2.08%) | SYNTH_CER=21.69% (exact=4.17%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( n ) = \frac { d } { d s } E ( q ) \quad \forall , \quad \quad ,
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) - \m
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } ,
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] E ( n ) = \frac { d } { d s } E ( q ) \quad \quad \forall t \, .
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { i } ^ { 2 } + q _ { i } )
+step  8050/20000 | w= 384 bs= 96 | loss= 0.6830 (ema= 0.7084) | lr=1.36e-03 | 4.82 steps/s | 1669.4s
+step  8100/20000 | w= 384 bs= 96 | loss= 0.7650 (ema= 0.7288) | lr=1.36e-03 | 4.83 steps/s | 1676.8s
+step  8150/20000 | w= 384 bs= 96 | loss= 0.7674 (ema= 0.7214) | lr=1.35e-03 | 4.84 steps/s | 1684.2s
+step  8200/20000 | w= 384 bs= 96 | loss= 0.7039 (ema= 0.7160) | lr=1.34e-03 | 4.85 steps/s | 1691.6s
+step  8250/20000 | w= 384 bs= 96 | loss= 0.7230 (ema= 0.7163) | lr=1.33e-03 | 4.86 steps/s | 1699.1s
+step  8300/20000 | w= 384 bs= 96 | loss= 0.7190 (ema= 0.7253) | lr=1.33e-03 | 4.86 steps/s | 1706.5s
+step  8350/20000 | w= 384 bs= 96 | loss= 0.7342 (ema= 0.7190) | lr=1.32e-03 | 4.87 steps/s | 1714.0s
+step  8400/20000 | w= 384 bs= 96 | loss= 0.7226 (ema= 0.7081) | lr=1.31e-03 | 4.88 steps/s | 1721.5s
+step  8450/20000 | w= 384 bs= 96 | loss= 0.6799 (ema= 0.7151) | lr=1.30e-03 | 4.89 steps/s | 1728.9s
+step  8500/20000 | w= 384 bs= 96 | loss= 0.7179 (ema= 0.7159) | lr=1.29e-03 | 4.90 steps/s | 1736.4s
+  [EVAL step=8500] REAL_CER=9.69% (exact=16.67%) | SYNTH_CER=11.75% (exact=10.42%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) - \m
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] E ( s ) = \frac { d } { d t } E ( q ) \qquad | t \, .
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } )
+  [EXPORT] New best (score=10.51%)! Saved /home/ubuntu/nebula-ocr/models/nebula-math-v2.1/chartmath_encoder.onnx (enc=3.92MB + dec=18.94MB FP32, 4-Token MTP)
+step  8550/20000 | w= 384 bs= 96 | loss= 0.6936 (ema= 0.7105) | lr=1.29e-03 | 4.83 steps/s | 1770.5s
+step  8600/20000 | w= 384 bs= 96 | loss= 0.7066 (ema= 0.7094) | lr=1.28e-03 | 4.84 steps/s | 1778.1s
+step  8650/20000 | w= 384 bs= 96 | loss= 0.6743 (ema= 0.7098) | lr=1.27e-03 | 4.84 steps/s | 1785.6s
+step  8700/20000 | w= 384 bs= 96 | loss= 0.7247 (ema= 0.7070) | lr=1.26e-03 | 4.85 steps/s | 1793.2s
+step  8750/20000 | w= 384 bs= 96 | loss= 0.6874 (ema= 0.6996) | lr=1.26e-03 | 4.86 steps/s | 1800.8s
+step  8800/20000 | w= 384 bs= 96 | loss= 0.7279 (ema= 0.7112) | lr=1.25e-03 | 4.87 steps/s | 1808.5s
+step  8850/20000 | w= 384 bs= 96 | loss= 0.6973 (ema= 0.7021) | lr=1.24e-03 | 4.87 steps/s | 1816.0s
+step  8900/20000 | w= 384 bs= 96 | loss= 0.7156 (ema= 0.7130) | lr=1.23e-03 | 4.88 steps/s | 1823.5s
+step  8950/20000 | w= 384 bs= 96 | loss= 0.7246 (ema= 0.7061) | lr=1.22e-03 | 4.89 steps/s | 1831.1s
+step  9000/20000 | w= 384 bs= 96 | loss= 0.6951 (ema= 0.7090) | lr=1.22e-03 | 4.89 steps/s | 1838.7s
+  [EVAL step=9000] REAL_CER=22.51% (exact=2.08%) | SYNTH_CER=16.15% (exact=6.25%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( v ) = \frac { d } { d a } E ( q ) \qquad \forall t \ .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { i } + q _ { 0 } ) - \mu r _ { 
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } \, .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { i } ^ { 2 } + q _ { i } )
+step  9050/20000 | w= 384 bs= 96 | loss= 0.6602 (ema= 0.6981) | lr=1.21e-03 | 4.83 steps/s | 1873.3s
+step  9100/20000 | w= 384 bs= 96 | loss= 0.6834 (ema= 0.7012) | lr=1.20e-03 | 4.84 steps/s | 1880.8s
+step  9150/20000 | w= 384 bs= 96 | loss= 0.7014 (ema= 0.6997) | lr=1.19e-03 | 4.85 steps/s | 1888.3s
+step  9200/20000 | w= 384 bs= 96 | loss= 0.6945 (ema= 0.6923) | lr=1.19e-03 | 4.85 steps/s | 1895.7s
+step  9250/20000 | w= 384 bs= 96 | loss= 0.6901 (ema= 0.6885) | lr=1.18e-03 | 4.86 steps/s | 1903.1s
+step  9300/20000 | w= 384 bs= 96 | loss= 0.6738 (ema= 0.6894) | lr=1.17e-03 | 4.87 steps/s | 1910.6s
+step  9350/20000 | w= 384 bs= 96 | loss= 0.6706 (ema= 0.6965) | lr=1.16e-03 | 4.87 steps/s | 1918.0s
+step  9400/20000 | w= 384 bs= 96 | loss= 0.7041 (ema= 0.6905) | lr=1.15e-03 | 4.88 steps/s | 1925.5s
+step  9450/20000 | w= 384 bs= 96 | loss= 0.7499 (ema= 0.6952) | lr=1.15e-03 | 4.89 steps/s | 1933.0s
+step  9500/20000 | w= 384 bs= 96 | loss= 0.6642 (ema= 0.6883) | lr=1.14e-03 | 4.90 steps/s | 1940.5s
+  [EVAL step=9500] REAL_CER=18.36% (exact=10.42%) | SYNTH_CER=21.59% (exact=2.08%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( r ) = \frac { d } { d i } E ( q ) \qquad \forall t \, .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + c _ { i } ) - \m
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] E ( r ) = \frac { d } { d ! } \, E ( q ) \qquad \forall :
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + c _ { i } )
+step  9550/20000 | w= 384 bs= 96 | loss= 0.6929 (ema= 0.6827) | lr=1.13e-03 | 4.83 steps/s | 1975.3s
+step  9600/20000 | w= 384 bs= 96 | loss= 0.6935 (ema= 0.6874) | lr=1.12e-03 | 4.84 steps/s | 1982.8s
+step  9650/20000 | w= 384 bs= 96 | loss= 0.6705 (ema= 0.6929) | lr=1.11e-03 | 4.85 steps/s | 1990.3s
+step  9700/20000 | w= 384 bs= 96 | loss= 0.7082 (ema= 0.6910) | lr=1.11e-03 | 4.86 steps/s | 1997.8s
+step  9750/20000 | w= 384 bs= 96 | loss= 0.6922 (ema= 0.6861) | lr=1.10e-03 | 4.86 steps/s | 2005.3s
+step  9800/20000 | w= 384 bs= 96 | loss= 0.6652 (ema= 0.6805) | lr=1.09e-03 | 4.87 steps/s | 2012.9s
+step  9850/20000 | w= 384 bs= 96 | loss= 0.6858 (ema= 0.6942) | lr=1.08e-03 | 4.88 steps/s | 2020.4s
+step  9900/20000 | w= 384 bs= 96 | loss= 0.6819 (ema= 0.6906) | lr=1.07e-03 | 4.88 steps/s | 2027.9s
+step  9950/20000 | w= 384 bs= 96 | loss= 0.7129 (ema= 0.6847) | lr=1.07e-03 | 4.89 steps/s | 2035.5s
+step 10000/20000 | w= 384 bs= 96 | loss= 0.6991 (ema= 0.6836) | lr=1.06e-03 | 4.89 steps/s | 2043.1s
+  [EVAL step=10000] REAL_CER=10.62% (exact=18.75%) | SYNTH_CER=11.41% (exact=8.33%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) - \m
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \qquad | t \, .
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } )
+step 10050/20000 | w= 384 bs= 96 | loss= 0.6781 (ema= 0.6843) | lr=1.05e-03 | 4.84 steps/s | 2077.3s
+step 10100/20000 | w= 384 bs= 96 | loss= 0.6832 (ema= 0.6815) | lr=1.04e-03 | 4.84 steps/s | 2084.8s
+step 10150/20000 | w= 384 bs= 96 | loss= 0.7087 (ema= 0.6825) | lr=1.03e-03 | 4.85 steps/s | 2092.3s
+step 10200/20000 | w= 384 bs= 96 | loss= 0.6720 (ema= 0.6770) | lr=1.03e-03 | 4.86 steps/s | 2099.9s
+step 10250/20000 | w= 384 bs= 96 | loss= 0.6642 (ema= 0.6756) | lr=1.02e-03 | 4.86 steps/s | 2107.5s
+step 10300/20000 | w= 384 bs= 96 | loss= 0.6857 (ema= 0.6772) | lr=1.01e-03 | 4.87 steps/s | 2115.2s
+step 10350/20000 | w= 384 bs= 96 | loss= 0.7486 (ema= 0.6851) | lr=1.00e-03 | 4.88 steps/s | 2122.7s
+step 10400/20000 | w= 384 bs= 96 | loss= 0.7240 (ema= 0.6746) | lr=9.94e-04 | 4.88 steps/s | 2130.3s
+step 10450/20000 | w= 384 bs= 96 | loss= 0.6864 (ema= 0.6816) | lr=9.86e-04 | 4.89 steps/s | 2137.8s
+step 10500/20000 | w= 384 bs= 96 | loss= 0.6730 (ema= 0.6767) | lr=9.78e-04 | 4.89 steps/s | 2145.3s
+  [EVAL step=10500] REAL_CER=11.10% (exact=22.92%) | SYNTH_CER=12.67% (exact=12.50%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) - \m
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] E ( v ) = \frac { d } { d t } B ( q ) \qquad | t \, .
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } )
+step 10550/20000 | w= 384 bs= 96 | loss= 0.6481 (ema= 0.6752) | lr=9.70e-04 | 4.84 steps/s | 2180.0s
+step 10600/20000 | w= 384 bs= 96 | loss= 0.7124 (ema= 0.6737) | lr=9.62e-04 | 4.85 steps/s | 2187.4s
+step 10650/20000 | w= 384 bs= 96 | loss= 0.6450 (ema= 0.6687) | lr=9.54e-04 | 4.85 steps/s | 2195.0s
+step 10700/20000 | w= 384 bs= 96 | loss= 0.6951 (ema= 0.6817) | lr=9.46e-04 | 4.86 steps/s | 2202.5s
+step 10750/20000 | w= 384 bs= 96 | loss= 0.6649 (ema= 0.6718) | lr=9.38e-04 | 4.86 steps/s | 2210.0s
+step 10800/20000 | w= 384 bs= 96 | loss= 0.6508 (ema= 0.6669) | lr=9.30e-04 | 4.87 steps/s | 2217.5s
+step 10850/20000 | w= 384 bs= 96 | loss= 0.6712 (ema= 0.6683) | lr=9.22e-04 | 4.88 steps/s | 2225.1s
+step 10900/20000 | w= 384 bs= 96 | loss= 0.6688 (ema= 0.6693) | lr=9.14e-04 | 4.88 steps/s | 2232.8s
+step 10950/20000 | w= 384 bs= 96 | loss= 0.6518 (ema= 0.6687) | lr=9.06e-04 | 4.89 steps/s | 2240.2s
+step 11000/20000 | w= 384 bs= 96 | loss= 0.6540 (ema= 0.6742) | lr=8.98e-04 | 4.89 steps/s | 2247.7s
+  [EVAL step=11000] REAL_CER=10.47% (exact=27.08%) | SYNTH_CER=10.61% (exact=16.67%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) - \m
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \qquad | t \, .
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } )
+step 11050/20000 | w= 384 bs= 96 | loss= 0.6638 (ema= 0.6624) | lr=8.90e-04 | 4.84 steps/s | 2281.5s
+step 11100/20000 | w= 384 bs= 96 | loss= 0.6936 (ema= 0.6737) | lr=8.82e-04 | 4.85 steps/s | 2288.8s
+step 11150/20000 | w= 384 bs= 96 | loss= 0.6678 (ema= 0.6700) | lr=8.74e-04 | 4.86 steps/s | 2296.0s
+step 11200/20000 | w= 384 bs= 96 | loss= 0.6858 (ema= 0.6648) | lr=8.66e-04 | 4.86 steps/s | 2303.4s
+step 11250/20000 | w= 384 bs= 96 | loss= 0.6858 (ema= 0.6729) | lr=8.58e-04 | 4.87 steps/s | 2310.8s
+step 11300/20000 | w= 384 bs= 96 | loss= 0.6631 (ema= 0.6692) | lr=8.51e-04 | 4.87 steps/s | 2318.2s
+step 11350/20000 | w= 384 bs= 96 | loss= 0.6464 (ema= 0.6646) | lr=8.43e-04 | 4.88 steps/s | 2325.6s
+step 11400/20000 | w= 384 bs= 96 | loss= 0.6818 (ema= 0.6615) | lr=8.35e-04 | 4.89 steps/s | 2333.1s
+step 11450/20000 | w= 384 bs= 96 | loss= 0.6516 (ema= 0.6669) | lr=8.27e-04 | 4.89 steps/s | 2340.4s
+step 11500/20000 | w= 384 bs= 96 | loss= 0.6476 (ema= 0.6600) | lr=8.19e-04 | 4.90 steps/s | 2347.9s
+  [EVAL step=11500] REAL_CER=11.41% (exact=22.92%) | SYNTH_CER=10.28% (exact=18.75%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) - \m
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] E ( n ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } )
+step 11550/20000 | w= 384 bs= 96 | loss= 0.6527 (ema= 0.6622) | lr=8.11e-04 | 4.85 steps/s | 2381.5s
+step 11600/20000 | w= 384 bs= 96 | loss= 0.6827 (ema= 0.6599) | lr=8.03e-04 | 4.86 steps/s | 2388.9s
+step 11650/20000 | w= 384 bs= 96 | loss= 0.6605 (ema= 0.6614) | lr=7.95e-04 | 4.86 steps/s | 2396.4s
+step 11700/20000 | w= 384 bs= 96 | loss= 0.6514 (ema= 0.6617) | lr=7.88e-04 | 4.87 steps/s | 2403.9s
+step 11750/20000 | w= 384 bs= 96 | loss= 0.6565 (ema= 0.6541) | lr=7.80e-04 | 4.87 steps/s | 2411.5s
+step 11800/20000 | w= 384 bs= 96 | loss= 0.6815 (ema= 0.6571) | lr=7.72e-04 | 4.88 steps/s | 2419.0s
+step 11850/20000 | w= 384 bs= 96 | loss= 0.6436 (ema= 0.6582) | lr=7.64e-04 | 4.88 steps/s | 2426.7s
+step 11900/20000 | w= 384 bs= 96 | loss= 0.6778 (ema= 0.6582) | lr=7.57e-04 | 4.89 steps/s | 2434.2s
+step 11950/20000 | w= 384 bs= 96 | loss= 0.6546 (ema= 0.6581) | lr=7.49e-04 | 4.89 steps/s | 2441.8s
+step 12000/20000 | w= 384 bs= 96 | loss= 0.6196 (ema= 0.6483) | lr=7.41e-04 | 4.90 steps/s | 2449.5s
+  [EVAL step=12000] REAL_CER=8.73% (exact=27.08%) | SYNTH_CER=9.57% (exact=18.75%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) - \m
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } )
+  [EXPORT] New best (score=9.07%)! Saved /home/ubuntu/nebula-ocr/models/nebula-math-v2.1/chartmath_encoder.onnx (enc=3.92MB + dec=18.94MB FP32, 4-Token MTP)
+step 12050/20000 | w= 384 bs= 96 | loss= 0.6667 (ema= 0.6537) | lr=7.33e-04 | 4.85 steps/s | 2483.8s
+step 12100/20000 | w= 384 bs= 96 | loss= 0.6703 (ema= 0.6571) | lr=7.26e-04 | 4.86 steps/s | 2491.2s
+step 12150/20000 | w= 384 bs= 96 | loss= 0.6633 (ema= 0.6577) | lr=7.18e-04 | 4.86 steps/s | 2498.6s
+step 12200/20000 | w= 384 bs= 96 | loss= 0.6580 (ema= 0.6566) | lr=7.10e-04 | 4.87 steps/s | 2506.1s
+step 12250/20000 | w= 384 bs= 96 | loss= 0.6583 (ema= 0.6519) | lr=7.03e-04 | 4.87 steps/s | 2513.8s
+step 12300/20000 | w= 384 bs= 96 | loss= 0.6249 (ema= 0.6505) | lr=6.95e-04 | 4.88 steps/s | 2521.3s
+step 12350/20000 | w= 384 bs= 96 | loss= 0.6346 (ema= 0.6536) | lr=6.88e-04 | 4.88 steps/s | 2528.8s
+step 12400/20000 | w= 384 bs= 96 | loss= 0.6485 (ema= 0.6616) | lr=6.80e-04 | 4.89 steps/s | 2536.2s
+step 12450/20000 | w= 384 bs= 96 | loss= 0.6758 (ema= 0.6535) | lr=6.72e-04 | 4.89 steps/s | 2543.7s
+step 12500/20000 | w= 384 bs= 96 | loss= 0.6472 (ema= 0.6483) | lr=6.65e-04 | 4.90 steps/s | 2551.3s
+  [EVAL step=12500] REAL_CER=8.39% (exact=27.08%) | SYNTH_CER=9.33% (exact=22.92%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) - \m
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } )
+  [EXPORT] New best (score=8.76%)! Saved /home/ubuntu/nebula-ocr/models/nebula-math-v2.1/chartmath_encoder.onnx (enc=3.92MB + dec=18.94MB FP32, 4-Token MTP)
+step 12550/20000 | w= 384 bs= 96 | loss= 0.6230 (ema= 0.6432) | lr=6.57e-04 | 4.85 steps/s | 2585.7s
+step 12600/20000 | w= 384 bs= 96 | loss= 0.6726 (ema= 0.6508) | lr=6.50e-04 | 4.86 steps/s | 2593.3s
+step 12650/20000 | w= 384 bs= 96 | loss= 0.6463 (ema= 0.6528) | lr=6.42e-04 | 4.86 steps/s | 2600.7s
+step 12700/20000 | w= 384 bs= 96 | loss= 0.6455 (ema= 0.6514) | lr=6.35e-04 | 4.87 steps/s | 2608.2s
+step 12750/20000 | w= 384 bs= 96 | loss= 0.6480 (ema= 0.6508) | lr=6.28e-04 | 4.87 steps/s | 2615.7s
+step 12800/20000 | w= 384 bs= 96 | loss= 0.6401 (ema= 0.6479) | lr=6.20e-04 | 4.88 steps/s | 2623.3s
+step 12850/20000 | w= 384 bs= 96 | loss= 0.6475 (ema= 0.6459) | lr=6.13e-04 | 4.88 steps/s | 2630.8s
+step 12900/20000 | w= 384 bs= 96 | loss= 0.6297 (ema= 0.6488) | lr=6.06e-04 | 4.89 steps/s | 2638.5s
+step 12950/20000 | w= 384 bs= 96 | loss= 0.6263 (ema= 0.6459) | lr=5.98e-04 | 4.89 steps/s | 2646.0s
+step 13000/20000 | w= 384 bs= 96 | loss= 0.6427 (ema= 0.6485) | lr=5.91e-04 | 4.90 steps/s | 2653.5s
+  [EVAL step=13000] REAL_CER=9.94% (exact=25.00%) | SYNTH_CER=10.87% (exact=18.75%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( \nu ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) - \m
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } )
+step 13050/20000 | w= 384 bs= 96 | loss= 0.6740 (ema= 0.6449) | lr=5.84e-04 | 4.86 steps/s | 2687.4s
+step 13100/20000 | w= 384 bs= 96 | loss= 0.6465 (ema= 0.6434) | lr=5.76e-04 | 4.86 steps/s | 2694.8s
+step 13150/20000 | w= 384 bs= 96 | loss= 0.6504 (ema= 0.6522) | lr=5.69e-04 | 4.87 steps/s | 2702.2s
+step 13200/20000 | w= 384 bs= 96 | loss= 0.6270 (ema= 0.6460) | lr=5.62e-04 | 4.87 steps/s | 2709.6s
+step 13250/20000 | w= 384 bs= 96 | loss= 0.6376 (ema= 0.6383) | lr=5.55e-04 | 4.88 steps/s | 2717.0s
+step 13300/20000 | w= 384 bs= 96 | loss= 0.6202 (ema= 0.6372) | lr=5.48e-04 | 4.88 steps/s | 2724.4s
+step 13350/20000 | w= 384 bs= 96 | loss= 0.6418 (ema= 0.6442) | lr=5.41e-04 | 4.89 steps/s | 2731.7s
+step 13400/20000 | w= 384 bs= 96 | loss= 0.6465 (ema= 0.6445) | lr=5.34e-04 | 4.89 steps/s | 2739.1s
+step 13450/20000 | w= 384 bs= 96 | loss= 0.6315 (ema= 0.6490) | lr=5.27e-04 | 4.90 steps/s | 2746.6s
+step 13500/20000 | w= 384 bs= 96 | loss= 0.6548 (ema= 0.6424) | lr=5.20e-04 | 4.90 steps/s | 2754.0s
+  [EVAL step=13500] REAL_CER=7.68% (exact=33.33%) | SYNTH_CER=9.29% (exact=20.83%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) - \m
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } )
+  [EXPORT] New best (score=8.32%)! Saved /home/ubuntu/nebula-ocr/models/nebula-math-v2.1/chartmath_encoder.onnx (enc=3.92MB + dec=18.94MB FP32, 4-Token MTP)
+step 13550/20000 | w= 384 bs= 96 | loss= 0.6399 (ema= 0.6382) | lr=5.13e-04 | 4.86 steps/s | 2788.5s
+step 13600/20000 | w= 384 bs= 96 | loss= 0.6871 (ema= 0.6442) | lr=5.06e-04 | 4.86 steps/s | 2795.9s
+step 13650/20000 | w= 384 bs= 96 | loss= 0.6641 (ema= 0.6431) | lr=4.99e-04 | 4.87 steps/s | 2803.4s
+step 13700/20000 | w= 384 bs= 96 | loss= 0.6090 (ema= 0.6340) | lr=4.92e-04 | 4.87 steps/s | 2810.8s
+step 13750/20000 | w= 384 bs= 96 | loss= 0.6536 (ema= 0.6486) | lr=4.85e-04 | 4.88 steps/s | 2818.4s
+step 13800/20000 | w= 384 bs= 96 | loss= 0.6464 (ema= 0.6419) | lr=4.79e-04 | 4.88 steps/s | 2825.9s
+step 13850/20000 | w= 384 bs= 96 | loss= 0.6161 (ema= 0.6339) | lr=4.72e-04 | 4.89 steps/s | 2833.4s
+step 13900/20000 | w= 384 bs= 96 | loss= 0.6182 (ema= 0.6330) | lr=4.65e-04 | 4.89 steps/s | 2841.0s
+step 13950/20000 | w= 384 bs= 96 | loss= 0.6397 (ema= 0.6376) | lr=4.58e-04 | 4.90 steps/s | 2848.6s
+step 14000/20000 | w= 384 bs= 96 | loss= 0.6239 (ema= 0.6347) | lr=4.52e-04 | 4.90 steps/s | 2856.1s
+  [EVAL step=14000] REAL_CER=8.18% (exact=27.08%) | SYNTH_CER=8.85% (exact=20.83%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) - \m
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } )
+step 14050/20000 | w= 384 bs= 96 | loss= 0.6259 (ema= 0.6362) | lr=4.45e-04 | 4.86 steps/s | 2890.6s
+step 14100/20000 | w= 384 bs= 96 | loss= 0.6061 (ema= 0.6358) | lr=4.39e-04 | 4.87 steps/s | 2898.0s
+step 14150/20000 | w= 384 bs= 96 | loss= 0.6366 (ema= 0.6373) | lr=4.32e-04 | 4.87 steps/s | 2905.6s
+step 14200/20000 | w= 384 bs= 96 | loss= 0.6335 (ema= 0.6358) | lr=4.26e-04 | 4.87 steps/s | 2913.1s
+step 14250/20000 | w= 384 bs= 96 | loss= 0.6603 (ema= 0.6364) | lr=4.19e-04 | 4.88 steps/s | 2920.5s
+step 14300/20000 | w= 384 bs= 96 | loss= 0.6167 (ema= 0.6273) | lr=4.13e-04 | 4.88 steps/s | 2928.0s
+step 14350/20000 | w= 384 bs= 96 | loss= 0.6357 (ema= 0.6345) | lr=4.06e-04 | 4.89 steps/s | 2935.5s
+step 14400/20000 | w= 384 bs= 96 | loss= 0.6170 (ema= 0.6366) | lr=4.00e-04 | 4.89 steps/s | 2943.0s
+step 14450/20000 | w= 384 bs= 96 | loss= 0.6761 (ema= 0.6371) | lr=3.94e-04 | 4.90 steps/s | 2950.4s
+step 14500/20000 | w= 384 bs= 96 | loss= 0.6305 (ema= 0.6354) | lr=3.88e-04 | 4.90 steps/s | 2957.9s
+  [EVAL step=14500] REAL_CER=7.19% (exact=31.25%) | SYNTH_CER=7.55% (exact=31.25%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) - \m
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } )
+  [EXPORT] New best (score=7.33%)! Saved /home/ubuntu/nebula-ocr/models/nebula-math-v2.1/chartmath_encoder.onnx (enc=3.92MB + dec=18.94MB FP32, 4-Token MTP)
+step 14550/20000 | w= 384 bs= 96 | loss= 0.6250 (ema= 0.6344) | lr=3.81e-04 | 4.86 steps/s | 2992.4s
+step 14600/20000 | w= 384 bs= 96 | loss= 0.6200 (ema= 0.6348) | lr=3.75e-04 | 4.87 steps/s | 2999.9s
+step 14650/20000 | w= 384 bs= 96 | loss= 0.6505 (ema= 0.6297) | lr=3.69e-04 | 4.87 steps/s | 3007.3s
+step 14700/20000 | w= 384 bs= 96 | loss= 0.6214 (ema= 0.6280) | lr=3.63e-04 | 4.88 steps/s | 3014.9s
+step 14750/20000 | w= 384 bs= 96 | loss= 0.6644 (ema= 0.6373) | lr=3.57e-04 | 4.88 steps/s | 3022.3s
+step 14800/20000 | w= 384 bs= 96 | loss= 0.6314 (ema= 0.6315) | lr=3.51e-04 | 4.88 steps/s | 3029.9s
+step 14850/20000 | w= 384 bs= 96 | loss= 0.6137 (ema= 0.6317) | lr=3.45e-04 | 4.89 steps/s | 3037.4s
+step 14900/20000 | w= 384 bs= 96 | loss= 0.6269 (ema= 0.6335) | lr=3.39e-04 | 4.89 steps/s | 3045.0s
+step 14950/20000 | w= 384 bs= 96 | loss= 0.6316 (ema= 0.6288) | lr=3.33e-04 | 4.90 steps/s | 3052.5s
+step 15000/20000 | w= 384 bs= 96 | loss= 0.6498 (ema= 0.6294) | lr=3.27e-04 | 4.90 steps/s | 3060.0s
+  [EVAL step=15000] REAL_CER=7.70% (exact=33.33%) | SYNTH_CER=9.50% (exact=18.75%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) - \m
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } )
+step 15050/20000 | w= 384 bs= 96 | loss= 0.6231 (ema= 0.6339) | lr=3.22e-04 | 4.86 steps/s | 3094.0s
+step 15100/20000 | w= 384 bs= 96 | loss= 0.6491 (ema= 0.6313) | lr=3.16e-04 | 4.87 steps/s | 3101.5s
+step 15150/20000 | w= 384 bs= 96 | loss= 0.6140 (ema= 0.6285) | lr=3.10e-04 | 4.87 steps/s | 3109.0s
+step 15200/20000 | w= 384 bs= 96 | loss= 0.6299 (ema= 0.6306) | lr=3.04e-04 | 4.88 steps/s | 3116.4s
+step 15250/20000 | w= 384 bs= 96 | loss= 0.6425 (ema= 0.6322) | lr=2.99e-04 | 4.88 steps/s | 3124.0s
+step 15300/20000 | w= 384 bs= 96 | loss= 0.6423 (ema= 0.6303) | lr=2.93e-04 | 4.89 steps/s | 3131.5s
+step 15350/20000 | w= 384 bs= 96 | loss= 0.6088 (ema= 0.6288) | lr=2.88e-04 | 4.89 steps/s | 3139.0s
+step 15400/20000 | w= 384 bs= 96 | loss= 0.6269 (ema= 0.6288) | lr=2.82e-04 | 4.89 steps/s | 3146.5s
+step 15450/20000 | w= 384 bs= 96 | loss= 0.6103 (ema= 0.6238) | lr=2.77e-04 | 4.90 steps/s | 3153.9s
+step 15500/20000 | w= 384 bs= 96 | loss= 0.6365 (ema= 0.6257) | lr=2.72e-04 | 4.90 steps/s | 3161.3s
+  [EVAL step=15500] REAL_CER=7.87% (exact=29.17%) | SYNTH_CER=9.25% (exact=22.92%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) - \m
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \qquad | t \, .
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } )
+step 15550/20000 | w= 384 bs= 96 | loss= 0.6550 (ema= 0.6290) | lr=2.66e-04 | 4.87 steps/s | 3195.5s
+step 15600/20000 | w= 384 bs= 96 | loss= 0.6100 (ema= 0.6239) | lr=2.61e-04 | 4.87 steps/s | 3203.1s
+step 15650/20000 | w= 384 bs= 96 | loss= 0.5990 (ema= 0.6235) | lr=2.56e-04 | 4.87 steps/s | 3210.8s
+step 15700/20000 | w= 384 bs= 96 | loss= 0.6647 (ema= 0.6286) | lr=2.51e-04 | 4.88 steps/s | 3218.4s
+step 15750/20000 | w= 384 bs= 96 | loss= 0.6208 (ema= 0.6283) | lr=2.45e-04 | 4.88 steps/s | 3226.0s
+step 15800/20000 | w= 384 bs= 96 | loss= 0.6377 (ema= 0.6303) | lr=2.40e-04 | 4.89 steps/s | 3233.6s
+step 15850/20000 | w= 384 bs= 96 | loss= 0.6422 (ema= 0.6244) | lr=2.35e-04 | 4.89 steps/s | 3241.0s
+step 15900/20000 | w= 384 bs= 96 | loss= 0.6354 (ema= 0.6281) | lr=2.30e-04 | 4.89 steps/s | 3248.5s
+step 15950/20000 | w= 384 bs= 96 | loss= 0.6135 (ema= 0.6251) | lr=2.25e-04 | 4.90 steps/s | 3255.9s
+step 16000/20000 | w= 384 bs= 96 | loss= 0.6112 (ema= 0.6256) | lr=2.21e-04 | 4.90 steps/s | 3263.4s
+  [EVAL step=16000] REAL_CER=7.68% (exact=35.42%) | SYNTH_CER=7.61% (exact=29.17%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) - \m
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } )
+step 16050/20000 | w= 384 bs= 96 | loss= 0.6130 (ema= 0.6246) | lr=2.16e-04 | 4.87 steps/s | 3297.1s
+step 16100/20000 | w= 384 bs= 96 | loss= 0.6653 (ema= 0.6265) | lr=2.11e-04 | 4.87 steps/s | 3304.5s
+step 16150/20000 | w= 384 bs= 96 | loss= 0.6200 (ema= 0.6241) | lr=2.06e-04 | 4.88 steps/s | 3311.9s
+step 16200/20000 | w= 384 bs= 96 | loss= 0.6277 (ema= 0.6255) | lr=2.02e-04 | 4.88 steps/s | 3319.3s
+step 16250/20000 | w= 384 bs= 96 | loss= 0.6107 (ema= 0.6232) | lr=1.97e-04 | 4.88 steps/s | 3326.8s
+step 16300/20000 | w= 384 bs= 96 | loss= 0.6350 (ema= 0.6298) | lr=1.93e-04 | 4.89 steps/s | 3334.3s
+step 16350/20000 | w= 384 bs= 96 | loss= 0.6380 (ema= 0.6251) | lr=1.88e-04 | 4.89 steps/s | 3341.7s
+step 16400/20000 | w= 384 bs= 96 | loss= 0.6308 (ema= 0.6277) | lr=1.84e-04 | 4.90 steps/s | 3349.2s
+step 16450/20000 | w= 384 bs= 96 | loss= 0.6346 (ema= 0.6181) | lr=1.79e-04 | 4.90 steps/s | 3356.8s
+step 16500/20000 | w= 384 bs= 96 | loss= 0.6250 (ema= 0.6222) | lr=1.75e-04 | 4.90 steps/s | 3364.4s
+  [EVAL step=16500] REAL_CER=8.27% (exact=31.25%) | SYNTH_CER=8.10% (exact=20.83%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) - \m
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } )
+step 16550/20000 | w= 384 bs= 96 | loss= 0.6346 (ema= 0.6251) | lr=1.71e-04 | 4.87 steps/s | 3398.3s
+step 16600/20000 | w= 384 bs= 96 | loss= 0.6230 (ema= 0.6206) | lr=1.66e-04 | 4.87 steps/s | 3405.8s
+step 16650/20000 | w= 384 bs= 96 | loss= 0.5980 (ema= 0.6209) | lr=1.62e-04 | 4.88 steps/s | 3413.2s
+step 16700/20000 | w= 384 bs= 96 | loss= 0.6129 (ema= 0.6174) | lr=1.58e-04 | 4.88 steps/s | 3420.7s
+step 16750/20000 | w= 384 bs= 96 | loss= 0.5971 (ema= 0.6189) | lr=1.54e-04 | 4.89 steps/s | 3428.3s
+step 16800/20000 | w= 384 bs= 96 | loss= 0.6116 (ema= 0.6212) | lr=1.50e-04 | 4.89 steps/s | 3435.8s
+step 16850/20000 | w= 384 bs= 96 | loss= 0.6251 (ema= 0.6256) | lr=1.46e-04 | 4.89 steps/s | 3443.4s
+step 16900/20000 | w= 384 bs= 96 | loss= 0.6323 (ema= 0.6184) | lr=1.42e-04 | 4.90 steps/s | 3451.0s
+step 16950/20000 | w= 384 bs= 96 | loss= 0.6185 (ema= 0.6214) | lr=1.38e-04 | 4.90 steps/s | 3458.6s
+step 17000/20000 | w= 384 bs= 96 | loss= 0.6206 (ema= 0.6236) | lr=1.35e-04 | 4.90 steps/s | 3466.3s
+  [EVAL step=17000] REAL_CER=8.27% (exact=31.25%) | SYNTH_CER=7.72% (exact=29.17%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) - \m
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } )
+step 17050/20000 | w= 384 bs= 96 | loss= 0.6143 (ema= 0.6189) | lr=1.31e-04 | 4.87 steps/s | 3500.3s
+step 17100/20000 | w= 384 bs= 96 | loss= 0.6109 (ema= 0.6176) | lr=1.27e-04 | 4.88 steps/s | 3507.7s
+step 17150/20000 | w= 384 bs= 96 | loss= 0.6351 (ema= 0.6279) | lr=1.24e-04 | 4.88 steps/s | 3515.2s
+step 17200/20000 | w= 384 bs= 96 | loss= 0.6116 (ema= 0.6273) | lr=1.20e-04 | 4.88 steps/s | 3522.4s
+step 17250/20000 | w= 384 bs= 96 | loss= 0.6175 (ema= 0.6148) | lr=1.17e-04 | 4.89 steps/s | 3529.8s
+step 17300/20000 | w= 384 bs= 96 | loss= 0.6031 (ema= 0.6151) | lr=1.13e-04 | 4.89 steps/s | 3537.1s
+step 17350/20000 | w= 384 bs= 96 | loss= 0.6094 (ema= 0.6192) | lr=1.10e-04 | 4.89 steps/s | 3544.7s
+step 17400/20000 | w= 384 bs= 96 | loss= 0.6089 (ema= 0.6225) | lr=1.07e-04 | 4.90 steps/s | 3552.1s
+step 17450/20000 | w= 384 bs= 96 | loss= 0.6138 (ema= 0.6268) | lr=1.03e-04 | 4.90 steps/s | 3559.6s
+step 17500/20000 | w= 384 bs= 96 | loss= 0.5963 (ema= 0.6243) | lr=1.00e-04 | 4.91 steps/s | 3567.1s
+  [EVAL step=17500] REAL_CER=8.37% (exact=31.25%) | SYNTH_CER=7.68% (exact=20.83%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) - \m
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } )
+step 17550/20000 | w= 384 bs= 96 | loss= 0.6007 (ema= 0.6196) | lr=9.70e-05 | 4.87 steps/s | 3601.3s
+step 17600/20000 | w= 384 bs= 96 | loss= 0.6356 (ema= 0.6160) | lr=9.39e-05 | 4.88 steps/s | 3608.8s
+step 17650/20000 | w= 384 bs= 96 | loss= 0.6258 (ema= 0.6162) | lr=9.09e-05 | 4.88 steps/s | 3616.3s
+step 17700/20000 | w= 384 bs= 96 | loss= 0.6156 (ema= 0.6158) | lr=8.79e-05 | 4.88 steps/s | 3623.9s
+step 17750/20000 | w= 384 bs= 96 | loss= 0.6165 (ema= 0.6290) | lr=8.50e-05 | 4.89 steps/s | 3631.4s
+step 17800/20000 | w= 384 bs= 96 | loss= 0.6087 (ema= 0.6118) | lr=8.22e-05 | 4.89 steps/s | 3638.9s
+step 17850/20000 | w= 384 bs= 96 | loss= 0.6227 (ema= 0.6178) | lr=7.95e-05 | 4.90 steps/s | 3646.4s
+step 17900/20000 | w= 384 bs= 96 | loss= 0.6170 (ema= 0.6150) | lr=7.67e-05 | 4.90 steps/s | 3654.1s
+step 17950/20000 | w= 384 bs= 96 | loss= 0.6014 (ema= 0.6135) | lr=7.41e-05 | 4.90 steps/s | 3661.8s
+step 18000/20000 | w= 384 bs= 96 | loss= 0.5904 (ema= 0.6175) | lr=7.15e-05 | 4.91 steps/s | 3669.4s
+  [EVAL step=18000] REAL_CER=8.33% (exact=33.33%) | SYNTH_CER=8.10% (exact=25.00%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) - \m
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } )
+step 18050/20000 | w= 384 bs= 96 | loss= 0.6200 (ema= 0.6272) | lr=6.90e-05 | 4.87 steps/s | 3703.7s
+step 18100/20000 | w= 384 bs= 96 | loss= 0.6221 (ema= 0.6177) | lr=6.65e-05 | 4.88 steps/s | 3711.1s
+step 18150/20000 | w= 384 bs= 96 | loss= 0.6253 (ema= 0.6241) | lr=6.41e-05 | 4.88 steps/s | 3718.6s
+step 18200/20000 | w= 384 bs= 96 | loss= 0.6377 (ema= 0.6188) | lr=6.18e-05 | 4.88 steps/s | 3726.0s
+step 18250/20000 | w= 384 bs= 96 | loss= 0.6244 (ema= 0.6239) | lr=5.95e-05 | 4.89 steps/s | 3733.6s
+step 18300/20000 | w= 384 bs= 96 | loss= 0.6400 (ema= 0.6135) | lr=5.73e-05 | 4.89 steps/s | 3741.2s
+step 18350/20000 | w= 384 bs= 96 | loss= 0.6179 (ema= 0.6174) | lr=5.52e-05 | 4.89 steps/s | 3748.9s
+step 18400/20000 | w= 384 bs= 96 | loss= 0.6026 (ema= 0.6179) | lr=5.31e-05 | 4.90 steps/s | 3756.4s
+step 18450/20000 | w= 384 bs= 96 | loss= 0.6081 (ema= 0.6182) | lr=5.11e-05 | 4.90 steps/s | 3764.1s
+step 18500/20000 | w= 384 bs= 96 | loss= 0.6028 (ema= 0.6148) | lr=4.91e-05 | 4.90 steps/s | 3771.7s
+  [EVAL step=18500] REAL_CER=8.71% (exact=33.33%) | SYNTH_CER=7.47% (exact=27.08%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) - \m
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } )
+step 18550/20000 | w= 384 bs= 96 | loss= 0.6052 (ema= 0.6195) | lr=4.72e-05 | 4.87 steps/s | 3805.5s
+step 18600/20000 | w= 384 bs= 96 | loss= 0.6011 (ema= 0.6161) | lr=4.54e-05 | 4.88 steps/s | 3813.0s
+step 18650/20000 | w= 384 bs= 96 | loss= 0.6049 (ema= 0.6186) | lr=4.36e-05 | 4.88 steps/s | 3820.6s
+step 18700/20000 | w= 384 bs= 96 | loss= 0.6199 (ema= 0.6191) | lr=4.19e-05 | 4.88 steps/s | 3828.3s
+step 18750/20000 | w= 384 bs= 96 | loss= 0.6188 (ema= 0.6182) | lr=4.02e-05 | 4.89 steps/s | 3835.9s
+step 18800/20000 | w= 384 bs= 96 | loss= 0.6083 (ema= 0.6178) | lr=3.87e-05 | 4.89 steps/s | 3843.3s
+step 18850/20000 | w= 384 bs= 96 | loss= 0.6065 (ema= 0.6140) | lr=3.71e-05 | 4.89 steps/s | 3850.9s
+step 18900/20000 | w= 384 bs= 96 | loss= 0.6069 (ema= 0.6161) | lr=3.57e-05 | 4.90 steps/s | 3858.6s
+step 18950/20000 | w= 384 bs= 96 | loss= 0.6349 (ema= 0.6222) | lr=3.43e-05 | 4.90 steps/s | 3866.2s
+step 19000/20000 | w= 384 bs= 96 | loss= 0.6437 (ema= 0.6214) | lr=3.30e-05 | 4.90 steps/s | 3873.8s
+  [EVAL step=19000] REAL_CER=8.37% (exact=35.42%) | SYNTH_CER=7.51% (exact=25.00%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) - \m
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } )
+step 19050/20000 | w= 384 bs= 96 | loss= 0.6177 (ema= 0.6215) | lr=3.17e-05 | 4.87 steps/s | 3908.3s
+step 19100/20000 | w= 384 bs= 96 | loss= 0.6199 (ema= 0.6160) | lr=3.05e-05 | 4.88 steps/s | 3915.7s
+step 19150/20000 | w= 384 bs= 96 | loss= 0.6115 (ema= 0.6131) | lr=2.94e-05 | 4.88 steps/s | 3923.2s
+step 19200/20000 | w= 384 bs= 96 | loss= 0.5933 (ema= 0.6156) | lr=2.83e-05 | 4.88 steps/s | 3930.6s
+step 19250/20000 | w= 384 bs= 96 | loss= 0.6195 (ema= 0.6176) | lr=2.73e-05 | 4.89 steps/s | 3938.0s
+step 19300/20000 | w= 384 bs= 96 | loss= 0.5949 (ema= 0.6161) | lr=2.64e-05 | 4.89 steps/s | 3945.5s
+step 19350/20000 | w= 384 bs= 96 | loss= 0.6185 (ema= 0.6203) | lr=2.55e-05 | 4.90 steps/s | 3952.9s
+step 19400/20000 | w= 384 bs= 96 | loss= 0.6153 (ema= 0.6199) | lr=2.47e-05 | 4.90 steps/s | 3960.4s
+step 19450/20000 | w= 384 bs= 96 | loss= 0.6107 (ema= 0.6184) | lr=2.39e-05 | 4.90 steps/s | 3967.8s
+step 19500/20000 | w= 384 bs= 96 | loss= 0.6240 (ema= 0.6170) | lr=2.33e-05 | 4.91 steps/s | 3975.2s
+  [EVAL step=19500] REAL_CER=8.68% (exact=33.33%) | SYNTH_CER=7.99% (exact=25.00%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) - \m
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } )
+step 19550/20000 | w= 384 bs= 96 | loss= 0.6113 (ema= 0.6140) | lr=2.26e-05 | 4.88 steps/s | 4009.2s
+step 19600/20000 | w= 384 bs= 96 | loss= 0.6266 (ema= 0.6191) | lr=2.21e-05 | 4.88 steps/s | 4016.8s
+step 19650/20000 | w= 384 bs= 96 | loss= 0.6121 (ema= 0.6193) | lr=2.16e-05 | 4.88 steps/s | 4024.3s
+step 19700/20000 | w= 384 bs= 96 | loss= 0.6034 (ema= 0.6141) | lr=2.12e-05 | 4.89 steps/s | 4031.7s
+step 19750/20000 | w= 384 bs= 96 | loss= 0.5941 (ema= 0.6178) | lr=2.08e-05 | 4.89 steps/s | 4039.3s
+step 19800/20000 | w= 384 bs= 96 | loss= 0.6115 (ema= 0.6185) | lr=2.05e-05 | 4.89 steps/s | 4047.0s
+step 19850/20000 | w= 384 bs= 96 | loss= 0.6293 (ema= 0.6171) | lr=2.03e-05 | 4.90 steps/s | 4054.6s
+step 19900/20000 | w= 384 bs= 96 | loss= 0.6040 (ema= 0.6128) | lr=2.01e-05 | 4.90 steps/s | 4062.2s
+step 19950/20000 | w= 384 bs= 96 | loss= 0.6336 (ema= 0.6119) | lr=2.00e-05 | 4.90 steps/s | 4069.9s
+step 20000/20000 | w= 384 bs= 96 | loss= 0.6212 (ema= 0.6138) | lr=2.00e-05 | 4.91 steps/s | 4077.5s
+  [EVAL step=20000] REAL_CER=8.62% (exact=33.33%) | SYNTH_CER=7.66% (exact=25.00%)
+    GT  : [MATH] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [MATH] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [MATH] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) 
+    PRED: [MATH] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } ) - \m
+    GT  : [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    PRED: [MATH] x ^ { I } ( \sigma + 2 \pi , \tau ) = x ^ { I } ( \sigma , \tau ) + 2 \pi L ^ { I } .
+    GT  : [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    PRED: [MATH] \xi _ { \sigma } ( \sigma ) = 1 - \frac { \pi e ^ { \sigma } } { 3 } + 8 \pi e ^ { \sigma 
+    GT  : [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \; \; \; \; \; \; \; \forall t \, .
+    PRED: [ARCHIVAL] E ( v ) = \frac { d } { d t } E ( q ) \qquad \forall t \, .
+    GT  : [ARCHIVAL] { \frac { 1 } { L ^ { 2 } } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i
+    PRED: [ARCHIVAL] \frac { 1 } { L ^ { 2 } } \prod _ { i = 1 } ^ { 3 } ( r _ { + } ^ { 2 } + q _ { i } )
+[nebula-train] DONE in 4104.2s | best_combined_CER=7.33% | out=/home/ubuntu/nebula-ocr/models/nebula-math-v2.1

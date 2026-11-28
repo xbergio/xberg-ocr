@@ -1,0 +1,577 @@
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:68: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[shard] Loaded 111546 real crops from real_train
+[shard] Loaded  12205 real crops from cordv2_train
+[shard] Loaded    600 real crops from real_val
+[nebula-train] Initialized NebulaRecSOTA v1 (RepConv+SE+W/4+3L RoPE-SwiGLU-Attn, d=256, classes=298, params=4,304,514, ~17.22 MB FP32, Triton-RMSNorm+BF16+SDPA+bs=256) on CUDA(0)
+step     1/12000 | w= 320 bs=256 | loss=25.8214 (ema=25.8214) | lr=4.40e-06 | 0.06 steps/s | 16.3s
+step    50/12000 | w= 480 bs=256 | loss= 4.8572 (ema= 7.1176) | lr=2.20e-04 | 0.55 steps/s | 90.5s
+step   100/12000 | w= 240 bs=256 | loss= 4.2444 (ema= 4.3170) | lr=4.40e-04 | 0.98 steps/s | 101.6s
+step   150/12000 | w= 960 bs=128 | loss= 3.6495 (ema= 3.8121) | lr=6.60e-04 | 1.33 steps/s | 112.4s
+step   200/12000 | w= 480 bs=256 | loss= 3.1423 (ema= 3.3694) | lr=8.80e-04 | 1.62 steps/s | 123.3s
+step   250/12000 | w=1280 bs= 85 | loss= 1.1921 (ema= 1.6888) | lr=1.10e-03 | 1.86 steps/s | 134.4s
+step   300/12000 | w= 640 bs=170 | loss= 0.6960 (ema= 0.6968) | lr=1.32e-03 | 2.06 steps/s | 145.4s
+step   350/12000 | w= 480 bs=256 | loss= 0.4153 (ema= 0.5103) | lr=1.54e-03 | 2.24 steps/s | 156.4s
+step   400/12000 | w= 240 bs=256 | loss= 0.3250 (ema= 0.3841) | lr=1.76e-03 | 2.39 steps/s | 167.5s
+step   450/12000 | w= 960 bs=128 | loss= 0.3187 (ema= 0.2901) | lr=1.98e-03 | 2.52 steps/s | 178.5s
+step   500/12000 | w= 480 bs=256 | loss= 0.2064 (ema= 0.2995) | lr=2.20e-03 | 2.64 steps/s | 189.4s
+  [EVAL step=500] REAL_CER=5.90% (exact=71.96%) | SYNTH_CER=2.26% (exact=66.15%)
+    GT  : 23 Street . New York, N.
+    PRED: 23 Street . New York, N.
+    GT  : State of California
+    PRED: State of Celiformia
+    GT  : M/A/R/C P.O. Box Assignment
+    PRED: M/A/R/C P.O. Box Assignment
+    GT  : randomized study on the effects
+    PRED: randomized study on the effects
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+/home/ubuntu/nebula-ocr/training/train_nebula_sota.py:762: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(
+  [EXPORT] New best (score=4.99%)! Saved /home/ubuntu/nebula-ocr/models/nebula-sota-v1/nebula_nano_rec.onnx (15.94 MB FP32, RepConv fused)
+step   550/12000 | w=1280 bs= 85 | loss= 0.1901 (ema= 0.2689) | lr=2.20e-03 | 2.65 steps/s | 207.6s
+step   600/12000 | w= 640 bs=170 | loss= 0.2832 (ema= 0.2404) | lr=2.20e-03 | 2.74 steps/s | 218.6s
+step   650/12000 | w= 480 bs=256 | loss= 0.1607 (ema= 0.1975) | lr=2.20e-03 | 2.83 steps/s | 229.7s
+step   700/12000 | w= 240 bs=256 | loss= 0.1459 (ema= 0.1883) | lr=2.20e-03 | 2.91 steps/s | 240.7s
+step   750/12000 | w= 960 bs=128 | loss= 0.2195 (ema= 0.1791) | lr=2.20e-03 | 2.98 steps/s | 251.7s
+step   800/12000 | w= 480 bs=256 | loss= 0.1173 (ema= 0.1826) | lr=2.20e-03 | 3.05 steps/s | 262.6s
+step   850/12000 | w=1280 bs= 85 | loss= 0.1950 (ema= 0.1672) | lr=2.20e-03 | 3.10 steps/s | 273.8s
+step   900/12000 | w= 640 bs=170 | loss= 0.1653 (ema= 0.1511) | lr=2.19e-03 | 3.16 steps/s | 284.9s
+step   950/12000 | w= 480 bs=256 | loss= 0.1901 (ema= 0.1636) | lr=2.19e-03 | 3.21 steps/s | 296.0s
+step  1000/12000 | w= 240 bs=256 | loss= 0.1633 (ema= 0.1483) | lr=2.19e-03 | 3.26 steps/s | 307.2s
+  [EVAL step=1000] REAL_CER=3.48% (exact=80.84%) | SYNTH_CER=0.52% (exact=91.15%)
+    GT  : 23 Street . New York, N.
+    PRED: 23 Street . New York, N.
+    GT  : State of California
+    PRED: State of Celifornia
+    GT  : M/A/R/C P.O. Box Assignment
+    PRED: M/A/R/C P.O. Box Assignment
+    GT  : randomized study on the effects
+    PRED: randomized study on the effects
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+  [EXPORT] New best (score=2.74%)! Saved /home/ubuntu/nebula-ocr/models/nebula-sota-v1/nebula_nano_rec.onnx (15.94 MB FP32, RepConv fused)
+step  1050/12000 | w= 960 bs=128 | loss= 0.2387 (ema= 0.1491) | lr=2.19e-03 | 3.29 steps/s | 319.2s
+step  1100/12000 | w= 480 bs=256 | loss= 0.1293 (ema= 0.1259) | lr=2.19e-03 | 3.33 steps/s | 330.3s
+step  1150/12000 | w=1280 bs= 85 | loss= 0.1562 (ema= 0.1480) | lr=2.18e-03 | 3.37 steps/s | 341.5s
+step  1200/12000 | w= 640 bs=170 | loss= 0.1164 (ema= 0.1432) | lr=2.18e-03 | 3.40 steps/s | 352.5s
+step  1250/12000 | w= 480 bs=256 | loss= 0.1073 (ema= 0.1345) | lr=2.18e-03 | 3.44 steps/s | 363.6s
+step  1300/12000 | w= 240 bs=256 | loss= 0.0994 (ema= 0.1144) | lr=2.17e-03 | 3.47 steps/s | 374.7s
+step  1350/12000 | w= 960 bs=128 | loss= 0.0972 (ema= 0.1115) | lr=2.17e-03 | 3.50 steps/s | 385.8s
+step  1400/12000 | w= 480 bs=256 | loss= 0.0874 (ema= 0.1212) | lr=2.17e-03 | 3.53 steps/s | 396.8s
+step  1450/12000 | w=1280 bs= 85 | loss= 0.0976 (ema= 0.1211) | lr=2.16e-03 | 3.55 steps/s | 408.0s
+step  1500/12000 | w= 640 bs=170 | loss= 0.1054 (ema= 0.1035) | lr=2.16e-03 | 3.58 steps/s | 419.2s
+  [EVAL step=1500] REAL_CER=2.65% (exact=83.64%) | SYNTH_CER=0.25% (exact=95.31%)
+    GT  : 23 Street . New York, N.
+    PRED: 23 Street . New York, N.
+    GT  : State of California
+    PRED: State of Califormia
+    GT  : M/A/R/C P.O. Box Assignment
+    PRED: M/A/R/C P.O. Box Assignment
+    GT  : randomized study on the effects
+    PRED: randomized study on the effects
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+  [EXPORT] New best (score=2.05%)! Saved /home/ubuntu/nebula-ocr/models/nebula-sota-v1/nebula_nano_rec.onnx (15.94 MB FP32, RepConv fused)
+step  1550/12000 | w= 480 bs=256 | loss= 0.0781 (ema= 0.1039) | lr=2.16e-03 | 3.59 steps/s | 431.3s
+step  1600/12000 | w= 240 bs=256 | loss= 0.0803 (ema= 0.1073) | lr=2.15e-03 | 3.62 steps/s | 442.6s
+step  1650/12000 | w= 960 bs=128 | loss= 0.1304 (ema= 0.1039) | lr=2.15e-03 | 3.64 steps/s | 453.7s
+step  1700/12000 | w= 480 bs=256 | loss= 0.1033 (ema= 0.1022) | lr=2.14e-03 | 3.66 steps/s | 464.8s
+step  1750/12000 | w=1280 bs= 85 | loss= 0.1070 (ema= 0.1086) | lr=2.14e-03 | 3.68 steps/s | 476.1s
+step  1800/12000 | w= 640 bs=170 | loss= 0.1032 (ema= 0.1012) | lr=2.13e-03 | 3.69 steps/s | 487.2s
+step  1850/12000 | w= 480 bs=256 | loss= 0.0550 (ema= 0.0934) | lr=2.13e-03 | 3.71 steps/s | 498.4s
+step  1900/12000 | w= 240 bs=256 | loss= 0.0856 (ema= 0.0850) | lr=2.12e-03 | 3.73 steps/s | 509.6s
+step  1950/12000 | w= 960 bs=128 | loss= 0.1161 (ema= 0.0905) | lr=2.12e-03 | 3.74 steps/s | 520.8s
+step  2000/12000 | w= 480 bs=256 | loss= 0.0965 (ema= 0.0841) | lr=2.11e-03 | 3.76 steps/s | 532.0s
+  [EVAL step=2000] REAL_CER=2.50% (exact=83.41%) | SYNTH_CER=0.17% (exact=96.35%)
+    GT  : 23 Street . New York, N.
+    PRED: 23 Street . New York, N.
+    GT  : State of California
+    PRED: State of California
+    GT  : M/A/R/C P.O. Box Assignment
+    PRED: M/A/R/C P.O. Box Assignment
+    GT  : randomized study on the effects
+    PRED: randomized study on the effects
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+  [EXPORT] New best (score=1.92%)! Saved /home/ubuntu/nebula-ocr/models/nebula-sota-v1/nebula_nano_rec.onnx (15.94 MB FP32, RepConv fused)
+step  2050/12000 | w=1280 bs= 85 | loss= 0.0252 (ema= 0.0773) | lr=2.10e-03 | 3.77 steps/s | 544.1s
+step  2100/12000 | w= 640 bs=170 | loss= 0.0724 (ema= 0.0861) | lr=2.10e-03 | 3.78 steps/s | 555.2s
+step  2150/12000 | w= 480 bs=256 | loss= 0.0580 (ema= 0.0864) | lr=2.09e-03 | 3.80 steps/s | 566.3s
+step  2200/12000 | w= 240 bs=256 | loss= 0.0793 (ema= 0.0872) | lr=2.08e-03 | 3.81 steps/s | 577.4s
+step  2250/12000 | w= 960 bs=128 | loss= 0.0802 (ema= 0.0794) | lr=2.08e-03 | 3.82 steps/s | 588.3s
+step  2300/12000 | w= 480 bs=256 | loss= 0.0747 (ema= 0.0989) | lr=2.07e-03 | 3.84 steps/s | 599.3s
+step  2350/12000 | w=1280 bs= 85 | loss= 0.0577 (ema= 0.0832) | lr=2.06e-03 | 3.85 steps/s | 610.4s
+step  2400/12000 | w= 640 bs=170 | loss= 0.0583 (ema= 0.0830) | lr=2.06e-03 | 3.86 steps/s | 621.4s
+step  2450/12000 | w= 480 bs=256 | loss= 0.0722 (ema= 0.0714) | lr=2.05e-03 | 3.87 steps/s | 632.5s
+step  2500/12000 | w= 240 bs=256 | loss= 0.0605 (ema= 0.0762) | lr=2.04e-03 | 3.88 steps/s | 643.6s
+  [EVAL step=2500] REAL_CER=2.24% (exact=84.35%) | SYNTH_CER=0.08% (exact=98.44%)
+    GT  : 23 Street . New York, N.
+    PRED: 23 Street  New York, N.
+    GT  : State of California
+    PRED: State of California
+    GT  : M/A/R/C P.O. Box Assignment
+    PRED: M/A/R/C P.O. Box Assignment
+    GT  : randomized study on the effects
+    PRED: randomized study on the effects
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+  [EXPORT] New best (score=1.70%)! Saved /home/ubuntu/nebula-ocr/models/nebula-sota-v1/nebula_nano_rec.onnx (15.94 MB FP32, RepConv fused)
+step  2550/12000 | w= 960 bs=128 | loss= 0.1098 (ema= 0.0782) | lr=2.03e-03 | 3.89 steps/s | 655.6s
+step  2600/12000 | w= 480 bs=256 | loss= 0.0850 (ema= 0.0854) | lr=2.03e-03 | 3.90 steps/s | 666.7s
+step  2650/12000 | w=1280 bs= 85 | loss= 0.0791 (ema= 0.0763) | lr=2.02e-03 | 3.91 steps/s | 677.9s
+step  2700/12000 | w= 640 bs=170 | loss= 0.1120 (ema= 0.0810) | lr=2.01e-03 | 3.92 steps/s | 689.1s
+step  2750/12000 | w= 480 bs=256 | loss= 0.0663 (ema= 0.0753) | lr=2.00e-03 | 3.93 steps/s | 700.4s
+step  2800/12000 | w= 240 bs=256 | loss= 0.0364 (ema= 0.0672) | lr=1.99e-03 | 3.93 steps/s | 711.7s
+step  2850/12000 | w= 960 bs=128 | loss= 0.1117 (ema= 0.0722) | lr=1.98e-03 | 3.94 steps/s | 722.9s
+step  2900/12000 | w= 480 bs=256 | loss= 0.0805 (ema= 0.0762) | lr=1.97e-03 | 3.95 steps/s | 734.0s
+step  2950/12000 | w=1280 bs= 85 | loss= 0.0397 (ema= 0.0720) | lr=1.97e-03 | 3.96 steps/s | 745.3s
+step  3000/12000 | w= 640 bs=170 | loss= 0.0557 (ema= 0.0665) | lr=1.96e-03 | 3.97 steps/s | 756.4s
+  [EVAL step=3000] REAL_CER=2.07% (exact=85.51%) | SYNTH_CER=0.15% (exact=96.88%)
+    GT  : 23 Street . New York, N.
+    PRED: 23 Street . New York, N.
+    GT  : State of California
+    PRED: State of Califormia
+    GT  : M/A/R/C P.O. Box Assignment
+    PRED: M/A/R/C P.O. Box Assignment
+    GT  : randomized study on the effects
+    PRED: randomized study on the effects
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+  [EXPORT] New best (score=1.59%)! Saved /home/ubuntu/nebula-ocr/models/nebula-sota-v1/nebula_nano_rec.onnx (15.94 MB FP32, RepConv fused)
+step  3050/12000 | w= 480 bs=256 | loss= 0.0320 (ema= 0.0638) | lr=1.95e-03 | 3.97 steps/s | 768.6s
+step  3100/12000 | w= 240 bs=256 | loss= 0.0618 (ema= 0.0669) | lr=1.94e-03 | 3.98 steps/s | 779.9s
+step  3150/12000 | w= 960 bs=128 | loss= 0.0919 (ema= 0.0653) | lr=1.93e-03 | 3.98 steps/s | 791.1s
+step  3200/12000 | w= 480 bs=256 | loss= 0.0436 (ema= 0.0638) | lr=1.92e-03 | 3.99 steps/s | 802.2s
+step  3250/12000 | w=1280 bs= 85 | loss= 0.0440 (ema= 0.0657) | lr=1.91e-03 | 4.00 steps/s | 813.5s
+step  3300/12000 | w= 640 bs=170 | loss= 0.0861 (ema= 0.0627) | lr=1.90e-03 | 4.00 steps/s | 824.6s
+step  3350/12000 | w= 480 bs=256 | loss= 0.0784 (ema= 0.0702) | lr=1.89e-03 | 4.01 steps/s | 835.8s
+step  3400/12000 | w= 240 bs=256 | loss= 0.0720 (ema= 0.0653) | lr=1.88e-03 | 4.01 steps/s | 847.0s
+step  3450/12000 | w= 960 bs=128 | loss= 0.0413 (ema= 0.0601) | lr=1.87e-03 | 4.02 steps/s | 858.2s
+step  3500/12000 | w= 480 bs=256 | loss= 0.0440 (ema= 0.0670) | lr=1.85e-03 | 4.03 steps/s | 869.4s
+  [EVAL step=3500] REAL_CER=2.00% (exact=85.28%) | SYNTH_CER=0.08% (exact=97.92%)
+    GT  : 23 Street . New York, N.
+    PRED: 23 Street . New York, N.
+    GT  : State of California
+    PRED: State of Califormia
+    GT  : M/A/R/C P.O. Box Assignment
+    PRED: M/A/R/C P.O. Box Assignment
+    GT  : randomized study on the effects
+    PRED: randomized study on the effects
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+  [EXPORT] New best (score=1.52%)! Saved /home/ubuntu/nebula-ocr/models/nebula-sota-v1/nebula_nano_rec.onnx (15.94 MB FP32, RepConv fused)
+step  3550/12000 | w=1280 bs= 85 | loss= 0.0707 (ema= 0.0670) | lr=1.84e-03 | 4.03 steps/s | 881.6s
+step  3600/12000 | w= 640 bs=170 | loss= 0.0647 (ema= 0.0616) | lr=1.83e-03 | 4.03 steps/s | 892.8s
+step  3650/12000 | w= 480 bs=256 | loss= 0.0431 (ema= 0.0597) | lr=1.82e-03 | 4.04 steps/s | 904.0s
+step  3700/12000 | w= 240 bs=256 | loss= 0.0545 (ema= 0.0621) | lr=1.81e-03 | 4.04 steps/s | 915.2s
+step  3750/12000 | w= 960 bs=128 | loss= 0.0890 (ema= 0.0570) | lr=1.80e-03 | 4.05 steps/s | 926.4s
+step  3800/12000 | w= 480 bs=256 | loss= 0.0445 (ema= 0.0575) | lr=1.79e-03 | 4.05 steps/s | 937.5s
+step  3850/12000 | w=1280 bs= 85 | loss= 0.0474 (ema= 0.0602) | lr=1.78e-03 | 4.06 steps/s | 948.9s
+step  3900/12000 | w= 640 bs=170 | loss= 0.0966 (ema= 0.0618) | lr=1.76e-03 | 4.06 steps/s | 960.1s
+step  3950/12000 | w= 480 bs=256 | loss= 0.0369 (ema= 0.0523) | lr=1.75e-03 | 4.07 steps/s | 971.4s
+step  4000/12000 | w= 240 bs=256 | loss= 0.0507 (ema= 0.0546) | lr=1.74e-03 | 4.07 steps/s | 982.7s
+  [EVAL step=4000] REAL_CER=1.71% (exact=86.21%) | SYNTH_CER=0.05% (exact=98.44%)
+    GT  : 23 Street . New York, N.
+    PRED: 23 Street . New York, N.
+    GT  : State of California
+    PRED: State of California
+    GT  : M/A/R/C P.O. Box Assignment
+    PRED: M/A/R/C P.O. Box Assignment
+    GT  : randomized study on the effects
+    PRED: randomized study on the effects
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+  [EXPORT] New best (score=1.29%)! Saved /home/ubuntu/nebula-ocr/models/nebula-sota-v1/nebula_nano_rec.onnx (15.94 MB FP32, RepConv fused)
+step  4050/12000 | w= 960 bs=128 | loss= 0.0989 (ema= 0.0526) | lr=1.73e-03 | 4.07 steps/s | 994.7s
+step  4100/12000 | w= 480 bs=256 | loss= 0.0459 (ema= 0.0576) | lr=1.71e-03 | 4.08 steps/s | 1005.9s
+step  4150/12000 | w=1280 bs= 85 | loss= 0.0241 (ema= 0.0485) | lr=1.70e-03 | 4.08 steps/s | 1017.2s
+step  4200/12000 | w= 640 bs=170 | loss= 0.0375 (ema= 0.0500) | lr=1.69e-03 | 4.08 steps/s | 1028.5s
+step  4250/12000 | w= 480 bs=256 | loss= 0.0495 (ema= 0.0574) | lr=1.68e-03 | 4.09 steps/s | 1039.7s
+step  4300/12000 | w= 240 bs=256 | loss= 0.0461 (ema= 0.0487) | lr=1.66e-03 | 4.09 steps/s | 1050.9s
+step  4350/12000 | w= 960 bs=128 | loss= 0.0534 (ema= 0.0500) | lr=1.65e-03 | 4.10 steps/s | 1062.1s
+step  4400/12000 | w= 480 bs=256 | loss= 0.0220 (ema= 0.0541) | lr=1.64e-03 | 4.10 steps/s | 1073.2s
+step  4450/12000 | w=1280 bs= 85 | loss= 0.0331 (ema= 0.0549) | lr=1.63e-03 | 4.10 steps/s | 1084.6s
+step  4500/12000 | w= 640 bs=170 | loss= 0.0368 (ema= 0.0453) | lr=1.61e-03 | 4.11 steps/s | 1095.7s
+  [EVAL step=4500] REAL_CER=1.76% (exact=86.21%) | SYNTH_CER=0.08% (exact=98.44%)
+    GT  : 23 Street . New York, N.
+    PRED: 23 Street . New York, N.
+    GT  : State of California
+    PRED: State of California
+    GT  : M/A/R/C P.O. Box Assignment
+    PRED: M/A/R/C P.O. Box Assignment
+    GT  : randomized study on the effects
+    PRED: randomized study on the effects
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+step  4550/12000 | w= 480 bs=256 | loss= 0.0419 (ema= 0.0477) | lr=1.60e-03 | 4.11 steps/s | 1107.5s
+step  4600/12000 | w= 240 bs=256 | loss= 0.0483 (ema= 0.0449) | lr=1.59e-03 | 4.11 steps/s | 1118.6s
+step  4650/12000 | w= 960 bs=128 | loss= 0.0539 (ema= 0.0469) | lr=1.57e-03 | 4.12 steps/s | 1129.7s
+step  4700/12000 | w= 480 bs=256 | loss= 0.0234 (ema= 0.0556) | lr=1.56e-03 | 4.12 steps/s | 1140.8s
+step  4750/12000 | w=1280 bs= 85 | loss= 0.0419 (ema= 0.0475) | lr=1.55e-03 | 4.12 steps/s | 1152.0s
+step  4800/12000 | w= 640 bs=170 | loss= 0.0500 (ema= 0.0453) | lr=1.53e-03 | 4.13 steps/s | 1163.2s
+step  4850/12000 | w= 480 bs=256 | loss= 0.0354 (ema= 0.0438) | lr=1.52e-03 | 4.13 steps/s | 1174.4s
+step  4900/12000 | w= 240 bs=256 | loss= 0.0344 (ema= 0.0415) | lr=1.50e-03 | 4.13 steps/s | 1185.7s
+step  4950/12000 | w= 960 bs=128 | loss= 0.0945 (ema= 0.0515) | lr=1.49e-03 | 4.14 steps/s | 1196.9s
+step  5000/12000 | w= 480 bs=256 | loss= 0.0338 (ema= 0.0456) | lr=1.48e-03 | 4.14 steps/s | 1208.0s
+  [EVAL step=5000] REAL_CER=1.68% (exact=86.68%) | SYNTH_CER=0.02% (exact=99.48%)
+    GT  : 23 Street . New York, N.
+    PRED: 23 Street . New York, N.
+    GT  : State of California
+    PRED: State of California
+    GT  : M/A/R/C P.O. Box Assignment
+    PRED: M/A/R/C P.O. Box Assignment
+    GT  : randomized study on the effects
+    PRED: randomized study on the effects
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+  [EXPORT] New best (score=1.27%)! Saved /home/ubuntu/nebula-ocr/models/nebula-sota-v1/nebula_nano_rec.onnx (15.94 MB FP32, RepConv fused)
+step  5050/12000 | w=1280 bs= 85 | loss= 0.0288 (ema= 0.0475) | lr=1.46e-03 | 4.14 steps/s | 1220.2s
+step  5100/12000 | w= 640 bs=170 | loss= 0.0695 (ema= 0.0467) | lr=1.45e-03 | 4.14 steps/s | 1231.4s
+step  5150/12000 | w= 480 bs=256 | loss= 0.0204 (ema= 0.0403) | lr=1.43e-03 | 4.14 steps/s | 1242.7s
+step  5200/12000 | w= 240 bs=256 | loss= 0.0362 (ema= 0.0427) | lr=1.42e-03 | 4.15 steps/s | 1254.0s
+step  5250/12000 | w= 960 bs=128 | loss= 0.0526 (ema= 0.0396) | lr=1.41e-03 | 4.15 steps/s | 1265.3s
+step  5300/12000 | w= 480 bs=256 | loss= 0.0260 (ema= 0.0526) | lr=1.39e-03 | 4.15 steps/s | 1276.7s
+step  5350/12000 | w=1280 bs= 85 | loss= 0.0254 (ema= 0.0440) | lr=1.38e-03 | 4.15 steps/s | 1288.2s
+step  5400/12000 | w= 640 bs=170 | loss= 0.0614 (ema= 0.0476) | lr=1.36e-03 | 4.16 steps/s | 1299.5s
+step  5450/12000 | w= 480 bs=256 | loss= 0.0338 (ema= 0.0386) | lr=1.35e-03 | 4.16 steps/s | 1310.8s
+step  5500/12000 | w= 240 bs=256 | loss= 0.0281 (ema= 0.0393) | lr=1.33e-03 | 4.16 steps/s | 1322.2s
+  [EVAL step=5500] REAL_CER=1.54% (exact=87.62%) | SYNTH_CER=0.07% (exact=98.44%)
+    GT  : 23 Street . New York, N.
+    PRED: 23 Street . New York, N.
+    GT  : State of California
+    PRED: State of California
+    GT  : M/A/R/C P.O. Box Assignment
+    PRED: M/A/R/C P.O. Box Assignment
+    GT  : randomized study on the effects
+    PRED: randomized study on the effects
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+  [EXPORT] New best (score=1.17%)! Saved /home/ubuntu/nebula-ocr/models/nebula-sota-v1/nebula_nano_rec.onnx (15.94 MB FP32, RepConv fused)
+step  5550/12000 | w= 960 bs=128 | loss= 0.0624 (ema= 0.0460) | lr=1.32e-03 | 4.16 steps/s | 1334.7s
+step  5600/12000 | w= 480 bs=256 | loss= 0.0404 (ema= 0.0413) | lr=1.30e-03 | 4.16 steps/s | 1345.9s
+step  5650/12000 | w=1280 bs= 85 | loss= 0.0349 (ema= 0.0475) | lr=1.29e-03 | 4.16 steps/s | 1357.4s
+step  5700/12000 | w= 640 bs=170 | loss= 0.0690 (ema= 0.0435) | lr=1.27e-03 | 4.16 steps/s | 1368.8s
+step  5750/12000 | w= 480 bs=256 | loss= 0.0394 (ema= 0.0441) | lr=1.26e-03 | 4.17 steps/s | 1380.2s
+step  5800/12000 | w= 240 bs=256 | loss= 0.0391 (ema= 0.0392) | lr=1.24e-03 | 4.17 steps/s | 1391.6s
+step  5850/12000 | w= 960 bs=128 | loss= 0.0661 (ema= 0.0431) | lr=1.23e-03 | 4.17 steps/s | 1402.8s
+step  5900/12000 | w= 480 bs=256 | loss= 0.0254 (ema= 0.0363) | lr=1.22e-03 | 4.17 steps/s | 1414.0s
+step  5950/12000 | w=1280 bs= 85 | loss= 0.0301 (ema= 0.0376) | lr=1.20e-03 | 4.17 steps/s | 1425.4s
+step  6000/12000 | w= 640 bs=170 | loss= 0.0321 (ema= 0.0379) | lr=1.19e-03 | 4.18 steps/s | 1436.7s
+  [EVAL step=6000] REAL_CER=1.45% (exact=86.92%) | SYNTH_CER=0.06% (exact=98.96%)
+    GT  : 23 Street . New York, N.
+    PRED: 23 Street . New York, N.
+    GT  : State of California
+    PRED: State of California
+    GT  : M/A/R/C P.O. Box Assignment
+    PRED: M/A/R/C P.O. Box Assignment
+    GT  : randomized study on the effects
+    PRED: randomized study on the effects
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+  [EXPORT] New best (score=1.11%)! Saved /home/ubuntu/nebula-ocr/models/nebula-sota-v1/nebula_nano_rec.onnx (15.94 MB FP32, RepConv fused)
+step  6050/12000 | w= 480 bs=256 | loss= 0.0176 (ema= 0.0349) | lr=1.17e-03 | 4.17 steps/s | 1449.4s
+step  6100/12000 | w= 240 bs=256 | loss= 0.0325 (ema= 0.0366) | lr=1.16e-03 | 4.18 steps/s | 1460.8s
+step  6150/12000 | w= 960 bs=128 | loss= 0.0431 (ema= 0.0337) | lr=1.14e-03 | 4.18 steps/s | 1472.1s
+step  6200/12000 | w= 480 bs=256 | loss= 0.0441 (ema= 0.0388) | lr=1.13e-03 | 4.18 steps/s | 1483.3s
+step  6250/12000 | w=1280 bs= 85 | loss= 0.0455 (ema= 0.0393) | lr=1.11e-03 | 4.18 steps/s | 1494.7s
+step  6300/12000 | w= 640 bs=170 | loss= 0.0244 (ema= 0.0326) | lr=1.10e-03 | 4.18 steps/s | 1506.0s
+step  6350/12000 | w= 480 bs=256 | loss= 0.0262 (ema= 0.0320) | lr=1.08e-03 | 4.19 steps/s | 1517.2s
+step  6400/12000 | w= 240 bs=256 | loss= 0.0391 (ema= 0.0358) | lr=1.07e-03 | 4.19 steps/s | 1528.6s
+step  6450/12000 | w= 960 bs=128 | loss= 0.0360 (ema= 0.0322) | lr=1.05e-03 | 4.19 steps/s | 1539.9s
+step  6500/12000 | w= 480 bs=256 | loss= 0.0393 (ema= 0.0344) | lr=1.04e-03 | 4.19 steps/s | 1551.2s
+  [EVAL step=6500] REAL_CER=1.57% (exact=86.21%) | SYNTH_CER=0.02% (exact=99.48%)
+    GT  : 23 Street . New York, N.
+    PRED: 23 Street . New York, N.
+    GT  : State of California
+    PRED: State of California
+    GT  : M/A/R/C P.O. Box Assignment
+    PRED: M/A/R/C P.O. Box Assignment
+    GT  : randomized study on the effects
+    PRED: randomized study on the effects
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+step  6550/12000 | w=1280 bs= 85 | loss= 0.0399 (ema= 0.0343) | lr=1.02e-03 | 4.19 steps/s | 1563.4s
+step  6600/12000 | w= 640 bs=170 | loss= 0.0459 (ema= 0.0342) | lr=1.01e-03 | 4.19 steps/s | 1574.8s
+step  6650/12000 | w= 480 bs=256 | loss= 0.0114 (ema= 0.0297) | lr=9.93e-04 | 4.19 steps/s | 1586.2s
+step  6700/12000 | w= 240 bs=256 | loss= 0.0393 (ema= 0.0331) | lr=9.78e-04 | 4.19 steps/s | 1597.6s
+step  6750/12000 | w= 960 bs=128 | loss= 0.0515 (ema= 0.0333) | lr=9.63e-04 | 4.20 steps/s | 1608.9s
+step  6800/12000 | w= 480 bs=256 | loss= 0.0170 (ema= 0.0348) | lr=9.48e-04 | 4.20 steps/s | 1620.2s
+step  6850/12000 | w=1280 bs= 85 | loss= 0.0124 (ema= 0.0297) | lr=9.34e-04 | 4.20 steps/s | 1631.7s
+step  6900/12000 | w= 640 bs=170 | loss= 0.0232 (ema= 0.0299) | lr=9.19e-04 | 4.20 steps/s | 1643.1s
+step  6950/12000 | w= 480 bs=256 | loss= 0.0431 (ema= 0.0334) | lr=9.04e-04 | 4.20 steps/s | 1654.5s
+step  7000/12000 | w= 240 bs=256 | loss= 0.0220 (ema= 0.0300) | lr=8.90e-04 | 4.20 steps/s | 1666.0s
+  [EVAL step=7000] REAL_CER=1.41% (exact=87.15%) | SYNTH_CER=0.04% (exact=98.96%)
+    GT  : 23 Street . New York, N.
+    PRED: 23 Street . New York, N.
+    GT  : State of California
+    PRED: State of California
+    GT  : M/A/R/C P.O. Box Assignment
+    PRED: M/A/R/C P.O. Box Assignment
+    GT  : randomized study on the effects
+    PRED: randomized study on the effects
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+  [EXPORT] New best (score=1.06%)! Saved /home/ubuntu/nebula-ocr/models/nebula-sota-v1/nebula_nano_rec.onnx (15.94 MB FP32, RepConv fused)
+step  7050/12000 | w= 960 bs=128 | loss= 0.0540 (ema= 0.0320) | lr=8.75e-04 | 4.20 steps/s | 1678.4s
+step  7100/12000 | w= 480 bs=256 | loss= 0.0374 (ema= 0.0355) | lr=8.61e-04 | 4.20 steps/s | 1689.6s
+step  7150/12000 | w=1280 bs= 85 | loss= 0.0280 (ema= 0.0315) | lr=8.46e-04 | 4.20 steps/s | 1700.9s
+step  7200/12000 | w= 640 bs=170 | loss= 0.0368 (ema= 0.0306) | lr=8.32e-04 | 4.21 steps/s | 1712.2s
+step  7250/12000 | w= 480 bs=256 | loss= 0.0230 (ema= 0.0294) | lr=8.17e-04 | 4.21 steps/s | 1723.4s
+step  7300/12000 | w= 240 bs=256 | loss= 0.0423 (ema= 0.0299) | lr=8.03e-04 | 4.21 steps/s | 1734.8s
+step  7350/12000 | w= 960 bs=128 | loss= 0.0634 (ema= 0.0270) | lr=7.89e-04 | 4.21 steps/s | 1746.0s
+step  7400/12000 | w= 480 bs=256 | loss= 0.0198 (ema= 0.0296) | lr=7.75e-04 | 4.21 steps/s | 1757.4s
+step  7450/12000 | w=1280 bs= 85 | loss= 0.0132 (ema= 0.0306) | lr=7.61e-04 | 4.21 steps/s | 1768.9s
+step  7500/12000 | w= 640 bs=170 | loss= 0.0357 (ema= 0.0252) | lr=7.47e-04 | 4.21 steps/s | 1780.3s
+  [EVAL step=7500] REAL_CER=1.48% (exact=87.62%) | SYNTH_CER=0.04% (exact=98.96%)
+    GT  : 23 Street . New York, N.
+    PRED: 23 Street . New York, N.
+    GT  : State of California
+    PRED: State of California
+    GT  : M/A/R/C P.O. Box Assignment
+    PRED: M/A/R/C P.O. Box Assignment
+    GT  : randomized study on the effects
+    PRED: randomized study on the effects
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+step  7550/12000 | w= 480 bs=256 | loss= 0.0155 (ema= 0.0251) | lr=7.33e-04 | 4.21 steps/s | 1792.4s
+step  7600/12000 | w= 240 bs=256 | loss= 0.0154 (ema= 0.0287) | lr=7.19e-04 | 4.21 steps/s | 1803.7s
+step  7650/12000 | w= 960 bs=128 | loss= 0.0867 (ema= 0.0303) | lr=7.05e-04 | 4.21 steps/s | 1815.0s
+step  7700/12000 | w= 480 bs=256 | loss= 0.0464 (ema= 0.0290) | lr=6.91e-04 | 4.22 steps/s | 1826.3s
+step  7750/12000 | w=1280 bs= 85 | loss= 0.0199 (ema= 0.0306) | lr=6.77e-04 | 4.22 steps/s | 1837.6s
+step  7800/12000 | w= 640 bs=170 | loss= 0.0427 (ema= 0.0292) | lr=6.64e-04 | 4.22 steps/s | 1848.9s
+step  7850/12000 | w= 480 bs=256 | loss= 0.0486 (ema= 0.0289) | lr=6.50e-04 | 4.22 steps/s | 1860.2s
+step  7900/12000 | w= 240 bs=256 | loss= 0.0405 (ema= 0.0275) | lr=6.37e-04 | 4.22 steps/s | 1871.7s
+step  7950/12000 | w= 960 bs=128 | loss= 0.0535 (ema= 0.0277) | lr=6.24e-04 | 4.22 steps/s | 1883.0s
+step  8000/12000 | w= 480 bs=256 | loss= 0.0243 (ema= 0.0262) | lr=6.10e-04 | 4.22 steps/s | 1894.3s
+  [EVAL step=8000] REAL_CER=1.44% (exact=86.68%) | SYNTH_CER=0.04% (exact=98.96%)
+    GT  : 23 Street . New York, N.
+    PRED: 23 Street . New York, N.
+    GT  : State of California
+    PRED: State of California
+    GT  : M/A/R/C P.O. Box Assignment
+    PRED: M/A/R/C P.O. Box Assignment
+    GT  : randomized study on the effects
+    PRED: randomized study on the effects
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+step  8050/12000 | w=1280 bs= 85 | loss= 0.0294 (ema= 0.0319) | lr=5.97e-04 | 4.22 steps/s | 1906.4s
+step  8100/12000 | w= 640 bs=170 | loss= 0.0298 (ema= 0.0255) | lr=5.84e-04 | 4.22 steps/s | 1917.7s
+step  8150/12000 | w= 480 bs=256 | loss= 0.0242 (ema= 0.0321) | lr=5.71e-04 | 4.22 steps/s | 1929.0s
+step  8200/12000 | w= 240 bs=256 | loss= 0.0087 (ema= 0.0225) | lr=5.58e-04 | 4.23 steps/s | 1940.5s
+step  8250/12000 | w= 960 bs=128 | loss= 0.0467 (ema= 0.0267) | lr=5.45e-04 | 4.23 steps/s | 1951.6s
+step  8300/12000 | w= 480 bs=256 | loss= 0.0153 (ema= 0.0260) | lr=5.33e-04 | 4.23 steps/s | 1962.8s
+step  8350/12000 | w=1280 bs= 85 | loss= 0.0119 (ema= 0.0253) | lr=5.20e-04 | 4.23 steps/s | 1974.3s
+step  8400/12000 | w= 640 bs=170 | loss= 0.0186 (ema= 0.0214) | lr=5.08e-04 | 4.23 steps/s | 1985.6s
+step  8450/12000 | w= 480 bs=256 | loss= 0.0161 (ema= 0.0239) | lr=4.95e-04 | 4.23 steps/s | 1996.9s
+step  8500/12000 | w= 240 bs=256 | loss= 0.0162 (ema= 0.0213) | lr=4.83e-04 | 4.23 steps/s | 2008.3s
+  [EVAL step=8500] REAL_CER=1.52% (exact=86.68%) | SYNTH_CER=0.04% (exact=98.96%)
+    GT  : 23 Street . New York, N.
+    PRED: 23 Street . New York, N.
+    GT  : State of California
+    PRED: State of California
+    GT  : M/A/R/C P.O. Box Assignment
+    PRED: M/A/R/C P.O. Box Assignment
+    GT  : randomized study on the effects
+    PRED: randomized study on the effects
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+step  8550/12000 | w= 960 bs=128 | loss= 0.0468 (ema= 0.0262) | lr=4.71e-04 | 4.23 steps/s | 2020.3s
+step  8600/12000 | w= 480 bs=256 | loss= 0.0430 (ema= 0.0311) | lr=4.59e-04 | 4.23 steps/s | 2031.5s
+step  8650/12000 | w=1280 bs= 85 | loss= 0.0210 (ema= 0.0250) | lr=4.47e-04 | 4.23 steps/s | 2043.0s
+step  8700/12000 | w= 640 bs=170 | loss= 0.0242 (ema= 0.0206) | lr=4.36e-04 | 4.24 steps/s | 2054.3s
+step  8750/12000 | w= 480 bs=256 | loss= 0.0102 (ema= 0.0213) | lr=4.24e-04 | 4.24 steps/s | 2065.6s
+step  8800/12000 | w= 240 bs=256 | loss= 0.0168 (ema= 0.0239) | lr=4.12e-04 | 4.24 steps/s | 2076.9s
+step  8850/12000 | w= 960 bs=128 | loss= 0.0489 (ema= 0.0235) | lr=4.01e-04 | 4.24 steps/s | 2088.2s
+step  8900/12000 | w= 480 bs=256 | loss= 0.0132 (ema= 0.0165) | lr=3.90e-04 | 4.24 steps/s | 2099.5s
+step  8950/12000 | w=1280 bs= 85 | loss= 0.0101 (ema= 0.0252) | lr=3.79e-04 | 4.24 steps/s | 2110.8s
+step  9000/12000 | w= 640 bs=170 | loss= 0.0178 (ema= 0.0234) | lr=3.68e-04 | 4.24 steps/s | 2122.2s
+  [EVAL step=9000] REAL_CER=1.30% (exact=88.32%) | SYNTH_CER=0.01% (exact=99.48%)
+    GT  : 23 Street . New York, N.
+    PRED: 23 Street . New York, N.
+    GT  : State of California
+    PRED: State of California
+    GT  : M/A/R/C P.O. Box Assignment
+    PRED: M/A/R/C P.O. Box Assignment
+    GT  : randomized study on the effects
+    PRED: randomized study on the effects
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+  [EXPORT] New best (score=0.97%)! Saved /home/ubuntu/nebula-ocr/models/nebula-sota-v1/nebula_nano_rec.onnx (15.94 MB FP32, RepConv fused)
+step  9050/12000 | w= 480 bs=256 | loss= 0.0181 (ema= 0.0210) | lr=3.57e-04 | 4.24 steps/s | 2134.7s
+step  9100/12000 | w= 240 bs=256 | loss= 0.0527 (ema= 0.0224) | lr=3.46e-04 | 4.24 steps/s | 2146.0s
+step  9150/12000 | w= 960 bs=128 | loss= 0.0502 (ema= 0.0240) | lr=3.36e-04 | 4.24 steps/s | 2157.3s
+step  9200/12000 | w= 480 bs=256 | loss= 0.0160 (ema= 0.0215) | lr=3.26e-04 | 4.24 steps/s | 2168.5s
+step  9250/12000 | w=1280 bs= 85 | loss= 0.0214 (ema= 0.0214) | lr=3.15e-04 | 4.24 steps/s | 2179.9s
+step  9300/12000 | w= 640 bs=170 | loss= 0.0424 (ema= 0.0229) | lr=3.05e-04 | 4.24 steps/s | 2191.2s
+step  9350/12000 | w= 480 bs=256 | loss= 0.0086 (ema= 0.0203) | lr=2.95e-04 | 4.25 steps/s | 2202.4s
+step  9400/12000 | w= 240 bs=256 | loss= 0.0268 (ema= 0.0237) | lr=2.86e-04 | 4.25 steps/s | 2213.7s
+step  9450/12000 | w= 960 bs=128 | loss= 0.0392 (ema= 0.0210) | lr=2.76e-04 | 4.25 steps/s | 2224.8s
+step  9500/12000 | w= 480 bs=256 | loss= 0.0134 (ema= 0.0198) | lr=2.66e-04 | 4.25 steps/s | 2235.9s
+  [EVAL step=9500] REAL_CER=1.34% (exact=87.62%) | SYNTH_CER=0.00% (exact=100.00%)
+    GT  : 23 Street . New York, N.
+    PRED: 23 Street . New York, N.
+    GT  : State of California
+    PRED: State of California
+    GT  : M/A/R/C P.O. Box Assignment
+    PRED: M/A/R/C P.O. Box Assignment
+    GT  : randomized study on the effects
+    PRED: randomized study on the effects
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+step  9550/12000 | w=1280 bs= 85 | loss= 0.0108 (ema= 0.0189) | lr=2.57e-04 | 4.25 steps/s | 2247.7s
+step  9600/12000 | w= 640 bs=170 | loss= 0.0252 (ema= 0.0199) | lr=2.48e-04 | 4.25 steps/s | 2258.9s
+step  9650/12000 | w= 480 bs=256 | loss= 0.0067 (ema= 0.0176) | lr=2.39e-04 | 4.25 steps/s | 2270.0s
+step  9700/12000 | w= 240 bs=256 | loss= 0.0294 (ema= 0.0201) | lr=2.30e-04 | 4.25 steps/s | 2281.3s
+step  9750/12000 | w= 960 bs=128 | loss= 0.0376 (ema= 0.0190) | lr=2.21e-04 | 4.25 steps/s | 2292.4s
+step  9800/12000 | w= 480 bs=256 | loss= 0.0149 (ema= 0.0183) | lr=2.13e-04 | 4.25 steps/s | 2303.6s
+step  9850/12000 | w=1280 bs= 85 | loss= 0.0126 (ema= 0.0192) | lr=2.05e-04 | 4.25 steps/s | 2314.9s
+step  9900/12000 | w= 640 bs=170 | loss= 0.0188 (ema= 0.0195) | lr=1.97e-04 | 4.26 steps/s | 2326.1s
+step  9950/12000 | w= 480 bs=256 | loss= 0.0220 (ema= 0.0172) | lr=1.89e-04 | 4.26 steps/s | 2337.4s
+step 10000/12000 | w= 240 bs=256 | loss= 0.0220 (ema= 0.0177) | lr=1.81e-04 | 4.26 steps/s | 2348.7s
+  [EVAL step=10000] REAL_CER=1.40% (exact=86.68%) | SYNTH_CER=0.00% (exact=100.00%)
+    GT  : 23 Street . New York, N.
+    PRED: 23 Street . New York, N.
+    GT  : State of California
+    PRED: State of California
+    GT  : M/A/R/C P.O. Box Assignment
+    PRED: M/A/R/C P.O. Box Assignment
+    GT  : randomized study on the effects
+    PRED: randomized study on the effects
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+step 10050/12000 | w= 960 bs=128 | loss= 0.0243 (ema= 0.0179) | lr=1.73e-04 | 4.26 steps/s | 2360.4s
+step 10100/12000 | w= 480 bs=256 | loss= 0.0180 (ema= 0.0190) | lr=1.66e-04 | 4.26 steps/s | 2371.5s
+step 10150/12000 | w=1280 bs= 85 | loss= 0.0143 (ema= 0.0197) | lr=1.58e-04 | 4.26 steps/s | 2382.8s
+step 10200/12000 | w= 640 bs=170 | loss= 0.0231 (ema= 0.0170) | lr=1.51e-04 | 4.26 steps/s | 2393.9s
+step 10250/12000 | w= 480 bs=256 | loss= 0.0200 (ema= 0.0173) | lr=1.44e-04 | 4.26 steps/s | 2405.1s
+step 10300/12000 | w= 240 bs=256 | loss= 0.0158 (ema= 0.0177) | lr=1.37e-04 | 4.26 steps/s | 2416.3s
+step 10350/12000 | w= 960 bs=128 | loss= 0.0265 (ema= 0.0172) | lr=1.31e-04 | 4.26 steps/s | 2427.5s
+step 10400/12000 | w= 480 bs=256 | loss= 0.0250 (ema= 0.0223) | lr=1.25e-04 | 4.26 steps/s | 2438.7s
+step 10450/12000 | w=1280 bs= 85 | loss= 0.0117 (ema= 0.0183) | lr=1.18e-04 | 4.27 steps/s | 2450.0s
+step 10500/12000 | w= 640 bs=170 | loss= 0.0140 (ema= 0.0163) | lr=1.12e-04 | 4.27 steps/s | 2461.3s
+  [EVAL step=10500] REAL_CER=1.36% (exact=87.15%) | SYNTH_CER=0.01% (exact=99.48%)
+    GT  : 23 Street . New York, N.
+    PRED: 23 Street . New York, N.
+    GT  : State of California
+    PRED: State of California
+    GT  : M/A/R/C P.O. Box Assignment
+    PRED: M/A/R/C P.O. Box Assignment
+    GT  : randomized study on the effects
+    PRED: randomized study on the effects
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+step 10550/12000 | w= 480 bs=256 | loss= 0.0106 (ema= 0.0162) | lr=1.06e-04 | 4.27 steps/s | 2473.1s
+step 10600/12000 | w= 240 bs=256 | loss= 0.0214 (ema= 0.0173) | lr=1.01e-04 | 4.27 steps/s | 2484.3s
+step 10650/12000 | w= 960 bs=128 | loss= 0.0221 (ema= 0.0201) | lr=9.53e-05 | 4.27 steps/s | 2495.4s
+step 10700/12000 | w= 480 bs=256 | loss= 0.0147 (ema= 0.0210) | lr=9.01e-05 | 4.27 steps/s | 2506.5s
+step 10750/12000 | w=1280 bs= 85 | loss= 0.0109 (ema= 0.0164) | lr=8.50e-05 | 4.27 steps/s | 2517.8s
+step 10800/12000 | w= 640 bs=170 | loss= 0.0364 (ema= 0.0174) | lr=8.01e-05 | 4.27 steps/s | 2529.1s
+step 10850/12000 | w= 480 bs=256 | loss= 0.0076 (ema= 0.0184) | lr=7.54e-05 | 4.27 steps/s | 2540.4s
+step 10900/12000 | w= 240 bs=256 | loss= 0.0105 (ema= 0.0198) | lr=7.09e-05 | 4.27 steps/s | 2551.7s
+step 10950/12000 | w= 960 bs=128 | loss= 0.0235 (ema= 0.0183) | lr=6.66e-05 | 4.27 steps/s | 2562.9s
+step 11000/12000 | w= 480 bs=256 | loss= 0.0033 (ema= 0.0197) | lr=6.25e-05 | 4.27 steps/s | 2574.0s
+  [EVAL step=11000] REAL_CER=1.30% (exact=87.62%) | SYNTH_CER=0.00% (exact=100.00%)
+    GT  : 23 Street . New York, N.
+    PRED: 23 Street . New York, N.
+    GT  : State of California
+    PRED: State of California
+    GT  : M/A/R/C P.O. Box Assignment
+    PRED: M/A/R/C P.O. Box Assignment
+    GT  : randomized study on the effects
+    PRED: randomized study on the effects
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+  [EXPORT] New best (score=0.97%)! Saved /home/ubuntu/nebula-ocr/models/nebula-sota-v1/nebula_nano_rec.onnx (15.94 MB FP32, RepConv fused)
+step 11050/12000 | w=1280 bs= 85 | loss= 0.0122 (ema= 0.0178) | lr=5.85e-05 | 4.27 steps/s | 2586.2s
+step 11100/12000 | w= 640 bs=170 | loss= 0.0084 (ema= 0.0140) | lr=5.48e-05 | 4.27 steps/s | 2597.4s
+step 11150/12000 | w= 480 bs=256 | loss= 0.0093 (ema= 0.0187) | lr=5.13e-05 | 4.27 steps/s | 2608.7s
+step 11200/12000 | w= 240 bs=256 | loss= 0.0063 (ema= 0.0173) | lr=4.80e-05 | 4.27 steps/s | 2620.0s
+step 11250/12000 | w= 960 bs=128 | loss= 0.0476 (ema= 0.0181) | lr=4.48e-05 | 4.28 steps/s | 2631.2s
+step 11300/12000 | w= 480 bs=256 | loss= 0.0128 (ema= 0.0195) | lr=4.19e-05 | 4.28 steps/s | 2642.3s
+step 11350/12000 | w=1280 bs= 85 | loss= 0.0063 (ema= 0.0167) | lr=3.92e-05 | 4.28 steps/s | 2653.7s
+step 11400/12000 | w= 640 bs=170 | loss= 0.0274 (ema= 0.0186) | lr=3.66e-05 | 4.28 steps/s | 2665.0s
+step 11450/12000 | w= 480 bs=256 | loss= 0.0117 (ema= 0.0188) | lr=3.43e-05 | 4.28 steps/s | 2676.2s
+step 11500/12000 | w= 240 bs=256 | loss= 0.0098 (ema= 0.0190) | lr=3.22e-05 | 4.28 steps/s | 2687.5s
+  [EVAL step=11500] REAL_CER=1.31% (exact=88.08%) | SYNTH_CER=0.00% (exact=100.00%)
+    GT  : 23 Street . New York, N.
+    PRED: 23 Street . New York, N.
+    GT  : State of California
+    PRED: State of California
+    GT  : M/A/R/C P.O. Box Assignment
+    PRED: M/A/R/C P.O. Box Assignment
+    GT  : randomized study on the effects
+    PRED: randomized study on the effects
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+step 11550/12000 | w= 960 bs=128 | loss= 0.0175 (ema= 0.0165) | lr=3.03e-05 | 4.28 steps/s | 2699.4s
+step 11600/12000 | w= 480 bs=256 | loss= 0.0165 (ema= 0.0231) | lr=2.85e-05 | 4.28 steps/s | 2710.5s
+step 11650/12000 | w=1280 bs= 85 | loss= 0.0097 (ema= 0.0180) | lr=2.70e-05 | 4.28 steps/s | 2721.8s
+step 11700/12000 | w= 640 bs=170 | loss= 0.0214 (ema= 0.0189) | lr=2.57e-05 | 4.28 steps/s | 2733.0s
+step 11750/12000 | w= 480 bs=256 | loss= 0.0063 (ema= 0.0177) | lr=2.46e-05 | 4.28 steps/s | 2744.2s
+step 11800/12000 | w= 240 bs=256 | loss= 0.0087 (ema= 0.0173) | lr=2.36e-05 | 4.28 steps/s | 2755.6s
+step 11850/12000 | w= 960 bs=128 | loss= 0.0322 (ema= 0.0198) | lr=2.29e-05 | 4.28 steps/s | 2766.8s
+step 11900/12000 | w= 480 bs=256 | loss= 0.0135 (ema= 0.0169) | lr=2.24e-05 | 4.28 steps/s | 2778.1s
+step 11950/12000 | w=1280 bs= 85 | loss= 0.0101 (ema= 0.0222) | lr=2.21e-05 | 4.28 steps/s | 2789.4s
+step 12000/12000 | w= 640 bs=170 | loss= 0.0134 (ema= 0.0143) | lr=2.20e-05 | 4.28 steps/s | 2800.6s
+  [EVAL step=12000] REAL_CER=1.29% (exact=88.32%) | SYNTH_CER=0.01% (exact=99.48%)
+    GT  : 23 Street . New York, N.
+    PRED: 23 Street . New York, N.
+    GT  : State of California
+    PRED: State of California
+    GT  : M/A/R/C P.O. Box Assignment
+    PRED: M/A/R/C P.O. Box Assignment
+    GT  : randomized study on the effects
+    PRED: randomized study on the effects
+    GT  : (of the string ``passphrase``
+    PRED: (of the string ``passphrase``
+    GT  : 1869-06-12
+    PRED: 1869-06-12
+  [EXPORT] New best (score=0.97%)! Saved /home/ubuntu/nebula-ocr/models/nebula-sota-v1/nebula_nano_rec.onnx (15.94 MB FP32, RepConv fused)
+[nebula-train] DONE in 2802.2s | best_combined_CER=0.97% | raw_onnx=/home/ubuntu/nebula-ocr/models/nebula-sota-v1/nebula_nano_rec.onnx

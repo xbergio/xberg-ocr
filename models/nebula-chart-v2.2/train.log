@@ -1,0 +1,244 @@
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:68: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[chartmath] Loaded ChartX (Apache-2.0, drop_prose=True): train=5529, val=300
+[chartmath] Built specialist tokenizer: vocab_size=1024 (math_only=False, chart_only=True) -> /home/ubuntu/nebula-ocr/models/nebula-chart-v2.2/chartmath_vocab.json
+[nebula-train] Initialized NebulaChartMath v2.2-Chart (RepDW+SE 2D Enc 144tok + 4L d=256 4-Token MTP Dec, vocab=1024, params=5,761,056, ~23.04 MB FP32, Clean Apache-2.0 ChartX + Enterprise Synth Charts) on CUDA(0)
+step     1/4500 | w= 384 bs= 64 | loss=161.9451 (ema=161.9451) | lr=6.00e-06 | 0.07 steps/s | 13.7s
+step    50/4500 | w= 384 bs= 64 | loss=13.4714 (ema=31.7181) | lr=3.00e-04 | 2.08 steps/s | 24.1s
+step   100/4500 | w= 384 bs= 64 | loss= 6.5551 (ema= 7.5325) | lr=6.00e-04 | 2.33 steps/s | 42.9s
+step   150/4500 | w= 384 bs= 64 | loss= 4.1767 (ema= 4.6438) | lr=9.00e-04 | 2.44 steps/s | 61.4s
+step   200/4500 | w= 384 bs= 64 | loss= 3.5212 (ema= 3.7031) | lr=1.20e-03 | 2.46 steps/s | 81.3s
+step   250/4500 | w= 384 bs= 64 | loss= 3.1739 (ema= 3.2573) | lr=1.50e-03 | 2.48 steps/s | 100.8s
+step   300/4500 | w= 384 bs= 64 | loss= 2.9249 (ema= 2.9948) | lr=1.80e-03 | 2.51 steps/s | 119.6s
+step   350/4500 | w= 384 bs= 64 | loss= 2.6285 (ema= 2.7423) | lr=1.80e-03 | 2.52 steps/s | 138.8s
+step   400/4500 | w= 384 bs= 64 | loss= 2.6095 (ema= 2.6032) | lr=1.80e-03 | 2.54 steps/s | 157.3s
+step   450/4500 | w= 384 bs= 64 | loss= 2.5383 (ema= 2.5395) | lr=1.79e-03 | 2.58 steps/s | 174.6s
+step   500/4500 | w= 384 bs= 64 | loss= 2.4487 (ema= 2.4437) | lr=1.79e-03 | 2.61 steps/s | 191.8s
+  [EVAL step=500] REAL_CER=84.99% (exact=0.00%) | SYNTH_CER=58.70% (exact=0.00%)
+    GT  : [CHARTX] <caption>Financial Performance of Charity and Nonprofit Organizations - Weekly Overview</caption> // | Date | 
+    PRED: [CHARTX] <caption>Number of of and and in of 2021</caption> // | Year | Opening of of of Price of Price Price Price of 
+    GT  : [CHARTX] <caption>Online Usage Distribution Across Internet Activities in 2023</caption> // | Internet Activity | Perce
+    PRED: [CHARTX] <caption>Number of and and and in in in in in in in in in in in in in in 2021</caption> // | Year | Percentage
+    GT  : [CHARTX] <caption>Energy Sources Used in the USA in 2023</caption> // | Energy Sources | Percentage | // | --- | --- | 
+    PRED: [CHARTX] <caption>Number of of and in in in in in in in in in in in in in in in in in in 2021</caption> // | Country | 
+    GT  : [SYNTH]  <caption>Operating Cost ($K)</caption> // | Category | Cloud | // | --- | --- | // | Jan | 182 | // | Feb | 97
+    PRED: [SYNTH]  <caption>Quarterly Revenue ($M)</caption> // | Category | North | EMEA | // | --- | --- | // | Q1 | 3 | 1 | 1 
+    GT  : [SYNTH]  | Category | LDCs | // | --- | --- | // | Agency | 59% | // | CIO | 70% | // | Structure | 74% |
+    PRED: [SYNTH]  | Category | Tabula | Taseline | // | --- | --- | --- | // | 1C | 1 | 2 | 18 | 416 | 1 | 1 | 1 | 2 | 152 | 3 |
+    GT  : [SYNTH]  <caption>Unit Shipments (K)</caption> // | Category | Q2 | // | --- | --- | // | Model A | 224 | // | Model B 
+    PRED: [SYNTH]  <caption>Quarterly Revenue ($M)</caption> // | Category | North | EMEA | // | --- | --- | // | Q1 | 3 | 1 | 1 
+/home/ubuntu/nebula-ocr/training/train_nebula_chartmath.py:804: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(
+/home/ubuntu/nebula-ocr/training/train_nebula_chartmath.py:815: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(
+  [EXPORT] New best (score=71.84%)! Saved /home/ubuntu/nebula-ocr/models/nebula-chart-v2.2/chartmath_encoder.onnx (enc=3.92MB + dec=20.25MB FP32, 4-Token MTP)
+step   550/4500 | w= 384 bs= 64 | loss= 2.4059 (ema= 2.3433) | lr=1.78e-03 | 2.41 steps/s | 227.8s
+step   600/4500 | w= 384 bs= 64 | loss= 2.3554 (ema= 2.2545) | lr=1.78e-03 | 2.44 steps/s | 246.2s
+step   650/4500 | w= 384 bs= 64 | loss= 2.2402 (ema= 2.2349) | lr=1.77e-03 | 2.45 steps/s | 265.2s
+step   700/4500 | w= 384 bs= 64 | loss= 2.2851 (ema= 2.1867) | lr=1.76e-03 | 2.47 steps/s | 283.9s
+step   750/4500 | w= 384 bs= 64 | loss= 2.2177 (ema= 2.1388) | lr=1.75e-03 | 2.47 steps/s | 303.4s
+step   800/4500 | w= 384 bs= 64 | loss= 2.1080 (ema= 2.0842) | lr=1.74e-03 | 2.47 steps/s | 323.6s
+step   850/4500 | w= 384 bs= 64 | loss= 2.0670 (ema= 2.0552) | lr=1.73e-03 | 2.48 steps/s | 342.6s
+step   900/4500 | w= 384 bs= 64 | loss= 2.0363 (ema= 2.0190) | lr=1.71e-03 | 2.49 steps/s | 360.9s
+step   950/4500 | w= 384 bs= 64 | loss= 1.9969 (ema= 1.9969) | lr=1.70e-03 | 2.50 steps/s | 379.5s
+step  1000/4500 | w= 384 bs= 64 | loss= 1.8532 (ema= 1.9595) | lr=1.68e-03 | 2.50 steps/s | 399.8s
+  [EVAL step=1000] REAL_CER=60.52% (exact=0.00%) | SYNTH_CER=44.73% (exact=0.00%)
+    GT  : [CHARTX] <caption>Financial Performance of Charity and Nonprofit Organizations - Weekly Overview</caption> // | Date | 
+    PRED: [CHARTX] <caption>Financial Trend of Social Media and Price Trend Overview</caption> // | Date | Opening Price ($) | Cl
+    GT  : [CHARTX] <caption>Online Usage Distribution Across Internet Activities in 2023</caption> // | Internet Activity | Perce
+    PRED: [CHARTX] <caption>Allocation of Legal Across Across E-commerce in 2023</caption> // | Internet Type | Percentage | // |
+    GT  : [CHARTX] <caption>Energy Sources Used in the USA in 2023</caption> // | Energy Sources | Percentage | // | --- | --- | 
+    PRED: [CHARTX] <caption>Distribution of Social Media Platforms in the USA, 2023</caption> // | Modes of Energy Sources | Perc
+    GT  : [SYNTH]  <caption>Operating Cost ($K)</caption> // | Category | Cloud | // | --- | --- | // | Jan | 182 | // | Feb | 97
+    PRED: [SYNTH]  <caption>Market Share (%)</caption> // | Category | Share | // | --- | --- | // | Alpha | 21% | // | Beta | 22
+    GT  : [SYNTH]  | Category | LDCs | // | --- | --- | // | Agency | 59% | // | CIO | 70% | // | Structure | 74% |
+    PRED: [SYNTH]  | Category | Share | // | --- | --- | // | Alpha | 35% | // | Beta | 19% | // | Gamma | 17% | // | Delta | 17%
+    GT  : [SYNTH]  <caption>Unit Shipments (K)</caption> // | Category | Q2 | // | --- | --- | // | Model A | 224 | // | Model B 
+    PRED: [SYNTH]  <caption>Market Share (%)</caption> // | Category | Share | // | --- | --- | // | Alpha | 21% | // | Beta | 22
+/home/ubuntu/nebula-ocr/training/train_nebula_chartmath.py:804: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(
+/home/ubuntu/nebula-ocr/training/train_nebula_chartmath.py:815: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(
+  [EXPORT] New best (score=52.62%)! Saved /home/ubuntu/nebula-ocr/models/nebula-chart-v2.2/chartmath_encoder.onnx (enc=3.92MB + dec=20.25MB FP32, 4-Token MTP)
+step  1050/4500 | w= 384 bs= 64 | loss= 2.0157 (ema= 1.9178) | lr=1.66e-03 | 2.45 steps/s | 428.9s
+step  1100/4500 | w= 384 bs= 64 | loss= 1.9468 (ema= 1.8824) | lr=1.65e-03 | 2.45 steps/s | 449.2s
+step  1150/4500 | w= 384 bs= 64 | loss= 1.8120 (ema= 1.8823) | lr=1.63e-03 | 2.45 steps/s | 469.4s
+step  1200/4500 | w= 384 bs= 64 | loss= 1.8803 (ema= 1.8748) | lr=1.61e-03 | 2.46 steps/s | 486.8s
+step  1250/4500 | w= 384 bs= 64 | loss= 1.6592 (ema= 1.8015) | lr=1.58e-03 | 2.46 steps/s | 508.7s
+step  1300/4500 | w= 384 bs= 64 | loss= 1.8701 (ema= 1.8068) | lr=1.56e-03 | 2.46 steps/s | 528.4s
+step  1350/4500 | w= 384 bs= 64 | loss= 1.8219 (ema= 1.8000) | lr=1.54e-03 | 2.46 steps/s | 549.7s
+step  1400/4500 | w= 384 bs= 64 | loss= 1.7577 (ema= 1.7677) | lr=1.52e-03 | 2.46 steps/s | 568.1s
+step  1450/4500 | w= 384 bs= 64 | loss= 1.7118 (ema= 1.7335) | lr=1.49e-03 | 2.47 steps/s | 587.8s
+step  1500/4500 | w= 384 bs= 64 | loss= 1.7804 (ema= 1.7367) | lr=1.47e-03 | 2.46 steps/s | 608.6s
+  [EVAL step=1500] REAL_CER=58.65% (exact=0.00%) | SYNTH_CER=40.38% (exact=0.00%)
+    GT  : [CHARTX] <caption>Financial Performance of Charity and Nonprofit Organizations - Weekly Overview</caption> // | Date | 
+    PRED: [CHARTX] <caption>Financial Trend of Social Sciences and Humanities - Overview</caption> // | Date | Opening Price ($) 
+    GT  : [CHARTX] <caption>Online Usage Distribution Across Internet Activities in 2023</caption> // | Internet Activity | Perce
+    PRED: [CHARTX] <caption>Allocation of Research Funding Across Science and Engineering Fields</caption> // | Field | Percentag
+    GT  : [CHARTX] <caption>Energy Sources Used in the USA in 2023</caption> // | Energy Sources | Percentage | // | --- | --- | 
+    PRED: [CHARTX] <caption>Distribution of Food and Beverage Industry in the USA, 2023</caption> // | Types of Sources | Percent
+    GT  : [SYNTH]  <caption>Operating Cost ($K)</caption> // | Category | Cloud | // | --- | --- | // | Jan | 182 | // | Feb | 97
+    PRED: [SYNTH]  <caption>Market Share (%)</caption> // | Category | Share | // | --- | --- | // | Alpha | 18% | // | Beta | 18
+    GT  : [SYNTH]  | Category | LDCs | // | --- | --- | // | Agency | 59% | // | CIO | 70% | // | Structure | 74% |
+    PRED: [SYNTH]  | Category | Share | // | --- | --- | // | Solar | 25% | // | Wind | 10% | // | Hydro | 13% |
+    GT  : [SYNTH]  <caption>Unit Shipments (K)</caption> // | Category | Q2 | // | --- | --- | // | Model A | 224 | // | Model B 
+    PRED: [SYNTH]  <caption>Market Share (%)</caption> // | Category | Share | // | --- | --- | // | Alpha | 27% | // | Beta | 18
+/home/ubuntu/nebula-ocr/training/train_nebula_chartmath.py:804: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(
+/home/ubuntu/nebula-ocr/training/train_nebula_chartmath.py:815: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(
+  [EXPORT] New best (score=49.51%)! Saved /home/ubuntu/nebula-ocr/models/nebula-chart-v2.2/chartmath_encoder.onnx (enc=3.92MB + dec=20.25MB FP32, 4-Token MTP)
+step  1550/4500 | w= 384 bs= 64 | loss= 1.6117 (ema= 1.6868) | lr=1.44e-03 | 2.43 steps/s | 639.0s
+step  1600/4500 | w= 384 bs= 64 | loss= 1.8365 (ema= 1.6957) | lr=1.41e-03 | 2.43 steps/s | 658.4s
+step  1650/4500 | w= 384 bs= 64 | loss= 1.6923 (ema= 1.6693) | lr=1.38e-03 | 2.44 steps/s | 675.9s
+step  1700/4500 | w= 384 bs= 64 | loss= 1.6910 (ema= 1.6428) | lr=1.36e-03 | 2.45 steps/s | 694.5s
+step  1750/4500 | w= 384 bs= 64 | loss= 1.5957 (ema= 1.6362) | lr=1.33e-03 | 2.44 steps/s | 715.8s
+step  1800/4500 | w= 384 bs= 64 | loss= 1.5763 (ema= 1.6199) | lr=1.30e-03 | 2.45 steps/s | 734.2s
+step  1850/4500 | w= 384 bs= 64 | loss= 1.5685 (ema= 1.6069) | lr=1.27e-03 | 2.45 steps/s | 754.9s
+step  1900/4500 | w= 384 bs= 64 | loss= 1.5644 (ema= 1.5804) | lr=1.24e-03 | 2.46 steps/s | 773.7s
+step  1950/4500 | w= 384 bs= 64 | loss= 1.5028 (ema= 1.5696) | lr=1.20e-03 | 2.45 steps/s | 795.4s
+step  2000/4500 | w= 384 bs= 64 | loss= 1.5023 (ema= 1.5579) | lr=1.17e-03 | 2.45 steps/s | 816.3s
+  [EVAL step=2000] REAL_CER=51.06% (exact=0.00%) | SYNTH_CER=20.43% (exact=0.00%)
+    GT  : [CHARTX] <caption>Financial Performance of Charity and Nonprofit Organizations - Weekly Overview</caption> // | Date | 
+    PRED: [CHARTX] <caption>Financial Trend of Sports and Entertainment Industry</caption> // | Date | Opening Price ($) | Closin
+    GT  : [CHARTX] <caption>Online Usage Distribution Across Internet Activities in 2023</caption> // | Internet Activity | Perce
+    PRED: [CHARTX] <caption>Allocation of Research Funding Across Science and Engineering Fields</caption> // | Field | Percentag
+    GT  : [CHARTX] <caption>Energy Sources Used in the USA in 2023</caption> // | Energy Sources | Percentage | // | --- | --- | 
+    PRED: [CHARTX] <caption>Distribution of Renewable Energy Sources in the USA, 2023</caption> // | Energy Sources | Percentage 
+    GT  : [SYNTH]  <caption>Operating Cost ($K)</caption> // | Category | Cloud | // | --- | --- | // | Jan | 182 | // | Feb | 97
+    PRED: [SYNTH]  <caption>Operating Cost ($K)</caption> // | Category | Compute | // | --- | --- | // | Jan | 181 | // | Feb | 
+    GT  : [SYNTH]  | Category | LDCs | // | --- | --- | // | Agency | 59% | // | CIO | 70% | // | Structure | 74% |
+    PRED: [SYNTH]  | Category | Share | // | --- | --- | // | Solar | 10% | // | Wind | 15% | // | Hydro | 10% |
+    GT  : [SYNTH]  <caption>Unit Shipments (K)</caption> // | Category | Q2 | // | --- | --- | // | Model A | 224 | // | Model B 
+    PRED: [SYNTH]  <caption>Unit Shipments (K)</caption> // | Category | Q1 | // | --- | --- | // | Model A | 211 | // | Model B 
+/home/ubuntu/nebula-ocr/training/train_nebula_chartmath.py:804: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(
+/home/ubuntu/nebula-ocr/training/train_nebula_chartmath.py:815: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(
+  [EXPORT] New best (score=35.74%)! Saved /home/ubuntu/nebula-ocr/models/nebula-chart-v2.2/chartmath_encoder.onnx (enc=3.92MB + dec=20.25MB FP32, 4-Token MTP)
+step  2050/4500 | w= 384 bs= 64 | loss= 1.5287 (ema= 1.5496) | lr=1.14e-03 | 2.42 steps/s | 845.8s
+step  2100/4500 | w= 384 bs= 64 | loss= 1.5712 (ema= 1.5167) | lr=1.11e-03 | 2.42 steps/s | 867.1s
+step  2150/4500 | w= 384 bs= 64 | loss= 1.4877 (ema= 1.4899) | lr=1.08e-03 | 2.42 steps/s | 887.2s
+step  2200/4500 | w= 384 bs= 64 | loss= 1.5371 (ema= 1.5071) | lr=1.04e-03 | 2.43 steps/s | 905.7s
+step  2250/4500 | w= 384 bs= 64 | loss= 1.5574 (ema= 1.4978) | lr=1.01e-03 | 2.42 steps/s | 928.2s
+step  2300/4500 | w= 384 bs= 64 | loss= 1.5532 (ema= 1.4797) | lr=9.76e-04 | 2.44 steps/s | 944.3s
+step  2350/4500 | w= 384 bs= 64 | loss= 1.4937 (ema= 1.4907) | lr=9.43e-04 | 2.43 steps/s | 965.1s
+step  2400/4500 | w= 384 bs= 64 | loss= 1.4762 (ema= 1.4729) | lr=9.10e-04 | 2.44 steps/s | 984.8s
+step  2450/4500 | w= 384 bs= 64 | loss= 1.4656 (ema= 1.4625) | lr=8.76e-04 | 2.44 steps/s | 1004.0s
+step  2500/4500 | w= 384 bs= 64 | loss= 1.4002 (ema= 1.4319) | lr=8.43e-04 | 2.44 steps/s | 1024.8s
+  [EVAL step=2500] REAL_CER=54.31% (exact=0.00%) | SYNTH_CER=19.81% (exact=0.00%)
+    GT  : [CHARTX] <caption>Financial Performance of Charity and Nonprofit Organizations - Weekly Overview</caption> // | Date | 
+    PRED: [CHARTX] <caption>Financial Trend of Sports and Entertainment Industry</caption> // | Date | Opening Price ($) | Closin
+    GT  : [CHARTX] <caption>Online Usage Distribution Across Internet Activities in 2023</caption> // | Internet Activity | Perce
+    PRED: [CHARTX] <caption>Allocation of Research Funding Across Science and Engineering Fields</caption> // | Field | Percentag
+    GT  : [CHARTX] <caption>Energy Sources Used in the USA in 2023</caption> // | Energy Sources | Percentage | // | --- | --- | 
+    PRED: [CHARTX] <caption>Distribution of Food and Beverage Products in the USA, 2023</caption> // | Products | Percentage | //
+    GT  : [SYNTH]  <caption>Operating Cost ($K)</caption> // | Category | Cloud | // | --- | --- | // | Jan | 182 | // | Feb | 97
+    PRED: [SYNTH]  <caption>Operating Cost ($K)</caption> // | Category | Compute | // | --- | --- | // | Jan | 169 | // | Feb | 
+    GT  : [SYNTH]  | Category | LDCs | // | --- | --- | // | Agency | 59% | // | CIO | 70% | // | Structure | 74% |
+    PRED: [SYNTH]  | Category | Share | // | --- | --- | // | Solar | 25% | // | Wind | 15% | // | Hydro | 17% |
+    GT  : [SYNTH]  <caption>Unit Shipments (K)</caption> // | Category | Q2 | // | --- | --- | // | Model A | 224 | // | Model B 
+    PRED: [SYNTH]  <caption>Unit Shipments (K)</caption> // | Category | Q2 | // | --- | --- | // | Model A | 211 | // | Model B 
+step  2550/4500 | w= 384 bs= 64 | loss= 1.3451 (ema= 1.4267) | lr=8.10e-04 | 2.42 steps/s | 1053.5s
+step  2600/4500 | w= 384 bs= 64 | loss= 1.4564 (ema= 1.4287) | lr=7.77e-04 | 2.43 steps/s | 1072.0s
+step  2650/4500 | w= 384 bs= 64 | loss= 1.3889 (ema= 1.4068) | lr=7.44e-04 | 2.42 steps/s | 1094.8s
+step  2700/4500 | w= 384 bs= 64 | loss= 1.4390 (ema= 1.4039) | lr=7.11e-04 | 2.43 steps/s | 1112.9s
+step  2750/4500 | w= 384 bs= 64 | loss= 1.3807 (ema= 1.3816) | lr=6.79e-04 | 2.43 steps/s | 1130.5s
+step  2800/4500 | w= 384 bs= 64 | loss= 1.3147 (ema= 1.3778) | lr=6.47e-04 | 2.44 steps/s | 1149.2s
+step  2850/4500 | w= 384 bs= 64 | loss= 1.3591 (ema= 1.3834) | lr=6.15e-04 | 2.43 steps/s | 1174.5s
+step  2900/4500 | w= 384 bs= 64 | loss= 1.3057 (ema= 1.3581) | lr=5.84e-04 | 2.43 steps/s | 1194.9s
+step  2950/4500 | w= 384 bs= 64 | loss= 1.3928 (ema= 1.3622) | lr=5.53e-04 | 2.43 steps/s | 1212.7s
+step  3000/4500 | w= 384 bs= 64 | loss= 1.3736 (ema= 1.3592) | lr=5.23e-04 | 2.42 steps/s | 1237.3s
+  [EVAL step=3000] REAL_CER=51.68% (exact=0.00%) | SYNTH_CER=18.86% (exact=0.00%)
+    GT  : [CHARTX] <caption>Financial Performance of Charity and Nonprofit Organizations - Weekly Overview</caption> // | Date | 
+    PRED: [CHARTX] <caption>Financial Trend of Food and Beverage Industry - Weekly Overview</caption> // | Date | Opening Price (
+    GT  : [CHARTX] <caption>Online Usage Distribution Across Internet Activities in 2023</caption> // | Internet Activity | Perce
+    PRED: [CHARTX] <caption>Allocation of Research Funding Across Science and Engineering Fields</caption> // | Field | Percentag
+    GT  : [CHARTX] <caption>Energy Sources Used in the USA in 2023</caption> // | Energy Sources | Percentage | // | --- | --- | 
+    PRED: [CHARTX] <caption>Distribution of Food and Beverage Products in the USA, 2023</caption> // | Products | Percentage | //
+    GT  : [SYNTH]  <caption>Operating Cost ($K)</caption> // | Category | Cloud | // | --- | --- | // | Jan | 182 | // | Feb | 97
+    PRED: [SYNTH]  <caption>Operating Cost ($K)</caption> // | Category | Storage | // | --- | --- | // | Jan | 166 | // | Feb | 
+    GT  : [SYNTH]  | Category | LDCs | // | --- | --- | // | Agency | 59% | // | CIO | 70% | // | Structure | 74% |
+    PRED: [SYNTH]  | Category | Share | // | --- | --- | // | Alpha | 33% | // | Beta | 34% | // | Gamma | 24% |
+    GT  : [SYNTH]  <caption>Unit Shipments (K)</caption> // | Category | Q2 | // | --- | --- | // | Model A | 224 | // | Model B 
+    PRED: [SYNTH]  <caption>Unit Shipments (K)</caption> // | Category | Q3 | // | --- | --- | // | Model A | 211 | // | Model B 
+/home/ubuntu/nebula-ocr/training/train_nebula_chartmath.py:804: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(
+/home/ubuntu/nebula-ocr/training/train_nebula_chartmath.py:815: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(
+  [EXPORT] New best (score=35.27%)! Saved /home/ubuntu/nebula-ocr/models/nebula-chart-v2.2/chartmath_encoder.onnx (enc=3.92MB + dec=20.25MB FP32, 4-Token MTP)
+step  3050/4500 | w= 384 bs= 64 | loss= 1.3418 (ema= 1.3577) | lr=4.93e-04 | 2.41 steps/s | 1266.2s
+step  3100/4500 | w= 384 bs= 64 | loss= 1.4721 (ema= 1.3369) | lr=4.64e-04 | 2.41 steps/s | 1286.7s
+step  3150/4500 | w= 384 bs= 64 | loss= 1.3631 (ema= 1.3429) | lr=4.36e-04 | 2.41 steps/s | 1308.1s
+step  3200/4500 | w= 384 bs= 64 | loss= 1.2924 (ema= 1.3445) | lr=4.08e-04 | 2.41 steps/s | 1328.4s
+step  3250/4500 | w= 384 bs= 64 | loss= 1.3472 (ema= 1.3312) | lr=3.80e-04 | 2.41 steps/s | 1347.0s
+step  3300/4500 | w= 384 bs= 64 | loss= 1.3182 (ema= 1.3196) | lr=3.54e-04 | 2.41 steps/s | 1366.5s
+step  3350/4500 | w= 384 bs= 64 | loss= 1.2985 (ema= 1.3082) | lr=3.28e-04 | 2.42 steps/s | 1386.3s
+step  3400/4500 | w= 384 bs= 64 | loss= 1.3290 (ema= 1.3115) | lr=3.03e-04 | 2.42 steps/s | 1406.2s
+step  3450/4500 | w= 384 bs= 64 | loss= 1.3167 (ema= 1.2950) | lr=2.79e-04 | 2.42 steps/s | 1425.5s
+step  3500/4500 | w= 384 bs= 64 | loss= 1.2994 (ema= 1.2937) | lr=2.56e-04 | 2.42 steps/s | 1443.4s
+  [EVAL step=3500] REAL_CER=50.03% (exact=0.00%) | SYNTH_CER=15.01% (exact=0.00%)
+    GT  : [CHARTX] <caption>Financial Performance of Charity and Nonprofit Organizations - Weekly Overview</caption> // | Date | 
+    PRED: [CHARTX] <caption>Financial Trend of Education and Academics Sector</caption> // | Date | Opening Price ($) | Closing P
+    GT  : [CHARTX] <caption>Online Usage Distribution Across Internet Activities in 2023</caption> // | Internet Activity | Perce
+    PRED: [CHARTX] <caption>Allocation of Research Funding Across Science and Engineering Fields</caption> // | Field | Percentag
+    GT  : [CHARTX] <caption>Energy Sources Used in the USA in 2023</caption> // | Energy Sources | Percentage | // | --- | --- | 
+    PRED: [CHARTX] <caption>Distribution of Food and Beverage Products in the USA, 2023</caption> // | Products | Percentage | //
+    GT  : [SYNTH]  <caption>Operating Cost ($K)</caption> // | Category | Cloud | // | --- | --- | // | Jan | 182 | // | Feb | 97
+    PRED: [SYNTH]  <caption>Operating Cost ($K)</caption> // | Category | Compute | // | --- | --- | // | Jan | 186 | // | Feb | 
+    GT  : [SYNTH]  | Category | LDCs | // | --- | --- | // | Agency | 59% | // | CIO | 70% | // | Structure | 74% |
+    PRED: [SYNTH]  | Category | Share | // | --- | --- | // | Solar | 40% | // | Wind | 29% | // | Hydro | 17% |
+    GT  : [SYNTH]  <caption>Unit Shipments (K)</caption> // | Category | Q2 | // | --- | --- | // | Model A | 224 | // | Model B 
+    PRED: [SYNTH]  <caption>Unit Shipments (K)</caption> // | Category | Q2 | // | --- | --- | // | Model A | 216 | // | Model B 
+/home/ubuntu/nebula-ocr/training/train_nebula_chartmath.py:804: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(
+/home/ubuntu/nebula-ocr/training/train_nebula_chartmath.py:815: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(
+  [EXPORT] New best (score=32.52%)! Saved /home/ubuntu/nebula-ocr/models/nebula-chart-v2.2/chartmath_encoder.onnx (enc=3.92MB + dec=20.25MB FP32, 4-Token MTP)
+step  3550/4500 | w= 384 bs= 64 | loss= 1.2975 (ema= 1.2920) | lr=2.34e-04 | 2.41 steps/s | 1473.6s
+step  3600/4500 | w= 384 bs= 64 | loss= 1.3241 (ema= 1.2745) | lr=2.13e-04 | 2.41 steps/s | 1492.6s
+step  3650/4500 | w= 384 bs= 64 | loss= 1.3238 (ema= 1.2823) | lr=1.92e-04 | 2.41 steps/s | 1511.6s
+step  3700/4500 | w= 384 bs= 64 | loss= 1.2312 (ema= 1.2782) | lr=1.73e-04 | 2.41 steps/s | 1532.6s
+step  3750/4500 | w= 384 bs= 64 | loss= 1.2213 (ema= 1.2606) | lr=1.55e-04 | 2.42 steps/s | 1551.2s
+step  3800/4500 | w= 384 bs= 64 | loss= 1.1833 (ema= 1.2568) | lr=1.38e-04 | 2.42 steps/s | 1569.9s
+step  3850/4500 | w= 384 bs= 64 | loss= 1.2804 (ema= 1.2727) | lr=1.22e-04 | 2.43 steps/s | 1587.2s
+step  3900/4500 | w= 384 bs= 64 | loss= 1.2649 (ema= 1.2641) | lr=1.07e-04 | 2.43 steps/s | 1607.4s
+step  3950/4500 | w= 384 bs= 64 | loss= 1.2118 (ema= 1.2568) | lr=9.26e-05 | 2.43 steps/s | 1625.9s
+step  4000/4500 | w= 384 bs= 64 | loss= 1.2180 (ema= 1.2563) | lr=7.98e-05 | 2.43 steps/s | 1644.6s
+  [EVAL step=4000] REAL_CER=51.27% (exact=0.00%) | SYNTH_CER=15.04% (exact=0.00%)
+    GT  : [CHARTX] <caption>Financial Performance of Charity and Nonprofit Organizations - Weekly Overview</caption> // | Date | 
+    PRED: [CHARTX] <caption>Financial Trend of Charity and Nonprofit Organizations - Weekly Overview</caption> // | Date | Openin
+    GT  : [CHARTX] <caption>Online Usage Distribution Across Internet Activities in 2023</caption> // | Internet Activity | Perce
+    PRED: [CHARTX] <caption>Allocation of Research Funding Across Science and Engineering Fields</caption> // | Field | Percentag
+    GT  : [CHARTX] <caption>Energy Sources Used in the USA in 2023</caption> // | Energy Sources | Percentage | // | --- | --- | 
+    PRED: [CHARTX] <caption>Distribution of Food and Beverage Products in the USA, 2023</caption> // | Products | Percentage | //
+    GT  : [SYNTH]  <caption>Operating Cost ($K)</caption> // | Category | Cloud | // | --- | --- | // | Jan | 182 | // | Feb | 97
+    PRED: [SYNTH]  <caption>Operating Cost ($K)</caption> // | Category | Compute | // | --- | --- | // | Jan | 186 | // | Feb | 
+    GT  : [SYNTH]  | Category | LDCs | // | --- | --- | // | Agency | 59% | // | CIO | 70% | // | Structure | 74% |
+    PRED: [SYNTH]  | Category | Share | // | --- | --- | // | Solar | 40% | // | Wind | 15% | // | Hydro | 17% |
+    GT  : [SYNTH]  <caption>Unit Shipments (K)</caption> // | Category | Q2 | // | --- | --- | // | Model A | 224 | // | Model B 
+    PRED: [SYNTH]  <caption>Unit Shipments (K)</caption> // | Category | Q2 | // | --- | --- | // | Model A | 219 | // | Model B 
+step  4050/4500 | w= 384 bs= 64 | loss= 1.2493 (ema= 1.2720) | lr=6.82e-05 | 2.41 steps/s | 1677.4s
+step  4100/4500 | w= 384 bs= 64 | loss= 1.3439 (ema= 1.2710) | lr=5.78e-05 | 2.42 steps/s | 1697.4s
+step  4150/4500 | w= 384 bs= 64 | loss= 1.2635 (ema= 1.2555) | lr=4.85e-05 | 2.42 steps/s | 1716.3s
+step  4200/4500 | w= 384 bs= 64 | loss= 1.2949 (ema= 1.2552) | lr=4.05e-05 | 2.42 steps/s | 1733.4s
+step  4250/4500 | w= 384 bs= 64 | loss= 1.1967 (ema= 1.2545) | lr=3.37e-05 | 2.43 steps/s | 1750.2s
+step  4300/4500 | w= 384 bs= 64 | loss= 1.2556 (ema= 1.2585) | lr=2.81e-05 | 2.42 steps/s | 1775.6s
+step  4350/4500 | w= 384 bs= 64 | loss= 1.2491 (ema= 1.2580) | lr=2.37e-05 | 2.42 steps/s | 1795.5s
+step  4400/4500 | w= 384 bs= 64 | loss= 1.3152 (ema= 1.2585) | lr=2.05e-05 | 2.43 steps/s | 1813.7s
+step  4450/4500 | w= 384 bs= 64 | loss= 1.2905 (ema= 1.2538) | lr=1.86e-05 | 2.42 steps/s | 1838.1s
+step  4500/4500 | w= 384 bs= 64 | loss= 1.3089 (ema= 1.2593) | lr=1.80e-05 | 2.43 steps/s | 1855.3s
+  [EVAL step=4500] REAL_CER=51.97% (exact=0.00%) | SYNTH_CER=15.15% (exact=0.00%)
+    GT  : [CHARTX] <caption>Financial Performance of Charity and Nonprofit Organizations - Weekly Overview</caption> // | Date | 
+    PRED: [CHARTX] <caption>Financial Trend of Charity and Nonprofit Organizations - Weekly Overview</caption> // | Date | Openin
+    GT  : [CHARTX] <caption>Online Usage Distribution Across Internet Activities in 2023</caption> // | Internet Activity | Perce
+    PRED: [CHARTX] <caption>Allocation of Research Funding Across Science and Engineering Fields</caption> // | Field | Percentag
+    GT  : [CHARTX] <caption>Energy Sources Used in the USA in 2023</caption> // | Energy Sources | Percentage | // | --- | --- | 
+    PRED: [CHARTX] <caption>Distribution of Food and Beverage Products in the USA, 2023</caption> // | Products | Percentage | //
+    GT  : [SYNTH]  <caption>Operating Cost ($K)</caption> // | Category | Cloud | // | --- | --- | // | Jan | 182 | // | Feb | 97
+    PRED: [SYNTH]  <caption>Operating Cost ($K)</caption> // | Category | Compute | // | --- | --- | // | Jan | 189 | // | Feb | 
+    GT  : [SYNTH]  | Category | LDCs | // | --- | --- | // | Agency | 59% | // | CIO | 70% | // | Structure | 74% |
+    PRED: [SYNTH]  | Category | Share | // | --- | --- | // | Solar | 40% | // | Wind | 32% | // | Hydro | 17% |
+    GT  : [SYNTH]  <caption>Unit Shipments (K)</caption> // | Category | Q2 | // | --- | --- | // | Model A | 224 | // | Model B 
+    PRED: [SYNTH]  <caption>Unit Shipments (K)</caption> // | Category | Q1 | // | --- | --- | // | Model A | 219 | // | Model B 
+[nebula-train] DONE in 1874.1s | best_combined_CER=32.52% | out=/home/ubuntu/nebula-ocr/models/nebula-chart-v2.2
