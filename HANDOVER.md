@@ -19,19 +19,15 @@ This document captures the exact state of the **Nebula-OCR** project so another 
 5. **Reproducibility Discipline**: Log every experiment's hyperparameters, datasets, artifacts, and verified metrics in `experiments/experiment_log.md` and `dashboard/benchmarks.json`.
 
 ### Current Milestone Reached (2026-11-28)
-- **NVIDIA L4 GPU — ALL-TIME TRIPLE CROWN (Build #10b + `v1.5-SeqKD` + `v2.1-Math` + `v2.2-Chart` + `PP-DocLayoutV3`)**:
+- **Strict 1-Core · 1-Thread · 1-Worker CPU — ALL-TIME 1C CPU SOTA (`Build #11c` + `NebulaLayout-1C v3-FlashSOTA` `7.06 MB / 24.93 ms` + `v1.5-SeqKD-SOTA`, `0 MiB VRAM`) [LATEST + BEST 1C ★]**:
+  - **ParseBench-2 (`n=20`)**: **`67.01%`** 5-dim avg (**NEW ALL-TIME PROJECT RECORD — BEATS 124 MB L4 GPU `66.51%` BY `+0.50 pp`!** `7-dim = 63.32%` > GPU `60.30%`; `tables 48.49%`, `forms 87.73%`, `formatting 69.47%`, `charts 84.69%`, `layout 66.49%`) @ **`3.59 p/s`** (`5.58s`)
+  - **OmniParseBench (`n=20`)**: **`81.37%`** (**TIES 124 MB L4 GPU `PP-DocLayoutV3` BIT-FOR-BIT!** `tables 94.12%`, `tables_derived 96.88% [31/32]`, `arxiv_math 90.0%`, `forms_federal 100%`) @ **`2.25 p/s`** (`8.88s`, **`1.37×` faster than `v2`**)
+  - **olmOCR-bench (`n=20`)**: **`60.8% ± 5.6%`** (ties Indra 1.2 `60.8%`, `arxiv_math 69.2%`, `headers_footers 100%`, `multi_column 92.9%`) @ **`1.78 p/s`** (`11.26s`, **`1.12×` faster than `v2`**)
+  - **Isolated Layout Latency**: **`24.93 ms/page` (`40.1 p/s`)** — **`2.34×` faster than `v2` (`58.24 ms`)**, **`1.39×` faster than `PP-DocLayout-S` (`34.6 ms`)**, **`85.5×` faster than `PP-DocLayoutV3` (`2,132 ms`)**.
+- **NVIDIA L4 GPU — ALL-TIME TRIPLE CROWN (`Build #10b` + `v1.5-SeqKD` + `v2.1-Math` + `v2.2-Chart` + `PP-DocLayoutV3`) [BEST L4 GPU ★]**:
   - **ParseBench-2 (`n=20`)**: **`66.51%`** 5-dim avg (`+11.41 pp` vs Indra 1.2 `55.1%`, `+7.31 pp` vs OCRia Nano `59.2%`) @ **`3.85 p/s`** (`1,822 MiB VRAM`)
   - **OmniParseBench (`n=20`)**: **`81.37%`** (`+2.47 pp` vs Indra 1.2 `78.9%`, `+6.57 pp` vs OCRia Nano `74.8%`; **`tables 94.12%`**, **`tables_derived 96.88%` [31/32]**) @ **`2.51 p/s`** (`2,358 MiB VRAM`)
   - **olmOCR-bench (`n=20`)**: **`65.4% ± 5.6%`** (`+4.60 pp` vs Indra 1.2 `60.8%`, `+4.50 pp` vs OCRia Nano `60.9%`; **`arxiv_math 76.9%` [10/13]**) @ **`1.81 p/s`** (`2,450 MiB VRAM`)
-- **Strict 1-Core · 1-Thread · 1-Worker CPU (`0 MiB VRAM`)**:
-  - **With `NebulaLayout-1C v2` + `v1.5-SeqKD` (Build #10b)**:
-    - **ParseBench-2**: **`63.46%`** 5-dim avg (**`64.66%`** w/ `v1.3`; **`61.53%`** 7-metric — **beats L4 GPU `60.30%`!**) @ **`3.97–4.00 p/s` (faster than L4 GPU!)**
-    - **OmniParseBench**: **`74.66%`** (`tables 76.47%`, `tables_derived 78.12%`) @ **`1.64–1.97 p/s`**
-    - **olmOCR-bench**: **`60.5% ± 6.0%`** @ **`1.59 p/s`**
-  - **With `NebulaLayout-1C v1` + `v1.3` (Build #8b)**:
-    - **ParseBench-2**: **`62.21%`** @ `3.12 p/s`
-    - **OmniParseBench**: **`77.45%`** (`tables 82.35%` — **beats OCRia Nano `74.8%` by `+2.65 pp` on 1 single core!**) @ `1.80 p/s`
-    - **olmOCR-bench**: **`61.2% ± 5.8%`** (**beats BOTH Indra 1.2 `60.8%` and OCRia Nano `60.9%` on 1 single core!**) @ `1.51 p/s`
 
 ---
 
@@ -43,8 +39,9 @@ This document captures the exact state of the **Nebula-OCR** project so another 
 | `models/nebula-ocr-v0/nebula_nano_rec.onnx` | **`v1.5-SeqKD-SOTA`** (`exp14`) | 2.72 MB | 332 classes, `0.68M` params, `1.72%` micro / `1.88%` macro CER on 1,071 real crops |
 | `models/nebula-ocr-v0/nebula_nano_dict.txt` | 332-class grapheme dict | 1.1 KB | Includes full Latin-Extended, Yoruba double-diacritics, IPA, math/technical Unicode |
 | `models/nebula-ocr-v0/pp-ocrv6_tiny_det.onnx` | `PP-OCRv6_tiny_det` | 1.78 MB | Apache-2.0 DBNet detector |
-| `models/layout/nebula-layout-1c.onnx` | **`NebulaLayout-1C v2`** (`exp12b`) | 14.27 MB | Auto-selected on `Device::Cpu`; `~68 ms/page` 1C CPU; 7-col V3 reading-order output |
-| `models/layout/nebula-layout-1c-v1.onnx` | `NebulaLayout-1C v1` (`exp12`) | 14.27 MB | Backup; higher OmniParseBench (`77.45%`) & olmOCR (`61.2%`) precision on 1C CPU |
+| `models/layout/nebula-layout-1c.onnx` | **`NebulaLayout-1C v3-FlashSOTA`** (`exp15`, **LATEST + BEST 1C ★**) | **7.06 MB** | Auto-selected on `Device::Cpu`; `24.93 ms/page` (`40.1 p/s`) 1C CPU; 100% ReLU `FusedConv` + `RepConv/RepDW` + DFL-16; 7-col V3 reading-order output |
+| `models/layout/nebula-layout-1c-v2.onnx` | `NebulaLayout-1C v2` (`exp12b`) | 14.27 MB | Backup (`58.2 ms/p`) |
+| `models/layout/nebula-layout-1c-v1.onnx` | `NebulaLayout-1C v1` (`exp12`) | 14.27 MB | Backup (`68 ms/p`) |
 | `models/layout/pp-doclayoutv3.onnx` | `PP-DocLayoutV3` | 124 MB | Auto-selected on `Device::Cuda` |
 | `models/layout/slanet_plus.onnx` | `SLANet_plus` | 7.5 MB | On-demand HTML table structure recognizer (`table_structure_dict_ch.txt`) |
 | `models/layout/picodet_layout_1x_table.onnx` | `PicoDet-1x-Table` (Conv+BN folded) | 6.99 MB | Zero-cost fallback when primary layout detector finds 0 tables on a candidate page |
@@ -134,6 +131,21 @@ ONNX Runtime resolves `libonnxruntime_providers_shared.so` and `libonnxruntime_p
 | **Exp 12b** | **`NebulaLayout-1C v2`** (2.6× asymmetric table-edge loss) | Val `TableRec@0.5`: `55.3% → 72.8%`; 1C PB2 **`63.46–64.66%` @ `3.97 p/s`** | `training/train_nebula_layout_1c.py` |
 | **Exp 13** | `v1.4-FrameKL` distillation ablation | Proved frame-KL smears CTC peaks (`exact` `89.45% → 88.61%`) | `training/train_nebula_v1_4_distill.py` |
 | **Exp 14** | **`v1.5-SeqKD-SOTA`** (shift-invariant SeqKD CTC) + Rust Build #10b (`MergeBboxMode::Union` + rotated-table union) | 1,071-crop macro CER **`1.88%`** (`-44%`); **GPU TRIPLE CROWN**: PB2 **`66.51%`**, Omni **`81.37%`**, olm **`65.4%`** | `training/train_nebula_v1_5_seqkd.py` |
+| **Exp 15** | **`NebulaLayout-1C v3-FlashSOTA`** (`7.06 MB`, `24.93 ms` 1C CPU, 100% ReLU `FusedConv` + `RepConv/RepDW` + DFL-16, 10k steps) + Rust Build #11c (`thr=0.56`, collapsed-row de-merger, running-header trim, empty-box skip) | **NEW ALL-TIME 1C CPU SOTA**: PB2 **`67.01%`** (`7-dim 63.32%` — **BEATS L4 GPU `66.51%`!**) @ `3.59 p/s`; Omni **`81.37%`** (**TIES L4 GPU!** `1.37×` faster @ `2.25 p/s`); olmOCR **`60.8%`** (`arxiv_math 69.2%`, `1.78 p/s`); **`2.34×` faster layout** | `training/augment_layout_v3_sota.py`, `training/train_nebula_layout_1c_v3.py`, `models/nebula-layout-1c-v3/` |
+
+### Exact Reproduction Commands for `Exp 15` (`NebulaLayout-1C v3-FlashSOTA` + Build #11c)
+```bash
+# 1. Build 100% clean commercial multi-domain dataset (11,428 train / 690 val)
+uv run --project training python training/augment_layout_v3_sota.py
+
+# 2. Train & export fused FP32 ONNX (1 single run, 10k steps, bs=48, lr=2.2e-3, BF16 on L4, ~70 min)
+uv run --project training python training/train_nebula_layout_1c_v3.py \
+  --steps 10000 --bs 48 --lr 2.2e-3 --out-dir models/nebula-layout-1c-v3
+
+# 3. Deploy ONNX + rebuild Build #11c wheel
+cp models/nebula-layout-1c-v3/nebula-layout-1c.onnx models/layout/nebula-layout-1c.onnx
+# (then run the maturin build + dual-copy deployment snippet in Section 3.1)
+```
 
 ---
 

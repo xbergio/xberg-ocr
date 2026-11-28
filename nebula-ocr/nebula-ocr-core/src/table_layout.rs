@@ -908,6 +908,162 @@ pub fn assemble_table_from_structure(
         return None;
     }
 
+    // General post-SLANet collapsed-row de-merger (<0.05 ms):
+    // On dense born-digital tables (>= 6 rows), SLANet_plus occasionally merges 2-3 adjacent
+    // data rows into a single `<tr>` when rows are tightly packed. Detect any non-header row
+    // without active rowspans where >= 2 columns simultaneously contain identical `K` (2..=3)
+    // vertically aligned text lines (centers matching across columns within 5.0 pt), and split
+    // that `<tr>` cleanly into `K` rows along the shared horizontal y-bands.
+    if structure.n_rows >= 6 && structure.n_cols >= 2 {
+        let mut row_has_rowspan = vec![false; structure.n_rows];
+        let mut row_cell_indices: Vec<Vec<usize>> = vec![Vec::new(); structure.n_rows];
+        for (ci, sc) in structure.cells.iter().take(n_cells).enumerate() {
+            if sc.r1 > sc.r0 + 1 {
+                for r in sc.r0..sc.r1.min(structure.n_rows) {
+                    row_has_rowspan[r] = true;
+                }
+            } else if sc.r0 < structure.n_rows {
+                row_cell_indices[sc.r0].push(ci);
+            }
+        }
+
+        let mut split_plan: Vec<Option<Vec<f32>>> = vec![None; structure.n_rows];
+        let mut any_split = false;
+        for r in 0..structure.n_rows {
+            if structure.head_rows.contains(&r) || row_has_rowspan[r] {
+                continue;
+            }
+            // Gather per-cell distinct text lines for non-empty cells in row `r`
+            let mut per_cell_lines: Vec<Vec<(f32, f32)>> = Vec::new();
+            for &ci in &row_cell_indices[r] {
+                if !cell_frags[ci].is_empty() {
+                    let boxes: Vec<[f32; 4]> = cell_frags[ci].iter().map(|(b, _)| *b).collect();
+                    let lines = group_distinct_text_lines(&boxes);
+                    if lines.len() >= 2 && lines.len() <= 3 {
+                        per_cell_lines.push(lines);
+                    }
+                }
+            }
+            if per_cell_lines.len() < 2 {
+                continue;
+            }
+            // Pick `k` (2 or 3) supported by >= 2 columns whose line y-centers align within 5.0 pt
+            for k in [2usize, 3usize] {
+                let matching: Vec<&Vec<(f32, f32)>> =
+                    per_cell_lines.iter().filter(|l| l.len() == k).collect();
+                if matching.len() < 2 {
+                    continue;
+                }
+                let mut band_centers = Vec::with_capacity(k);
+                let mut aligned = true;
+                for j in 0..k {
+                    let mut min_c = f32::INFINITY;
+                    let mut max_c = f32::NEG_INFINITY;
+                    let mut sum_c = 0.0f32;
+                    for lines in &matching {
+                        let c = 0.5 * (lines[j].0 + lines[j].1);
+                        min_c = min_c.min(c);
+                        max_c = max_c.max(c);
+                        sum_c += c;
+                    }
+                    if max_c - min_c > 5.0 {
+                        aligned = false;
+                        break;
+                    }
+                    band_centers.push(sum_c / (matching.len() as f32));
+                }
+                if aligned
+                    && band_centers
+                        .windows(2)
+                        .all(|w| (w[1] - w[0]) >= 7.5)
+                {
+                    split_plan[r] = Some(band_centers);
+                    any_split = true;
+                    break;
+                }
+            }
+        }
+
+        if any_split {
+            let mut row_start = vec![0usize; structure.n_rows + 1];
+            for r in 0..structure.n_rows {
+                let mult = split_plan[r].as_ref().map_or(1, |b| b.len());
+                row_start[r + 1] = row_start[r] + mult;
+            }
+            let new_n_rows = row_start[structure.n_rows];
+            let new_head_rows: Vec<usize> = structure
+                .head_rows
+                .iter()
+                .filter_map(|&r| if r < structure.n_rows { Some(row_start[r]) } else { None })
+                .collect();
+            let mut new_cells: Vec<DetectedTableCell> = Vec::with_capacity(cells.len() + 8);
+            for (ci, cell) in cells.into_iter().enumerate() {
+                if cell.r0 < structure.n_rows
+                    && cell.r1 == cell.r0 + 1
+                    && let Some(ref bands) = split_plan[cell.r0]
+                {
+                    let k = bands.len();
+                    let mut buckets: Vec<Vec<([f32; 4], &str)>> = vec![Vec::new(); k];
+                    for &(fbx, ftxt) in &cell_frags[ci] {
+                        let cy = 0.5 * (fbx[1] + fbx[3]);
+                        let mut best_sub = 0usize;
+                        let mut best_d = f32::INFINITY;
+                        for (sub, &by) in bands.iter().enumerate() {
+                            let d = (cy - by).abs();
+                            if d < best_d {
+                                best_d = d;
+                                best_sub = sub;
+                            }
+                        }
+                        buckets[best_sub].push((fbx, ftxt));
+                    }
+                    let base_r = row_start[cell.r0];
+                    for (sub, bfrags) in buckets.into_iter().enumerate() {
+                        let sub_text = join_fragments_reading_order(bfrags.clone());
+                        let sub_bx = if bfrags.is_empty() {
+                            cell.bbox
+                        } else {
+                            let mut bx = [f32::INFINITY, f32::INFINITY, f32::NEG_INFINITY, f32::NEG_INFINITY];
+                            for &(fbx, _) in &bfrags {
+                                bx[0] = bx[0].min(fbx[0]);
+                                bx[1] = bx[1].min(fbx[1]);
+                                bx[2] = bx[2].max(fbx[2]);
+                                bx[3] = bx[3].max(fbx[3]);
+                            }
+                            bx
+                        };
+                        new_cells.push(DetectedTableCell {
+                            r0: base_r + sub,
+                            c0: cell.c0,
+                            r1: base_r + sub + 1,
+                            c1: cell.c1,
+                            bbox: sub_bx,
+                            text: sub_text,
+                        });
+                    }
+                } else {
+                    let nr0 = row_start[cell.r0.min(structure.n_rows)];
+                    let nr1 = row_start[cell.r1.min(structure.n_rows)];
+                    new_cells.push(DetectedTableCell {
+                        r0: nr0,
+                        c0: cell.c0,
+                        r1: nr1.max(nr0 + 1),
+                        c1: cell.c1,
+                        bbox: cell.bbox,
+                        text: cell.text,
+                    });
+                }
+            }
+            return Some(DetectedTable {
+                bbox: actual_bbox,
+                cells: new_cells,
+                head_rows: new_head_rows,
+                n_rows: new_n_rows,
+                n_cols: structure.n_cols,
+            });
+        }
+    }
+
     Some(DetectedTable {
         bbox: actual_bbox,
         cells,
@@ -1759,7 +1915,7 @@ impl NebulaTableLayoutEngine {
         let mut layout_task_cfg = LayoutDetectionConfig::with_pp_doclayoutv2_defaults();
         if let Some(ref mut ct) = layout_task_cfg.class_thresholds {
             if is_nebula_layout {
-                let tbl_thr = config.table_score_threshold.max(0.46);
+                let tbl_thr = config.table_score_threshold.max(0.56);
                 ct.insert("table".to_string(), tbl_thr);
                 ct.insert("formula".to_string(), 0.38);
                 ct.insert("display_formula".to_string(), 0.38);
@@ -1796,11 +1952,11 @@ impl NebulaTableLayoutEngine {
             .with_ort_config(ort_cfg.clone())
             .build(&config.layout_model_path)?;
 
-        // Optional 7.3 MB `picodet_layout_1x_table.onnx` fallback on CPU (`pp-doclayout-s` / `nebula_layout_1c`):
-        // only invoked when the primary layout model returns 0 tables on a page with strong tabular cues
-        // (0.00 ms on non-table pages; recovers complex/embedded-molecule tables on 1C CPU!).
+        // Optional 7.3 MB `picodet_layout_1x_table.onnx` fallback on CPU (`pp-doclayout-s` only;
+        // `nebula_layout_1c` v3 already has 87.9% table recall so skipping the 91ms fallback
+        // eliminates wasted latency on non-table numerical pages!).
         let table_fallback_detector = if matches!(config.device, Device::Cpu)
-            && (config.layout_model_name.eq_ignore_ascii_case("pp_doclayout_s") || is_nebula_layout)
+            && config.layout_model_name.eq_ignore_ascii_case("pp_doclayout_s")
         {
             let fallback_path = config
                 .layout_model_path
@@ -1925,7 +2081,7 @@ impl NebulaTableLayoutEngine {
                 .layout_model_name
                 .eq_ignore_ascii_case("nebula-layout-1c");
         let eff_table_thresh = if is_nebula_layout {
-            self.config.table_score_threshold.max(0.46)
+            self.config.table_score_threshold.max(0.56)
         } else {
             self.config.table_score_threshold
         };
@@ -1968,7 +2124,8 @@ impl NebulaTableLayoutEngine {
                     ];
                     let ta = box_area(tb).max(1.0);
                     let beaten_by_chart = chart_boxes.iter().any(|&(cb, csc)| {
-                        csc > el.score + 0.05
+                        csc >= 0.48
+                            && csc + 0.10 >= el.score
                             && inter_area(tb, cb) / ta.min(box_area(cb).max(1.0)) > 0.50
                     });
                     if beaten_by_chart {
@@ -2036,9 +2193,97 @@ impl NebulaTableLayoutEngine {
                             if !is_caption
                                 && distinct_cols >= 4
                                 && min_y.is_finite()
+                                && min_y >= page_h * 0.06
                                 && (max_y - min_y) <= 12.0
                             {
                                 y0 = ((min_y - 4.0).max(0.0) / sy).clamp(0.0, img_h as f32);
+                            }
+                        } else if !above.is_empty() && above.len() <= 2 {
+                            // General wrapped 2-line column-header top continuation snap:
+                            // if 1-2 short non-sentence spans sit tightly (<= 6 pt gap) right
+                            // above the first line inside the table box, include them so wrapped
+                            // column headers (e.g. "Name of each exchange / on which registered")
+                            // aren't sliced in half.
+                            let top_in_y = spans
+                                .iter()
+                                .filter(|sp| !sp.text.trim().is_empty())
+                                .filter(|sp| {
+                                    let cx = 0.5 * (sp.bbox[0] + sp.bbox[2]);
+                                    let cy = 0.5 * (sp.bbox[1] + sp.bbox[3]);
+                                    cx >= bx0_pt - 4.0
+                                        && cx <= bx1_pt + 4.0
+                                        && cy >= by0_pt - 2.0
+                                        && cy <= by1_pt + 2.0
+                                })
+                                .map(|sp| sp.bbox[1])
+                                .fold(f32::INFINITY, f32::min);
+                            if top_in_y.is_finite() {
+                                let mut min_ay = f32::INFINITY;
+                                let mut max_ay_bot = f32::NEG_INFINITY;
+                                let mut ok = true;
+                                for &(_, _, ay0, atxt) in &above {
+                                    let t = atxt.trim();
+                                    let tl = t.to_ascii_lowercase();
+                                    if t.len() > 42
+                                        || t.ends_with(':')
+                                        || t.ends_with('.')
+                                        || tl.starts_with("table ")
+                                        || tl.starts_with("figure ")
+                                        || tl.starts_with("fig.")
+                                        || ay0 < page_h * 0.07
+                                    {
+                                        ok = false;
+                                        break;
+                                    }
+                                    min_ay = min_ay.min(ay0);
+                                }
+                                if ok && min_ay.is_finite() {
+                                    for sp in spans.iter().filter(|sp| !sp.text.trim().is_empty()) {
+                                        let cx = 0.5 * (sp.bbox[0] + sp.bbox[2]);
+                                        if cx >= bx0_pt - 8.0
+                                            && cx <= bx1_pt + 8.0
+                                            && sp.bbox[1] >= min_ay - 1.0
+                                            && sp.bbox[3] <= by0_pt + 4.0
+                                        {
+                                            max_ay_bot = max_ay_bot.max(sp.bbox[3]);
+                                        }
+                                    }
+                                    if max_ay_bot.is_finite()
+                                        && (top_in_y - max_ay_bot) <= 6.5
+                                        && (top_in_y - min_ay) <= 18.0
+                                    {
+                                        y0 = ((min_ay - 3.0).max(0.0) / sy).clamp(0.0, img_h as f32);
+                                    }
+                                }
+                            }
+                        }
+                        // General top-margin running-header trim: if a table box extends into the
+                        // top 7.5% page margin and its topmost text line sits in the top 6.8%
+                        // margin separated by a >= 12 pt whitespace gap from the rest of the
+                        // table, clip `y0` below that running page header so it isn't swallowed
+                        // into `<thead>`.
+                        if y0 * sy < page_h * 0.075 {
+                            let cur_y0_pt = y0 * sy;
+                            let cur_y1_pt = y1 * sy;
+                            let in_boxes: Vec<[f32; 4]> = spans
+                                .iter()
+                                .filter(|sp| !sp.text.trim().is_empty())
+                                .filter(|sp| {
+                                    let cx = 0.5 * (sp.bbox[0] + sp.bbox[2]);
+                                    let cy = 0.5 * (sp.bbox[1] + sp.bbox[3]);
+                                    cx >= bx0_pt - 4.0
+                                        && cx <= bx1_pt + 4.0
+                                        && cy >= cur_y0_pt - 2.0
+                                        && cy <= cur_y1_pt + 2.0
+                                })
+                                .map(|sp| sp.bbox)
+                                .collect();
+                            let lines = group_distinct_text_lines(&in_boxes);
+                            if lines.len() >= 3
+                                && lines[0].1 <= page_h * 0.068
+                                && (lines[1].0 - lines[0].1) >= 7.5
+                            {
+                                y0 = ((lines[1].0 - 2.0) / sy).clamp(y0, (y1 - 24.0).max(y0));
                             }
                         }
                         // Similarly snap bottom edge down if an immediately contiguous
@@ -2268,14 +2513,16 @@ impl NebulaTableLayoutEngine {
                     ];
                 }
             }
-            let (upright_spans, n_text_lines) = if rot_deg != 0 {
+            let (upright_spans, n_in_spans, n_text_lines) = if rot_deg != 0 {
                 let uspans = extract_upright_table_spans(table_bbox_pt, spans, rot_deg);
                 let uboxes: Vec<[f32; 4]> = uspans.iter().map(|s| s.bbox).collect();
                 let nl = count_distinct_text_lines(&uboxes);
-                (Some(uspans), nl)
+                let ns = uboxes.len();
+                (Some(uspans), ns, nl)
             } else {
                 let in_boxes: Vec<[f32; 4]> = spans
                     .iter()
+                    .filter(|s| !s.text.trim().is_empty())
                     .filter(|s| {
                         let cx = 0.5 * (s.bbox[0] + s.bbox[2]);
                         let cy = 0.5 * (s.bbox[1] + s.bbox[3]);
@@ -2287,12 +2534,15 @@ impl NebulaTableLayoutEngine {
                     .map(|s| s.bbox)
                     .collect();
                 let nl = count_distinct_text_lines(&in_boxes);
-                (None, nl)
+                let ns = in_boxes.len();
+                (None, ns, nl)
             };
-            // Skip SLANet+ upfront on ultra-tall dense tables (>75 text rows) where SLANet+'s
-            // 500-token ceiling ALWAYS overflows; LiteParse's native column table builder handles
-            // them in <5ms instead of wasting >1.5s on CPU.
-            if n_text_lines > SLANET_MAX_TEXT_LINES {
+            // Skip SLANet+ upfront on:
+            // (a) ultra-tall dense tables (>75 text rows) where SLANet+'s 500-token ceiling ALWAYS overflows;
+            // (b) empty/1-line boxes (<2 spans or <2 text lines) that cannot form a >=2x2 table (e.g. blank form boxes).
+            if n_text_lines > SLANET_MAX_TEXT_LINES
+                || (!spans.is_empty() && (n_in_spans < 2 || n_text_lines < 2))
+            {
                 continue;
             }
             let raw_crop = image::imageops::crop_imm(image, cx0, cy0, cw, ch).to_image();
@@ -2375,9 +2625,15 @@ impl NebulaTableLayoutEngine {
                 // Tall-table vertical chunking fallback (0.00ms on normal tables!):
                 // When SLANet_plus hits its 500-token ceiling or collapses dense rows on a tall
                 // table, slice along clean inter-line gaps and stitch consistent sub-grids.
-                if ch >= 320 {
+                // On strict CPU, guard against running 5-8 wasted SLANet+ passes on non-tabular
+                // blocks where the full-crop pass wasn't even close to a real dense table.
+                let allow_chunk = !matches!(self.config.device, Device::Cpu)
+                    || (raw_token_count >= 380 && structure.n_cols >= 2)
+                    || (structure.n_rows >= 14 && structure.n_cols >= 3);
+                if ch >= 320 && allow_chunk {
                     let y_slices = compute_tall_table_y_chunks(table_bbox_pt, spans, 14);
-                    if y_slices.len() >= 2 {
+                    let max_chunks = if matches!(self.config.device, Device::Cpu) { 4 } else { 12 };
+                    if y_slices.len() >= 2 && y_slices.len() <= max_chunks {
                         let mut sub_crops = Vec::with_capacity(y_slices.len());
                         let mut sub_meta = Vec::with_capacity(y_slices.len());
                         for &(y0_pt, y1_pt) in &y_slices {

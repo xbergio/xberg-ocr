@@ -197,7 +197,7 @@
   },
   {
     "id": "build10b-v15-l1cv2-1c",
-    "version": "Build #10b v1.5+L1Cv2 (1C) ★",
+    "version": "Build #10b v1.5+L1Cv2 (1C)",
     "name": "Nebula Build #10b + NebulaLayout-1C v2 + v1.5-SeqKD-SOTA (Strict 1C/1T CPU)",
     "params_m": 4.2,
     "rec_mb": 2.72,
@@ -206,7 +206,21 @@
     "omniparse": 74.66,
     "olmocr": 60.5,
     "throughput_ps": 3.97,
-    "device": "1C/1T CPU SPEED+PB2 RECORD! PB2 64.66% (v1.3) / 63.46% (v1.5, 7-metric 61.53% > GPU!) @ 3.97-4.00p/s · Omni 74.66% (derived 78.1%) · olmOCR 60.5% · 1,071-crop macro CER 1.88%",
+    "device": "1C/1T CPU: PB2 64.66% (v1.3) / 63.46% (v1.5) @ 3.97p/s · Omni 74.66% · olmOCR 60.5% · 14.3MB layout (58.2ms)",
+    "custom": true
+  },
+  {
+    "id": "build11c-v3-flashsota-1c",
+    "version": "Build #11c L1Cv3-Flash (1C) ★",
+    "name": "Nebula Build #11c + NebulaLayout-1C v3-FlashSOTA (7.06MB, 24.9ms) + v1.5 (Strict 1C/1T CPU)",
+    "params_m": 2.4,
+    "rec_mb": 2.72,
+    "suite_mb": 66.0,
+    "parsebench2": 67.01,
+    "omniparse": 81.37,
+    "olmocr": 60.8,
+    "throughput_ps": 3.59,
+    "device": "1C/1T CPU ALL-TIME SOTA! PB2 67.01% (7-dim 63.32% — BEATS L4 GPU 66.51%!) @ 3.59p/s · Omni 81.37% (TIES L4 GPU! tables 94.1%, 2.25p/s, 1.37x faster) · olmOCR 60.8% (arxiv_math 69.2%, 1.78p/s) · 24.9ms/p layout (2.34x faster) · 0 MiB VRAM",
     "custom": true
   },
   {

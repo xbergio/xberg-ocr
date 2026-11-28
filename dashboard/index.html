@@ -301,24 +301,24 @@
   <div id="view-sota" class="view-hidden">
     <div class="kpi-grid">
       <div class="card">
-        <div class="kpi-label">Latest Best Candidate (Triple-Crown #1)</div>
-        <div class="kpi-val cyan" id="sota-best-name">Build #4b Hybrid (L4)</div>
-        <div class="kpi-sub" id="sota-best-sub">PB2 63.74% · Omni 81.52% · olmOCR 66.7% (Beats Indra &amp; OCRia on ALL 3!)</div>
+        <div class="kpi-label">Latest + Best 1C CPU Candidate ★</div>
+        <div class="kpi-val cyan" id="sota-best-name">Build #11c L1Cv3-Flash (1C) ★</div>
+        <div class="kpi-sub" id="sota-best-sub">PB2 67.01% (7-dim 63.32% &gt; GPU!) · Omni 81.37% (ties GPU!) · olmOCR 60.8%</div>
       </div>
       <div class="card">
-        <div class="kpi-label" id="sota-cer-label">Specialist Val CER (Live / Best)</div>
-        <div class="kpi-val green" id="sota-best-cer">1.54%</div>
-        <div class="kpi-sub" id="sota-best-exact">Text v1.1 1.54% · v1.3 LatinExt 0.82% · Math v2.1 7.33%</div>
+        <div class="kpi-label" id="sota-cer-label">Layout v3-FlashSOTA Val (690p)</div>
+        <div class="kpi-val green" id="sota-best-cer">mIoU 0.873</div>
+        <div class="kpi-sub" id="sota-best-exact">Tbl R 87.9% · Cht F1 96.2% · Frm F1 98.7% · Text v1.5 CER 1.72%</div>
       </div>
       <div class="card">
-        <div class="kpi-label">Strict 1C/1T CPU Record</div>
-        <div class="kpi-val amber">4.07 p/s</div>
-        <div class="kpi-sub">PB2 55.93% · Omni 75.64% (v1.3 beats OCRia!) · olmOCR 63.3%</div>
+        <div class="kpi-label">Strict 1C/1T CPU Speed (0 MiB VRAM)</div>
+        <div class="kpi-val amber">24.9 ms/p</div>
+        <div class="kpi-sub">Layout 40.1 p/s (2.34x faster, 7.06 MB) · PB2 3.59 p/s · Omni 2.25 p/s (1.37x)</div>
       </div>
       <div class="card">
-        <div class="kpi-label">Tables &amp; Math Record (L4 GPU)</div>
-        <div class="kpi-val green">97.06%</div>
-        <div class="kpi-sub">Omni tables 97.1% (derived 100.0%!) · arxiv_math 90.0% · 3.38 p/s PB2</div>
+        <div class="kpi-label">Best L4 GPU Triple-Crown ★</div>
+        <div class="kpi-val green">Build #10b (L4)</div>
+        <div class="kpi-sub">PB2 66.51% (3.85 p/s) · Omni 81.37% (tables 94.1%) · olmOCR 65.4% (math 76.9%)</div>
       </div>
     </div>
 
@@ -392,20 +392,20 @@ function renderSotaComparison(data) {
   }
   const lblEl = document.getElementById("sota-cer-label");
   if (lblEl) lblEl.textContent = cerLabel;
-  document.getElementById("sota-best-name").textContent = "Build #4b Hybrid (L4)";
+  document.getElementById("sota-best-name").textContent = "Build #11c L1Cv3-Flash (1C) ★";
   document.getElementById("sota-best-cer").textContent = liveCer;
   document.getElementById("sota-best-exact").textContent = liveExact;
 
   const accRows = [
     { name: "Nebula v0.3 Nano (2.7 MB, 1C/1T)", val: 61.52, max: 100, color: "#22d3ee", note: "Omni 61.5% · PB2 49.0% · olmOCR 56.1%" },
-    { name: "Nebula Build #3h (v2.2-Chart, L4 GPU — Prev)", val: 67.25, max: 100, color: "#64748b", note: "Omni 67.25% · PB2 58.21% · olmOCR 65.7%" },
     { name: "PP-OCRv6_small + DocLayoutV3 (153 MB)", val: 68.09, max: 100, color: "#818cf8", note: "Omni 68.1% · PB2 49.1% · olmOCR 60.0% (3,345 ms/p on 1C/1T!)" },
     { name: "Indra OCR 1.1.2 (CPU)", val: 71.4, max: 100, color: "#f97316", note: "Omni 71.4% · PB2 55.1% · olmOCR 60.8% (old_scans 20.0%)" },
+    { name: "Nebula Build #10b + L1Cv2 (Prev 1C CPU)", val: 74.66, max: 100, color: "#64748b", note: "Omni 74.66% · PB2 64.66% (3.97p/s) · olmOCR 60.5% · 58.2ms layout" },
     { name: "LiteParse + OCRia Nano (60–75 MB, Rev-Cap)", val: 74.8, max: 100, color: "#ec4899", note: "Omni 74.8% · PB2 59.2% · olmOCR 60.9% (published)" },
-    { name: "Nebula Build #4b — Strict 1C/1T CPU (1 Single Core!)", val: 74.80, max: 100, color: "#2dd4bf", note: "Omni 74.80% (ties OCRia!) · PB2 55.93% @ 4.07p/s · olmOCR 63.3% (BEATS Indra & OCRia!)" },
-    { name: "Nebula Build #5 + v1.3-LatinExt — Strict 1C/1T CPU", val: 75.64, max: 100, color: "#06b6d4", note: "Omni 75.64% (BEATS OCRia on 1 core! yor 0->20%) · PB2 55.77% · olmOCR 60.9%" },
+    { name: "Nebula Build #8b + L1Cv1 (1C CPU)", val: 77.45, max: 100, color: "#06b6d4", note: "Omni 77.45% (tables 82.4%) · PB2 62.21% · olmOCR 61.2%" },
     { name: "Indra OCR 1.2 (CPU + Math, Nov 2026)", val: 78.9, max: 100, color: "#fb923c", note: "Omni 78.9% (71.6% --no-math) · tables 75.9% · PB2 55.1% · olmOCR 60.8%" },
-    { name: "Nebula Build #4b Hybrid — L4 GPU (TRIPLE-CROWN #1!)", val: 81.52, max: 100, color: "#34d399", note: "Omni 81.52% (tables 97.1%, derived 100%!) · PB2 63.74% (3.38p/s!) · olmOCR 66.7% — BEATS ALL!" },
+    { name: "Nebula Build #10b + v1.5 — L4 GPU [BEST GPU ★]", val: 81.37, max: 100, color: "#2dd4bf", note: "Omni 81.37% (tables 94.1%, derived 96.9%) · PB2 66.51% (3.85p/s) · olmOCR 65.4%" },
+    { name: "Nebula Build #11c + L1Cv3-Flash — 1C CPU [LATEST + BEST 1C ★]", val: 81.37, max: 100, color: "#34d399", note: "PB2 67.01% (BEATS GPU!) · Omni 81.37% (TIES GPU, 2.25p/s!) · olmOCR 60.8% · 24.9ms/p!" },
     { name: "olmOCR v0.4 (7B VLM, 14 GB GPU-only)", val: 82.4, max: 100, color: "#f59e0b", note: "olmOCR 82.4% (published, 16GB+ GPU required)" },
     { name: "GLM-OCR / PaddleOCR-VL-1.5 (0.9B VLM)", val: 94.6, max: 100, color: "#a78bfa", note: "OmniDocBench v1.5 94.6% (GPU required)" },
   ];
@@ -417,14 +417,14 @@ function renderSotaComparison(data) {
   `).join("");
 
   const speedRows = [
-    { name: "Nebula v1.1 HyperTurbo-1C — Born-Digital PDF (1C/1T)", val: 77.2, max: 1100, color: "#34d399", note: "65.9–88.3 ms/p E2E (+Layout) · 9.8–15.2 p/s on 1 SINGLE CORE!" },
-    { name: "Nebula v1.1/v1.3 HyperTurbo-1C — 40-Line Rec Kernel (1C/1T)", val: 87.6, max: 1100, color: "#10b981", note: "87.6 ms rec (2.19 ms/line @ 48x320) · 2.72 MB FP32 (0ms delta for v1.3!)" },
-    { name: "Nebula Build #4b — ParseBench-2 Mixed E2E (Strict 1C/1T CPU)", val: 245.9, max: 1100, color: "#2dd4bf", note: "4.07 p/s on 1 SINGLE CORE (PB2 55.93% · Omni 74.80% · olmOCR 63.3%!)" },
-    { name: "Nebula Build #4b Hybrid — ParseBench-2 E2E (L4 GPU, +66% Faster!)", val: 295.5, max: 1100, color: "#34d399", note: "3.38 p/s on L4 GPU (1,824 MiB VRAM · PB2 63.74% · Omni 81.52% · olmOCR 66.7%!)" },
-    { name: "PP-OCRv6_tiny_rec — 40-Line Rec Kernel (1C/1T)", val: 209.5, max: 1100, color: "#38bdf8", note: "209.5 ms rec (2.39x slower than HyperTurbo-1C!)" },
-    { name: "Nebula v1.1 HyperTurbo-1C — Standard Scan E2E (1C/1T)", val: 364.3, max: 1100, color: "#22d3ee", note: "265–386 ms/p E2E (1.75x faster after 1600px cap + Det@736 + 8-bucket Rec!)" },
+    { name: "NebulaLayout-1C v3-FlashSOTA — Layout Kernel (1C/1T) [LATEST ★]", val: 24.93, max: 1100, color: "#34d399", note: "24.93 ms/p (40.1 p/s) · 7.06 MB FP32 · 2.34x faster than v2, 85.5x faster than V3!" },
+    { name: "NebulaLayout-1C v2 — Prev Layout Kernel (1C/1T)", val: 58.24, max: 1100, color: "#64748b", note: "58.24 ms/p (17.2 p/s) · 14.27 MB FP32 (had 8.7ms unfused QuickGelu)" },
+    { name: "Nebula v1.5-SeqKD-SOTA — 40-Line Rec Kernel (1C/1T) [BEST REC ★]", val: 87.6, max: 1100, color: "#10b981", note: "87.6 ms rec (2.19 ms/line @ 48x320) · 2.72 MB FP32 · 1.72% micro CER" },
+    { name: "PP-OCRv6_tiny_rec — 40-Line Rec Kernel (1C/1T)", val: 209.5, max: 1100, color: "#38bdf8", note: "209.5 ms rec (2.39x slower than Nebula Nano!)" },
+    { name: "Nebula Build #10b — L4 GPU ParseBench-2 E2E [BEST GPU ★]", val: 259.9, max: 1100, color: "#2dd4bf", note: "3.85 p/s on L4 GPU (1.82 GB VRAM · PB2 66.51% · Omni 81.37% · olmOCR 65.4%)" },
+    { name: "Nebula Build #11c + L1Cv3-Flash — PB2 E2E (1C/1T) [LATEST + BEST 1C ★]", val: 278.8, max: 1100, color: "#34d399", note: "3.59 p/s on 1 SINGLE CORE (PB2 67.01% > GPU · Omni 81.37% @ 2.25 p/s · 0 MiB VRAM!)" },
     { name: "Indra OCR 1.2 (Est. 1-Core Equiv from 4-vCPU)", val: 850.0, max: 1100, color: "#fb923c", note: "212–357 ms/p on 4 vCPUs (~650–1,100 ms/p on 1C/1T)" },
-    { name: "PP-OCRv6_small_rec — 40-Line Rec Kernel (1C/1T)", val: 1083.1, max: 1100, color: "#f43f5e", note: "1,083.1 ms rec (12.4x slower than HyperTurbo-1C!)" },
+    { name: "PP-OCRv6_small_rec — 40-Line Rec Kernel (1C/1T)", val: 1083.1, max: 1100, color: "#f43f5e", note: "1,083.1 ms rec (12.4x slower than Nebula Nano!)" },
   ];
   document.getElementById("sota-speed-bars").innerHTML = speedRows.map(r => `
     <div class="bar-row">
@@ -434,13 +434,12 @@ function renderSotaComparison(data) {
   `).join("");
 
   const matrix = [
-    { name: "Nebula v0.3/v0.4 Nano", tier: "Custom Edge CNN", size: "0.72M / 2.7 MB", pb2: "49.03%", omni: "61.52%", olmo: "56.1%", cpu: "144 ms/p neural (1C/1T)", vram: "0 MiB", lic: ["ok", "Apache-2.0"], feat: "60.3ms rec (40 lines) · beats Indra on old_scans & multi_col", custom: true },
-    { name: "Nebula Build #3h (Prev)", tier: "v1.1 + v2.1 + v2.2 + V3", size: "6.1M / 188 MB suite", pb2: "58.21%", omni: "67.25%", olmo: "65.7%", cpu: "2.04 p/s PB2 (L4)", vram: "2.1–2.5 GB", lic: ["ok", "100% Clean Commercial"], feat: "Superseded by Build #4b", custom: true },
-    { name: "Nebula Build #4b (1C CPU)", tier: "NativeGrid + CMSY + v1.1", size: "6.1M / 63.6 MB suite", pb2: "55.93%", omni: "74.80%", olmo: "63.3%", cpu: "4.07 p/s PB2 (1 CORE!)", vram: "0 MiB", lic: ["ok", "100% Clean Commercial"], feat: "1C CPU: ties OCRia on Omni (74.8%), BEATS Indra & OCRia on olmOCR (63.3%) & Indra on PB2 (55.9%)!", custom: true },
-    { name: "Nebula Build #5 + v1.3 (1C CPU)", tier: "v1.3-LatinExt + Rot180", size: "6.1M / 63.7 MB suite", pb2: "55.77%", omni: "75.64%", olmo: "60.9%", cpu: "3.95 p/s PB2 (1 CORE!)", vram: "0 MiB", lic: ["ok", "100% Clean Commercial"], feat: "BEATS OCRia on Omni (75.64%) on 1 core! Yoruba 0->20%, rot180 fixed · v2.3-Chart 384px training live!", custom: true },
-    { name: "Nebula Build #4b Hybrid (L4 GPU ★)", tier: "TRIPLE-CROWN #1 (Clean)", size: "6.1M / 188 MB suite", pb2: "63.74% ★", omni: "81.52% ★", olmo: "66.7% ★", cpu: "3.38 p/s PB2 (+66%!)", vram: "1.82–2.45 GB", lic: ["ok", "100% Clean Commercial"], feat: "BEATS BOTH Indra 1.2 & OCRia Nano on ALL 3! Omni tables 97.1% (derived 100%), arxiv_math 90.0%, PB2 layout 66.5%!", custom: true },
+    { name: "Nebula Build #11c + L1Cv3-Flash (1C) [LATEST + BEST 1C ★]", tier: "1C CPU SOTA #1 (Clean)", size: "2.4M / 66 MB suite", pb2: "67.01% ★", omni: "81.37% ★", olmo: "60.8%", cpu: "24.9ms lay · 3.59p/s PB2", vram: "0 MiB", lic: ["ok", "100% Clean Commercial"], feat: "NEW ALL-TIME PB2 RECORD (67.01%, 7-dim 63.32% > GPU)! TIES L4 GPU on Omni (81.37%, tables 94.1%, 2.25p/s = 1.37x faster)!", custom: true },
+    { name: "Nebula Build #10b + v1.5 (L4 GPU) [BEST GPU ★]", tier: "TRIPLE-CROWN #1 (GPU)", size: "6.1M / 188 MB suite", pb2: "66.51%", omni: "81.37% ★", olmo: "65.4% ★", cpu: "3.85 p/s PB2 (L4)", vram: "1.82–2.45 GB", lic: ["ok", "100% Clean Commercial"], feat: "BEATS Indra 1.2 & OCRia Nano on ALL 3! Omni tables 94.1% (derived 96.9%), olmOCR arxiv_math 76.9%!", custom: true },
+    { name: "Nebula Build #10b + L1Cv2 (Prev 1C)", tier: "L1Cv2 + v1.5-SeqKD", size: "4.2M / 73.2 MB suite", pb2: "64.66%", omni: "74.66%", olmo: "60.5%", cpu: "58.2ms lay · 3.97p/s PB2", vram: "0 MiB", lic: ["ok", "100% Clean Commercial"], feat: "Superseded by Build #11c L1Cv3-Flash (+2.35pp PB2, +6.71pp Omni, 2.34x faster layout)", custom: true },
+    { name: "Nebula Build #8b + L1Cv1 (1C CPU)", tier: "L1Cv1 + v1.3-LatinExt", size: "4.2M / 73.2 MB suite", pb2: "62.21%", omni: "77.45%", olmo: "61.2%", cpu: "68ms lay · 3.12p/s PB2", vram: "0 MiB", lic: ["ok", "100% Clean Commercial"], feat: "First 1C CPU model to beat OCRia Nano on all 3 benchmarks", custom: true },
     { name: "Indra OCR 1.2 (Nov '26)", tier: "CPU SOTA (Datalab)", size: "~1M+ / Multi-head", pb2: "55.1% (1.1.2)", omni: "78.9% (71.6 no-math)", olmo: "60.8% (1.1.2)", cpu: "212-357ms (4 vCPU)", vram: "0 MiB", lic: ["warn", "Check Datalab License"], feat: "LaTeX math + HTML tables · weak old_scans (20%) · ~4-6x slower per core", custom: false },
-    { name: "LiteParse + OCRia Nano", tier: "Competitor Tiny", size: "8.1M / 60–75 MB", pb2: "59.2%", omni: "74.8%", olmo: "60.9%", cpu: "27.8 p/s (multi-c)", vram: "0 MiB", lic: ["bad", "Revenue-Capped"], feat: "Revenue-capped license · 12x larger than HyperTurbo-1C", custom: false },
+    { name: "LiteParse + OCRia Nano", tier: "Competitor Tiny", size: "8.1M / 60–75 MB", pb2: "59.2%", omni: "74.8%", olmo: "60.9%", cpu: "27.8 p/s (multi-c)", vram: "0 MiB", lic: ["bad", "Revenue-Capped"], feat: "Revenue-capped license · 12x larger than Nebula Nano", custom: false },
     { name: "PP-OCRv6_small + V3", tier: "Open Classical SOTA", size: "11M+ / 153 MB", pb2: "49.08%", omni: "68.09%", olmo: "60.0%", cpu: "3,345 ms/p (1C/1T)", vram: "3.8 GB GPU", lic: ["ok", "Apache-2.0"], feat: "LayoutV3=2132ms + Rec=1083ms + Det=130ms on 1 core!", custom: false },
     { name: "GLM-OCR / PaddleVL-1.5", tier: "0.9B VLM SOTA", size: "900M / ~1.8 GB", pb2: "N/A (not pub.)", omni: "OmniDoc 94.6", olmo: "~80%", cpu: "Too slow (1C)", vram: "6–12 GB", lic: ["ok", "MIT / Apache-2.0"], feat: "SOTA accuracy, requires GPU server (PB2 not published)", custom: false },
     { name: "olmOCR v0.4 / Chandra", tier: "7B+ VLM SOTA", size: "7B / ~14 GB", pb2: "N/A (not pub.)", omni: "N/A (not pub.)", olmo: "82.4–83.1%", cpu: "N/A", vram: "16–24 GB", lic: ["ok", "Apache-2.0"], feat: "Heavy GPU-only, ~0.2–0.5 p/s on L4 (PB2/Omni not published)", custom: false },

@@ -2,7 +2,7 @@
 
 **100% Clean Commercial Enterprise IP (Apache-2.0 / MIT / CC-BY-4.0 / CC0 — zero GPL-3.0, zero OpenRAIL-M)** ultra-fast in-process Document-to-Markdown OCR & Layout engine stitched directly into [LiteParse](https://github.com/run-llama/liteparse) via Rust FFI + ONNX Runtime (zero HTTP servers, zero network daemons).
 
-Nebula-OCR achieves an **All-Time Triple Crown** on NVIDIA L4 GPU — beating both **Indra OCR 1.2** and **LiteParse + OCRia Nano** across **ParseBench-2**, **OmniParseBench**, and **olmOCR-bench** — while its 1-Core CPU suite (`NebulaLayout-1C` + `Nebula v1.5-HyperTurbo-SeqKD-SOTA`) runs at up to **`3.97 pages/sec` on a single CPU core (`0 MiB VRAM`)**, faster than L4 GPU on ParseBench-2.
+Nebula-OCR achieves an **All-Time Triple Crown** on NVIDIA L4 GPU — beating both **Indra OCR 1.2** and **LiteParse + OCRia Nano** across **ParseBench-2**, **OmniParseBench**, and **olmOCR-bench** — while its latest **1-Core CPU SOTA** (`Build #11c` + `NebulaLayout-1C v3-FlashSOTA` `7.06 MB / 24.9 ms` + `Nebula v1.5-SeqKD-SOTA`) **beats our 124 MB L4 GPU pipeline on ParseBench-2 (`67.01%` vs `66.51%`, `7-dim 63.32%`) and ties L4 GPU bit-for-bit on OmniParseBench (`81.37%`) on a single CPU core (`0 MiB VRAM`)**.
 
 ---
 
@@ -16,8 +16,9 @@ All Nebula-OCR CPU numbers below are measured under **Strict 1-Core · 1-Thread 
 | *LiteParse + OCRia Nano (competitor target)* | GPU / CPU | *59.2%* | *74.8%* | *60.9%* | — | — |
 | `nebula-ocr-v0-small` (initial baseline) | L4 GPU | 46.03% | 47.65% | 58.1% ± 7.8% | 4.04 / 2.25 / 1.10 p/s | 2.4 GB |
 | **Build #8b + `NebulaLayout-1C v1` + `v1.3`** | **1C/1T CPU** | **62.21%** | **77.45%** (`tables 82.4%`) | **61.2% ± 5.8%** | 3.12 / 1.80 / 1.51 p/s | **0 MiB** |
-| **Build #10b + `NebulaLayout-1C v2` + `v1.5-SeqKD`** | **1C/1T CPU** | **63.46%** (`64.66%` w/ v1.3; `7-metric 61.53% > GPU`) | **74.66%** (`derived 78.1%`) | **60.5% ± 6.0%** | **3.97 / 1.97 / 1.59 p/s** | **0 MiB** |
-| **Build #10b + `v1.5-SeqKD` + `v2.1-Math` + `DocLayoutV3` ★** | **L4 GPU** | **66.51%** (`charts 91.4%`, `forms 85.0%`) | **81.37%** (`tables 94.1%`, **`derived 96.9%` [31/32]**) | **65.4% ± 5.6%** (**`arxiv_math 76.9%` [10/13]**) | **3.85 / 2.51 / 1.81 p/s** | 1.8–2.4 GB |
+| **Build #10b + `NebulaLayout-1C v2` + `v1.5-SeqKD`** | **1C/1T CPU** | **63.46%** (`64.66%` w/ v1.3) | **74.66%** (`derived 78.1%`) | **60.5% ± 6.0%** | **3.97 / 1.97 / 1.59 p/s** | **0 MiB** |
+| **Build #11c + `NebulaLayout-1C v3-FlashSOTA` + `v1.5-SeqKD` [LATEST + BEST 1C ★]** | **1C/1T CPU** | **67.01% ★** (**`7-dim 63.32% > GPU`**, `tables 48.5%`, `charts 84.7%`, `forms 87.7%`) | **81.37% ★** (**TIES L4 GPU!** `tables 94.1%`, `derived 96.9% [31/32]`) | **60.8% ± 5.6%** (`arxiv_math 69.2%`, `headers 100%`) | **3.59 / 2.25 / 1.78 p/s** (`24.9 ms/p` layout) | **0 MiB** |
+| **Build #10b + `v1.5-SeqKD` + `v2.1-Math` + `DocLayoutV3` [BEST L4 GPU ★]** | **L4 GPU** | **66.51%** (`charts 91.4%`, `forms 85.0%`) | **81.37% ★** (`tables 94.1%`, **`derived 96.9%` [31/32]**) | **65.4% ± 5.6% ★** (**`arxiv_math 76.9%` [10/13]**) | **3.85 / 2.51 / 1.81 p/s** | 1.8–2.4 GB |
 
 ### Recognizer Ablation (`clean_commercial_val` — All `1,071` Real Held-Out Crops)
 
@@ -37,8 +38,8 @@ All Nebula-OCR CPU numbers below are measured under **Strict 1-Core · 1-Thread 
 | :--- | :--- | :---: | :---: | :---: | :---: |
 | **Text Recognizer (active)** | `models/nebula-ocr-v0/nebula_nano_rec.onnx` (`v1.5-SeqKD-SOTA`) + `nebula_nano_dict.txt` (332 classes) | **2.72 MB** | 0.68M | Apache-2.0 | **93.5 ms / 40 lines** (`2.3 ms/line`) |
 | **Text Detector (nano/tiny)** | `models/nebula-ocr-v0/pp-ocrv6_tiny_det.onnx` | **1.78 MB** | 0.45M | Apache-2.0 | **49.4 ms/page** (`736×576`) |
-| **Layout Detector (1C CPU default)** | `models/layout/nebula-layout-1c.onnx` (`v2`, asymmetric table fine-tune) | **14.27 MB** | 3.47M | Apache-2.0 | **~68 ms/page** (`29×` faster than V3) |
-| **Layout Detector (1C CPU v1 backup)** | `models/layout/nebula-layout-1c-v1.onnx` (higher Omni/olm precision) | **14.27 MB** | 3.47M | Apache-2.0 | **~68 ms/page** |
+| **Layout Detector (1C CPU default — LATEST ★)** | `models/layout/nebula-layout-1c.onnx` (`v3-FlashSOTA`, 100% ReLU `FusedConv` + `RepConv/RepDW` + DFL-16) | **7.06 MB** | 1.68M | Apache-2.0 | **24.93 ms/page** (`40.1 p/s`, `85.5×` faster than V3!) |
+| **Layout Detector (1C CPU v1/v2 backups)** | `models/layout/nebula-layout-1c-v1.onnx`, `nebula-layout-1c-v2.onnx` | 14.27 MB | 3.47M | Apache-2.0 | 58.2–68 ms/page |
 | **Layout Detector (GPU default)** | `models/layout/pp-doclayoutv3.onnx` | 124 MB | ~33M | Apache-2.0 | GPU ~80 ms (CPU ~2.1s) |
 | **Layout Ultra-Fast Fallback** | `models/layout/pp-doclayout-s.onnx` + `picodet_layout_1x_table.onnx` | 4.55 / 6.99 MB | 1.2M / 1.9M | Apache-2.0 | 34.6 / 91.1 ms |
 | **Table Structure** | `models/layout/slanet_plus.onnx` + `table_structure_dict_ch.txt` | **7.5 MB** | ~2.0M | Apache-2.0 | **54.4 ms/table** (on-demand) |
@@ -73,7 +74,9 @@ nebula-ocr/
 │   ├── train_nebula_v1_3_latinext.py      # exp10: v1.3-LatinExt (332 classes, Yoruba/Euro)
 │   ├── train_nebula_v1_4_distill.py       # exp13: v1.4-FrameKL ablation
 │   ├── train_nebula_v1_5_seqkd.py         # exp14: v1.5-SeqKD-SOTA (BEST recognizer!)
-│   ├── train_nebula_layout_1c.py          # exp12 / exp12b: NebulaLayout-1C v1 & v2 (BEST 1C layout!)
+│   ├── train_nebula_layout_1c.py          # exp12 / exp12b: NebulaLayout-1C v1 & v2
+│   ├── train_nebula_layout_1c_v3.py       # exp15: NebulaLayout-1C v3-FlashSOTA (BEST 1C layout, 7.06 MB, 24.9 ms!)
+│   ├── augment_layout_v3_sota.py          # Multi-domain clean commercial dataset (11,428 train / 690 val)
 │   ├── train_nebula_chartmath.py          # exp6 / exp7 / exp9: v2.0, v2.1-Math, v2.2-Chart
 │   ├── generate_layout_v3_teacher.py      # Distill 8.7k PP-DocLayoutV3 7-col pseudo-labels
 │   ├── augment_layout_charts.py           # Composite ChartX onto real pages (9,432 train / 560 val)

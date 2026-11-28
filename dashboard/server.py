@@ -160,6 +160,7 @@ VERSION_MAP = {
     "nebula-layout-1c-v2": "NebulaLayout-1C v2 · exp12b",
     "nebula-hyperturbo-1c-v1.4": "v1.4-Distill-SOTA · exp13",
     "nebula-hyperturbo-1c-v1.5": "v1.5-SeqKD-SOTA · exp14",
+    "nebula-layout-1c-v3": "NebulaLayout-1C v3-FlashSOTA · exp15",
 }
 
 
