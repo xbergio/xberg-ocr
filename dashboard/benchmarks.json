@@ -220,7 +220,21 @@
     "omniparse": 81.37,
     "olmocr": 60.8,
     "throughput_ps": 3.59,
-    "device": "1C/1T CPU ALL-TIME SOTA! PB2 67.01% (7-dim 63.32% — BEATS L4 GPU 66.51%!) @ 3.59p/s · Omni 81.37% (TIES L4 GPU! tables 94.1%, 2.25p/s, 1.37x faster) · olmOCR 60.8% (arxiv_math 69.2%, 1.78p/s) · 24.9ms/p layout (2.34x faster) · 0 MiB VRAM",
+    "device": "1C/1T CPU ALL-TIME SOTA (n=20)! PB2 67.01% (7-dim 63.32%) @ 3.59p/s · Omni 81.37% @ 2.25p/s · olmOCR 60.8% @ 1.78p/s · +NebulaWorld-1C v3 (2.30MB INT8, 5 scripts, 3.3–3.9ms/line) · 0 MiB VRAM",
+    "custom": true
+  },
+  {
+    "id": "build11c-v3-flashsota-1c-n100",
+    "version": "Build #11c (1C, n=100)",
+    "name": "Nebula Build #11c Large-Scale Verification (n=100/bench, 300 pages, Strict 1C/1T CPU)",
+    "params_m": 2.4,
+    "rec_mb": 2.72,
+    "suite_mb": 66.0,
+    "parsebench2": 54.17,
+    "omniparse": 66.76,
+    "olmocr": 56.6,
+    "throughput_ps": 3.31,
+    "device": "1C/1T CPU n=100 (300p): PB2 54.17% (7-dim 48.61%, 3.31p/s) · Omni 66.76% (layout 86.3%, tables 61.4%, 2.01p/s) · olmOCR 56.6%±3.1% (736 tests, 1.90p/s)",
     "custom": true
   },
   {
@@ -236,6 +250,20 @@
     "throughput_ps": 3.85,
     "device": "NEW ALL-TIME PB2 RECORD (66.51% @ 3.85p/s, 1.82GB)! TRIPLE-CROWN over Indra 1.2 & OCRia Nano! Omni 81.37% (tables 94.1%, derived 96.9%) · olmOCR 65.4% (arxiv_math 76.9%)",
     "custom": true
+  },
+  {
+    "id": "phase45-final-1c",
+    "version": "Phase-4.5 Final",
+    "name": "atomresearchxyz-admin/nebula-ocr (a30113f, Strict 1C/1T CPU)",
+    "params_m": 12.0,
+    "rec_mb": 5.5,
+    "suite_mb": 22.3,
+    "parsebench2": 43.17,
+    "omniparse": 51.32,
+    "olmocr": 41.0,
+    "throughput_ps": 2.29,
+    "device": "CPU 1C/1T",
+    "custom": false
   },
   {
     "id": "indra-1.2",

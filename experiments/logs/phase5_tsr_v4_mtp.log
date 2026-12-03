@@ -1,0 +1,155 @@
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:68: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[NebulaTSR-v4-MTP] Loaded cache: train=20995, val=671
+  [BASELINE SLANet+ (7.50 MB, 69.8 ms/tbl 1C)]
+    ExactGT-Clean : Sim=94.94% Exact=42.0% Row=98.0% BoxIoU=56.9% MAE=0.0170
+    ExactGT-Degrad: Sim=73.07% Exact=22.0% Row=72.0% BoxIoU=37.8% MAE=0.0255
+    SynthTblV1-Val: Sim=76.43% Exact=31.7% Row=53.3% BoxIoU=75.3%
+    RealDoc-Degrad: Sim=62.01% Exact=23.3% Row=41.7% BoxIoU=40.2%
+[NebulaTSR-v4-MTP] Trainable params=1.69M (~6.76 MB FP32, ~2.37 MB INT8) | device=cuda
+step     1/16000 | loss=10.6828 (ema=10.6828 ce0=3.7203 box=0.2463) | lr=5.60e-06 | 0.08 steps/s | 12.6s
+step   200/16000 | loss=3.1077 (ema=3.4236 ce0=0.7299 box=0.1004) | lr=5.63e-04 | 6.32 steps/s | 31.7s
+step   400/16000 | loss=2.2500 (ema=2.6264 ce0=0.5413 box=0.0653) | lr=1.12e-03 | 7.81 steps/s | 51.2s
+step   600/16000 | loss=2.0645 (ema=2.3693 ce0=0.5200 box=0.0563) | lr=1.40e-03 | 8.50 steps/s | 70.6s
+step   800/16000 | loss=1.9885 (ema=2.0319 ce0=0.5291 box=0.0461) | lr=1.40e-03 | 8.87 steps/s | 90.1s
+step  1000/16000 | loss=1.7645 (ema=1.8466 ce0=0.4032 box=0.0571) | lr=1.40e-03 | 9.12 steps/s | 109.6s
+step  1200/16000 | loss=1.3213 (ema=1.6510 ce0=0.3577 box=0.0331) | lr=1.39e-03 | 9.27 steps/s | 129.5s
+step  1400/16000 | loss=1.6157 (ema=1.6779 ce0=0.4335 box=0.0396) | lr=1.39e-03 | 9.38 steps/s | 149.2s
+step  1600/16000 | loss=1.2598 (ema=1.4761 ce0=0.3393 box=0.0317) | lr=1.38e-03 | 9.47 steps/s | 169.0s
+step  1800/16000 | loss=1.2444 (ema=1.4836 ce0=0.3297 box=0.0348) | lr=1.38e-03 | 9.53 steps/s | 188.9s
+step  2000/16000 | loss=1.1974 (ema=1.4193 ce0=0.3537 box=0.0242) | lr=1.37e-03 | 9.58 steps/s | 208.8s
+  [EVAL step=2000] composite=45.01% | MTP=3.61 tok/step
+    ExactGT-Clean : Sim=54.94% Exact=2.0% Row=6.0% BoxIoU=50.3% MAE=0.0962
+    ExactGT-Degrad: Sim=56.05% Exact=2.0% Row=12.0% BoxIoU=45.9% MAE=0.0968
+    SynthTblV1-Val: Sim=32.81% Exact=0.0% Row=3.3% BoxIoU=35.6%
+    RealDoc-Clean : Sim=31.08% Exact=3.3% Row=6.7% BoxIoU=34.0%
+    RealDoc-Degrad: Sim=26.87% Exact=3.3% Row=3.3% BoxIoU=32.1%
+/home/ubuntu/nebula-ocr/training/train_nebula_tsr_v4_mtp.py:1113: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(
+/home/ubuntu/nebula-ocr/training/train_nebula_tsr_v4_mtp.py:1127: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(
+  [EXPORT] FP32=6.90 MB (68.3 ms/tbl, 3.67 tok/step) | INT8=2.76 MB (65.7 ms/tbl, 3.67 tok/step) | BitExact K1==K4: 3/3
+step  2200/16000 | loss=1.5330 (ema=1.3406 ce0=0.3726 box=0.0488) | lr=1.36e-03 | 6.00 steps/s | 366.7s
+step  2400/16000 | loss=1.2233 (ema=1.3102 ce0=0.3465 box=0.0279) | lr=1.35e-03 | 6.21 steps/s | 386.2s
+step  2600/16000 | loss=1.1651 (ema=1.2851 ce0=0.3183 box=0.0295) | lr=1.34e-03 | 6.40 steps/s | 406.2s
+step  2800/16000 | loss=1.1230 (ema=1.2807 ce0=0.3188 box=0.0265) | lr=1.33e-03 | 6.57 steps/s | 426.2s
+step  3000/16000 | loss=1.5558 (ema=1.3329 ce0=0.3501 box=0.0565) | lr=1.31e-03 | 6.73 steps/s | 446.0s
+step  3200/16000 | loss=1.1766 (ema=1.2341 ce0=0.3415 box=0.0257) | lr=1.30e-03 | 6.87 steps/s | 466.0s
+step  3400/16000 | loss=1.2169 (ema=1.2828 ce0=0.3893 box=0.0169) | lr=1.28e-03 | 7.00 steps/s | 485.8s
+step  3600/16000 | loss=1.1284 (ema=1.2340 ce0=0.3275 box=0.0250) | lr=1.27e-03 | 7.12 steps/s | 505.8s
+step  3800/16000 | loss=1.0708 (ema=1.1428 ce0=0.2945 box=0.0295) | lr=1.25e-03 | 7.23 steps/s | 525.8s
+step  4000/16000 | loss=1.1110 (ema=1.1397 ce0=0.3362 box=0.0213) | lr=1.23e-03 | 7.33 steps/s | 546.0s
+  [EVAL step=4000] composite=69.34% | MTP=3.73 tok/step
+    ExactGT-Clean : Sim=92.31% Exact=30.0% Row=60.0% BoxIoU=56.1% MAE=0.0189
+    ExactGT-Degrad: Sim=86.28% Exact=26.0% Row=56.0% BoxIoU=53.5% MAE=0.0196
+    SynthTblV1-Val: Sim=48.52% Exact=8.3% Row=18.3% BoxIoU=40.7%
+    RealDoc-Clean : Sim=47.91% Exact=5.0% Row=18.3% BoxIoU=33.6%
+    RealDoc-Degrad: Sim=46.35% Exact=5.0% Row=20.0% BoxIoU=34.0%
+  [EXPORT] FP32=6.90 MB (29.9 ms/tbl, 3.69 tok/step) | INT8=2.76 MB (27.8 ms/tbl, 3.69 tok/step) | BitExact K1==K4: 3/3
+step  4200/16000 | loss=1.1429 (ema=1.1417 ce0=0.3007 box=0.0328) | lr=1.21e-03 | 6.43 steps/s | 653.0s
+step  4400/16000 | loss=1.2995 (ema=1.1659 ce0=0.3757 box=0.0291) | lr=1.19e-03 | 6.54 steps/s | 673.0s
+step  4600/16000 | loss=0.9548 (ema=1.0861 ce0=0.2768 box=0.0236) | lr=1.17e-03 | 6.64 steps/s | 692.9s
+step  4800/16000 | loss=0.9271 (ema=1.1093 ce0=0.2791 box=0.0220) | lr=1.15e-03 | 6.73 steps/s | 712.9s
+step  5000/16000 | loss=0.9741 (ema=1.0642 ce0=0.2896 box=0.0225) | lr=1.13e-03 | 6.82 steps/s | 732.6s
+step  5200/16000 | loss=0.8918 (ema=1.0426 ce0=0.2834 box=0.0170) | lr=1.11e-03 | 6.91 steps/s | 752.7s
+step  5400/16000 | loss=1.1756 (ema=1.0238 ce0=0.3299 box=0.0285) | lr=1.09e-03 | 6.99 steps/s | 772.8s
+step  5600/16000 | loss=1.2324 (ema=1.0769 ce0=0.3603 box=0.0270) | lr=1.06e-03 | 7.06 steps/s | 792.9s
+step  5800/16000 | loss=0.9064 (ema=1.0601 ce0=0.2812 box=0.0193) | lr=1.04e-03 | 7.13 steps/s | 812.9s
+step  6000/16000 | loss=1.0579 (ema=0.9953 ce0=0.3536 box=0.0149) | lr=1.01e-03 | 7.20 steps/s | 833.0s
+  [EVAL step=6000] composite=74.91% | MTP=3.73 tok/step
+    ExactGT-Clean : Sim=95.44% Exact=36.0% Row=82.0% BoxIoU=66.7% MAE=0.0104
+    ExactGT-Degrad: Sim=88.86% Exact=28.0% Row=70.0% BoxIoU=60.6% MAE=0.0144
+    SynthTblV1-Val: Sim=59.87% Exact=16.7% Row=23.3% BoxIoU=47.8%
+    RealDoc-Clean : Sim=52.67% Exact=8.3% Row=18.3% BoxIoU=38.2%
+    RealDoc-Degrad: Sim=47.93% Exact=6.7% Row=10.0% BoxIoU=38.1%
+  [EXPORT] FP32=6.90 MB (29.9 ms/tbl, 3.67 tok/step) | INT8=2.76 MB (28.0 ms/tbl, 3.65 tok/step) | BitExact K1==K4: 3/3
+step  6200/16000 | loss=0.9964 (ema=1.0189 ce0=0.3005 box=0.0220) | lr=9.87e-04 | 6.66 steps/s | 930.6s
+step  6400/16000 | loss=1.0640 (ema=0.9813 ce0=0.3010 box=0.0269) | lr=9.61e-04 | 6.73 steps/s | 950.3s
+step  6600/16000 | loss=0.7826 (ema=0.9836 ce0=0.2621 box=0.0146) | lr=9.34e-04 | 6.80 steps/s | 970.2s
+step  6800/16000 | loss=0.9534 (ema=0.9283 ce0=0.3109 box=0.0148) | lr=9.08e-04 | 6.87 steps/s | 990.0s
+step  7000/16000 | loss=1.2139 (ema=0.9733 ce0=0.3026 box=0.0407) | lr=8.81e-04 | 6.93 steps/s | 1009.8s
+step  7200/16000 | loss=0.8579 (ema=0.9514 ce0=0.2536 box=0.0207) | lr=8.53e-04 | 6.99 steps/s | 1030.1s
+step  7400/16000 | loss=0.7659 (ema=0.9342 ce0=0.2468 box=0.0176) | lr=8.26e-04 | 7.05 steps/s | 1050.1s
+step  7600/16000 | loss=0.8300 (ema=0.8843 ce0=0.2620 box=0.0164) | lr=7.98e-04 | 7.10 steps/s | 1069.9s
+step  7800/16000 | loss=1.1011 (ema=0.9023 ce0=0.3290 box=0.0189) | lr=7.70e-04 | 7.16 steps/s | 1089.8s
+step  8000/16000 | loss=0.7056 (ema=0.9002 ce0=0.2497 box=0.0117) | lr=7.42e-04 | 7.21 steps/s | 1109.8s
+  [EVAL step=8000] composite=79.73% | MTP=3.79 tok/step
+    ExactGT-Clean : Sim=96.08% Exact=46.0% Row=92.0% BoxIoU=71.3% MAE=0.0096
+    ExactGT-Degrad: Sim=93.99% Exact=40.0% Row=84.0% BoxIoU=65.7% MAE=0.0108
+    SynthTblV1-Val: Sim=68.72% Exact=13.3% Row=18.3% BoxIoU=50.8%
+    RealDoc-Clean : Sim=54.59% Exact=6.7% Row=18.3% BoxIoU=40.8%
+    RealDoc-Degrad: Sim=52.66% Exact=6.7% Row=23.3% BoxIoU=38.0%
+  [EXPORT] FP32=6.90 MB (29.9 ms/tbl, 3.74 tok/step) | INT8=2.76 MB (28.2 ms/tbl, 3.74 tok/step) | BitExact K1==K4: 3/3
+step  8200/16000 | loss=0.8925 (ema=0.8413 ce0=0.2612 box=0.0224) | lr=7.14e-04 | 6.85 steps/s | 1197.7s
+step  8400/16000 | loss=0.8631 (ema=0.9112 ce0=0.2661 box=0.0177) | lr=6.86e-04 | 6.90 steps/s | 1217.5s
+step  8600/16000 | loss=0.7725 (ema=0.8583 ce0=0.2563 box=0.0142) | lr=6.58e-04 | 6.95 steps/s | 1237.3s
+step  8800/16000 | loss=1.2012 (ema=0.9041 ce0=0.3153 box=0.0341) | lr=6.30e-04 | 7.00 steps/s | 1257.0s
+step  9000/16000 | loss=0.8373 (ema=0.8489 ce0=0.2841 box=0.0133) | lr=6.02e-04 | 7.05 steps/s | 1276.8s
+step  9200/16000 | loss=0.7984 (ema=0.8694 ce0=0.2755 box=0.0112) | lr=5.74e-04 | 7.10 steps/s | 1296.6s
+step  9400/16000 | loss=0.8106 (ema=0.8498 ce0=0.2552 box=0.0189) | lr=5.47e-04 | 7.14 steps/s | 1316.6s
+step  9600/16000 | loss=0.8826 (ema=0.8635 ce0=0.2913 box=0.0166) | lr=5.20e-04 | 7.18 steps/s | 1336.6s
+step  9800/16000 | loss=0.7783 (ema=0.8296 ce0=0.2689 box=0.0117) | lr=4.93e-04 | 7.23 steps/s | 1356.3s
+step 10000/16000 | loss=0.8703 (ema=0.7576 ce0=0.2795 box=0.0160) | lr=4.66e-04 | 7.27 steps/s | 1376.4s
+  [EVAL step=10000] composite=82.15% | MTP=3.78 tok/step
+    ExactGT-Clean : Sim=97.10% Exact=54.0% Row=96.0% BoxIoU=70.6% MAE=0.0118
+    ExactGT-Degrad: Sim=93.78% Exact=48.0% Row=84.0% BoxIoU=65.1% MAE=0.0134
+    SynthTblV1-Val: Sim=77.30% Exact=26.7% Row=36.7% BoxIoU=48.2%
+    RealDoc-Clean : Sim=53.30% Exact=5.0% Row=21.7% BoxIoU=39.0%
+    RealDoc-Degrad: Sim=53.59% Exact=6.7% Row=21.7% BoxIoU=37.7%
+  [EXPORT] FP32=6.90 MB (29.5 ms/tbl, 3.75 tok/step) | INT8=2.76 MB (27.7 ms/tbl, 3.75 tok/step) | BitExact K1==K4: 3/3
+step 10200/16000 | loss=0.8190 (ema=0.8174 ce0=0.2826 box=0.0132) | lr=4.40e-04 | 6.99 steps/s | 1459.3s
+step 10400/16000 | loss=0.7957 (ema=0.8239 ce0=0.2842 box=0.0095) | lr=4.14e-04 | 7.03 steps/s | 1479.0s
+step 10600/16000 | loss=0.7427 (ema=0.8086 ce0=0.2660 box=0.0082) | lr=3.89e-04 | 7.07 steps/s | 1499.2s
+step 10800/16000 | loss=0.7132 (ema=0.7864 ce0=0.2660 box=0.0063) | lr=3.65e-04 | 7.11 steps/s | 1519.2s
+step 11000/16000 | loss=0.7955 (ema=0.7525 ce0=0.2725 box=0.0123) | lr=3.40e-04 | 7.15 steps/s | 1539.1s
+step 11200/16000 | loss=0.6835 (ema=0.7508 ce0=0.2403 box=0.0111) | lr=3.17e-04 | 7.18 steps/s | 1558.9s
+step 11400/16000 | loss=0.7693 (ema=0.7776 ce0=0.2597 box=0.0132) | lr=2.94e-04 | 7.22 steps/s | 1578.7s
+step 11600/16000 | loss=0.8353 (ema=0.7819 ce0=0.2816 box=0.0141) | lr=2.72e-04 | 7.26 steps/s | 1598.7s
+step 11800/16000 | loss=0.6139 (ema=0.7882 ce0=0.2256 box=0.0090) | lr=2.50e-04 | 7.29 steps/s | 1618.7s
+step 12000/16000 | loss=0.9883 (ema=0.7364 ce0=0.3282 box=0.0122) | lr=2.30e-04 | 7.32 steps/s | 1638.6s
+  [EVAL step=12000] composite=85.00% | MTP=3.77 tok/step
+    ExactGT-Clean : Sim=97.65% Exact=60.0% Row=98.0% BoxIoU=74.6% MAE=0.0108
+    ExactGT-Degrad: Sim=94.99% Exact=48.0% Row=88.0% BoxIoU=69.1% MAE=0.0089
+    SynthTblV1-Val: Sim=83.85% Exact=30.0% Row=48.3% BoxIoU=49.6%
+    RealDoc-Clean : Sim=59.37% Exact=11.7% Row=36.7% BoxIoU=38.9%
+    RealDoc-Degrad: Sim=56.07% Exact=6.7% Row=26.7% BoxIoU=38.9%
+  [EXPORT] FP32=6.90 MB (29.8 ms/tbl, 3.74 tok/step) | INT8=2.76 MB (27.6 ms/tbl, 3.74 tok/step) | BitExact K1==K4: 3/3
+step 12200/16000 | loss=0.7801 (ema=0.7701 ce0=0.2535 box=0.0155) | lr=2.10e-04 | 7.10 steps/s | 1717.5s
+step 12400/16000 | loss=0.6992 (ema=0.7446 ce0=0.2549 box=0.0093) | lr=1.90e-04 | 7.14 steps/s | 1737.3s
+step 12600/16000 | loss=0.8512 (ema=0.7404 ce0=0.2526 box=0.0224) | lr=1.72e-04 | 7.17 steps/s | 1757.1s
+step 12800/16000 | loss=0.7087 (ema=0.7269 ce0=0.2471 box=0.0099) | lr=1.55e-04 | 7.20 steps/s | 1777.1s
+step 13000/16000 | loss=0.8064 (ema=0.7473 ce0=0.2817 box=0.0103) | lr=1.38e-04 | 7.23 steps/s | 1797.0s
+step 13200/16000 | loss=0.7384 (ema=0.7314 ce0=0.2548 box=0.0117) | lr=1.23e-04 | 7.26 steps/s | 1817.1s
+step 13400/16000 | loss=0.6551 (ema=0.7338 ce0=0.2184 box=0.0146) | lr=1.08e-04 | 7.29 steps/s | 1837.0s
+step 13600/16000 | loss=0.7035 (ema=0.7223 ce0=0.2551 box=0.0093) | lr=9.44e-05 | 7.32 steps/s | 1857.1s
+step 13800/16000 | loss=1.0630 (ema=0.7550 ce0=0.3101 box=0.0241) | lr=8.18e-05 | 7.35 steps/s | 1877.0s
+step 14000/16000 | loss=0.8362 (ema=0.7294 ce0=0.2868 box=0.0122) | lr=7.02e-05 | 7.38 steps/s | 1896.9s
+  [EVAL step=14000] composite=86.17% | MTP=3.79 tok/step
+    ExactGT-Clean : Sim=97.92% Exact=64.0% Row=100.0% BoxIoU=76.5% MAE=0.0104
+    ExactGT-Degrad: Sim=95.24% Exact=52.0% Row=90.0% BoxIoU=70.6% MAE=0.0086
+    SynthTblV1-Val: Sim=85.69% Exact=35.0% Row=53.3% BoxIoU=48.3%
+    RealDoc-Clean : Sim=61.84% Exact=15.0% Row=43.3% BoxIoU=41.1%
+    RealDoc-Degrad: Sim=58.68% Exact=8.3% Row=33.3% BoxIoU=40.7%
+  [EXPORT] FP32=6.90 MB (30.3 ms/tbl, 3.74 tok/step) | INT8=2.76 MB (27.8 ms/tbl, 3.74 tok/step) | BitExact K1==K4: 3/3
+step 14200/16000 | loss=0.6825 (ema=0.7195 ce0=0.2417 box=0.0096) | lr=5.96e-05 | 7.20 steps/s | 1971.6s
+step 14400/16000 | loss=0.5653 (ema=0.7226 ce0=0.2200 box=0.0064) | lr=5.01e-05 | 7.23 steps/s | 1991.2s
+step 14600/16000 | loss=0.6141 (ema=0.7389 ce0=0.2424 box=0.0050) | lr=4.17e-05 | 7.26 steps/s | 2011.0s
+step 14800/16000 | loss=0.5432 (ema=0.6912 ce0=0.2158 box=0.0056) | lr=3.44e-05 | 7.29 steps/s | 2031.0s
+step 15000/16000 | loss=0.9752 (ema=0.7165 ce0=0.3031 box=0.0198) | lr=2.82e-05 | 7.31 steps/s | 2051.0s
+step 15200/16000 | loss=0.8239 (ema=0.7132 ce0=0.2627 box=0.0159) | lr=2.31e-05 | 7.34 steps/s | 2070.8s
+step 15400/16000 | loss=0.6675 (ema=0.6945 ce0=0.2464 box=0.0077) | lr=1.91e-05 | 7.37 steps/s | 2090.9s
+step 15600/16000 | loss=0.7664 (ema=0.7174 ce0=0.2739 box=0.0093) | lr=1.63e-05 | 7.39 steps/s | 2111.2s
+step 15800/16000 | loss=0.7546 (ema=0.7375 ce0=0.2641 box=0.0098) | lr=1.46e-05 | 7.41 steps/s | 2131.2s
+step 16000/16000 | loss=0.5583 (ema=0.7197 ce0=0.2124 box=0.0081) | lr=1.40e-05 | 7.44 steps/s | 2151.0s
+  [EVAL step=16000] composite=86.19% | MTP=3.80 tok/step
+    ExactGT-Clean : Sim=97.75% Exact=62.0% Row=100.0% BoxIoU=76.7% MAE=0.0103
+    ExactGT-Degrad: Sim=95.36% Exact=52.0% Row=92.0% BoxIoU=70.4% MAE=0.0090
+    SynthTblV1-Val: Sim=85.19% Exact=30.0% Row=45.0% BoxIoU=49.2%
+    RealDoc-Clean : Sim=61.75% Exact=16.7% Row=41.7% BoxIoU=40.9%
+    RealDoc-Degrad: Sim=59.64% Exact=13.3% Row=38.3% BoxIoU=40.3%
+  [EXPORT] FP32=6.90 MB (29.7 ms/tbl, 3.75 tok/step) | INT8=2.76 MB (28.0 ms/tbl, 3.76 tok/step) | BitExact K1==K4: 3/3
+[NebulaTSR-v4-MTP] Verifying final INT8 ONNX accuracy on ExactGT-Clean & ExactGT-Degrad...
+  [INT8 1C/1T ExactGT-Clean ] Sim=97.87% Exact=62.0% Row=100.0% BoxIoU=76.6% MAE=0.0076 | 49.5 ms/tbl (3.80 tok/step)
+  [INT8 1C/1T ExactGT-Degrad] Sim=95.24% Exact=52.0% Row=90.0% BoxIoU=70.4% MAE=0.0088 | 59.8 ms/tbl (3.80 tok/step)
+  [INT8 1C/1T SynthTblV1-Val] Sim=85.30% Exact=30.0% Row=46.7% BoxIoU=49.6% MAE=0.0182 | 46.3 ms/tbl (3.76 tok/step)
+[NebulaTSR-v4-MTP] DONE in 2214.9s | best_composite=86.19% | out=/home/ubuntu/nebula-ocr/models/nebula-tsr-v4-mtp

@@ -1,0 +1,279 @@
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:68: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[chartmath] Loaded im2latex-100k (CC0-1.0): train=52268, val=5770
+[chartmath] Loaded latex-ocr-styled (CC-BY-4.0) train: +80000
+[chartmath] Loaded latex-ocr-styled (CC-BY-4.0) validation: +1500
+[chartmath] Loaded ChartX (Apache-2.0, drop_prose=False): train=4217, val=300
+[NebulaMath-v2.2-LoopedKV] params=3.70M (~14.82 MB FP32) | 2x2 loops | vocab=768 | device=cuda
+step=    1/22000 loss=149.3377 lr=7.33e-06 elapsed=11.6s
+step=  100/22000 loss=9.6774 lr=3.70e-04 elapsed=35.1s
+step=  200/22000 loss=7.1200 lr=7.37e-04 elapsed=58.8s
+step=  300/22000 loss=6.1165 lr=1.10e-03 elapsed=82.6s
+step=  400/22000 loss=6.4530 lr=1.47e-03 elapsed=106.6s
+step=  500/22000 loss=6.2561 lr=1.84e-03 elapsed=130.4s
+step=  600/22000 loss=5.7112 lr=2.20e-03 elapsed=154.4s
+step=  700/22000 loss=5.3882 lr=2.20e-03 elapsed=178.5s
+step=  800/22000 loss=5.3518 lr=2.20e-03 elapsed=202.5s
+step=  900/22000 loss=4.6195 lr=2.20e-03 elapsed=226.7s
+step= 1000/22000 loss=4.8864 lr=2.20e-03 elapsed=250.7s
+[VAL step=1000] CER=96.34% | Exact=0.00%
+/home/ubuntu/nebula-ocr/training/train_nebula_math_v2_2_loopedkv.py:208: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(m.encoder, (dummy_img,), str(enc_raw), input_names=["image"], output_names=["memory"], opset_version=17, do_constant_folding=True, dynamo=False)
+/home/ubuntu/nebula-ocr/training/train_nebula_math_v2_2_loopedkv.py:216: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(m.decoder, (dummy_ids, mem), str(dec_raw), input_names=["token_ids", "memory"], output_names=["mtp_logits"], dynamic_axes={"token_ids": {1: "seq_len"}, "mtp_logits": {1: "seq_len"}}, opset_version=17, do_constant_folding=True, dynamo=False)
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] enc=3.95 MB | dec_fp32=11.75 MB | dec_int8=9.36 MB
+step= 1100/22000 loss=4.8854 lr=2.20e-03 elapsed=305.9s
+step= 1200/22000 loss=4.6532 lr=2.20e-03 elapsed=329.8s
+step= 1300/22000 loss=4.3765 lr=2.19e-03 elapsed=354.0s
+step= 1400/22000 loss=4.3220 lr=2.19e-03 elapsed=378.2s
+step= 1500/22000 loss=4.4640 lr=2.19e-03 elapsed=402.1s
+step= 1600/22000 loss=4.0007 lr=2.19e-03 elapsed=426.2s
+step= 1700/22000 loss=4.0479 lr=2.19e-03 elapsed=450.3s
+step= 1800/22000 loss=4.0087 lr=2.18e-03 elapsed=474.5s
+step= 1900/22000 loss=3.5570 lr=2.18e-03 elapsed=498.5s
+step= 2000/22000 loss=3.8542 lr=2.18e-03 elapsed=522.6s
+[VAL step=2000] CER=88.53% | Exact=0.00%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] enc=3.95 MB | dec_fp32=11.75 MB | dec_int8=9.36 MB
+step= 2100/22000 loss=4.0094 lr=2.17e-03 elapsed=555.6s
+step= 2200/22000 loss=3.4884 lr=2.17e-03 elapsed=579.6s
+step= 2300/22000 loss=3.2738 lr=2.17e-03 elapsed=603.6s
+step= 2400/22000 loss=2.9952 lr=2.16e-03 elapsed=627.7s
+step= 2500/22000 loss=2.9092 lr=2.16e-03 elapsed=651.9s
+step= 2600/22000 loss=2.8293 lr=2.15e-03 elapsed=676.0s
+step= 2700/22000 loss=2.3995 lr=2.15e-03 elapsed=700.2s
+step= 2800/22000 loss=2.6973 lr=2.14e-03 elapsed=724.3s
+step= 2900/22000 loss=2.4959 lr=2.14e-03 elapsed=748.5s
+step= 3000/22000 loss=2.3111 lr=2.13e-03 elapsed=772.5s
+[VAL step=3000] CER=94.09% | Exact=0.00%
+step= 3100/22000 loss=2.0721 lr=2.13e-03 elapsed=824.3s
+step= 3200/22000 loss=1.9411 lr=2.12e-03 elapsed=848.6s
+step= 3300/22000 loss=2.1122 lr=2.12e-03 elapsed=872.7s
+step= 3400/22000 loss=1.8640 lr=2.11e-03 elapsed=896.8s
+step= 3500/22000 loss=1.7582 lr=2.10e-03 elapsed=920.9s
+step= 3600/22000 loss=1.7323 lr=2.10e-03 elapsed=944.9s
+step= 3700/22000 loss=1.7191 lr=2.09e-03 elapsed=969.0s
+step= 3800/22000 loss=1.5348 lr=2.08e-03 elapsed=993.0s
+step= 3900/22000 loss=1.5281 lr=2.07e-03 elapsed=1017.2s
+step= 4000/22000 loss=1.5187 lr=2.07e-03 elapsed=1041.4s
+[VAL step=4000] CER=64.72% | Exact=0.00%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] enc=3.95 MB | dec_fp32=11.75 MB | dec_int8=9.36 MB
+step= 4100/22000 loss=1.3744 lr=2.06e-03 elapsed=1094.2s
+step= 4200/22000 loss=1.3617 lr=2.05e-03 elapsed=1118.3s
+step= 4300/22000 loss=1.2553 lr=2.04e-03 elapsed=1142.6s
+step= 4400/22000 loss=1.3241 lr=2.03e-03 elapsed=1166.8s
+step= 4500/22000 loss=1.1671 lr=2.03e-03 elapsed=1190.9s
+step= 4600/22000 loss=1.0888 lr=2.02e-03 elapsed=1215.2s
+step= 4700/22000 loss=1.2411 lr=2.01e-03 elapsed=1239.2s
+step= 4800/22000 loss=1.1085 lr=2.00e-03 elapsed=1263.0s
+step= 4900/22000 loss=1.2374 lr=1.99e-03 elapsed=1286.9s
+step= 5000/22000 loss=1.0506 lr=1.98e-03 elapsed=1310.7s
+[VAL step=5000] CER=54.71% | Exact=0.00%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] enc=3.95 MB | dec_fp32=11.75 MB | dec_int8=9.36 MB
+step= 5100/22000 loss=1.2847 lr=1.97e-03 elapsed=1364.0s
+step= 5200/22000 loss=1.1090 lr=1.96e-03 elapsed=1388.0s
+step= 5300/22000 loss=1.2682 lr=1.95e-03 elapsed=1412.3s
+step= 5400/22000 loss=0.9529 lr=1.94e-03 elapsed=1436.5s
+step= 5500/22000 loss=1.0987 lr=1.93e-03 elapsed=1460.6s
+step= 5600/22000 loss=0.9684 lr=1.92e-03 elapsed=1484.8s
+step= 5700/22000 loss=0.9302 lr=1.91e-03 elapsed=1509.0s
+step= 5800/22000 loss=0.8702 lr=1.90e-03 elapsed=1533.3s
+step= 5900/22000 loss=0.8133 lr=1.89e-03 elapsed=1557.4s
+step= 6000/22000 loss=0.8863 lr=1.88e-03 elapsed=1581.5s
+[VAL step=6000] CER=57.90% | Exact=0.00%
+step= 6100/22000 loss=0.8287 lr=1.86e-03 elapsed=1635.8s
+step= 6200/22000 loss=1.0293 lr=1.85e-03 elapsed=1659.9s
+step= 6300/22000 loss=0.9374 lr=1.84e-03 elapsed=1684.1s
+step= 6400/22000 loss=0.9693 lr=1.83e-03 elapsed=1708.0s
+step= 6500/22000 loss=0.8673 lr=1.82e-03 elapsed=1731.9s
+step= 6600/22000 loss=0.9287 lr=1.80e-03 elapsed=1755.8s
+step= 6700/22000 loss=0.8772 lr=1.79e-03 elapsed=1779.8s
+step= 6800/22000 loss=0.7889 lr=1.78e-03 elapsed=1803.9s
+step= 6900/22000 loss=0.7500 lr=1.77e-03 elapsed=1828.2s
+step= 7000/22000 loss=0.7233 lr=1.75e-03 elapsed=1852.6s
+[VAL step=7000] CER=50.41% | Exact=0.00%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] enc=3.95 MB | dec_fp32=11.75 MB | dec_int8=9.36 MB
+step= 7100/22000 loss=0.6481 lr=1.74e-03 elapsed=1907.2s
+step= 7200/22000 loss=0.8079 lr=1.73e-03 elapsed=1931.3s
+step= 7300/22000 loss=0.6598 lr=1.71e-03 elapsed=1955.5s
+step= 7400/22000 loss=0.7936 lr=1.70e-03 elapsed=1979.7s
+step= 7500/22000 loss=0.7302 lr=1.69e-03 elapsed=2003.8s
+step= 7600/22000 loss=0.5967 lr=1.67e-03 elapsed=2028.0s
+step= 7700/22000 loss=0.6642 lr=1.66e-03 elapsed=2052.2s
+step= 7800/22000 loss=0.6249 lr=1.65e-03 elapsed=2076.3s
+step= 7900/22000 loss=0.7848 lr=1.63e-03 elapsed=2100.4s
+step= 8000/22000 loss=0.7220 lr=1.62e-03 elapsed=2124.6s
+[VAL step=8000] CER=43.49% | Exact=0.78%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] enc=3.95 MB | dec_fp32=11.75 MB | dec_int8=9.36 MB
+step= 8100/22000 loss=0.7177 lr=1.60e-03 elapsed=2177.2s
+step= 8200/22000 loss=0.5817 lr=1.59e-03 elapsed=2201.2s
+step= 8300/22000 loss=0.6567 lr=1.58e-03 elapsed=2225.6s
+step= 8400/22000 loss=0.6186 lr=1.56e-03 elapsed=2249.7s
+step= 8500/22000 loss=0.6676 lr=1.55e-03 elapsed=2273.9s
+step= 8600/22000 loss=0.6161 lr=1.53e-03 elapsed=2298.1s
+step= 8700/22000 loss=0.5440 lr=1.52e-03 elapsed=2322.2s
+step= 8800/22000 loss=0.6371 lr=1.50e-03 elapsed=2346.5s
+step= 8900/22000 loss=0.7065 lr=1.49e-03 elapsed=2370.5s
+step= 9000/22000 loss=0.5106 lr=1.47e-03 elapsed=2394.7s
+[VAL step=9000] CER=102.08% | Exact=0.00%
+step= 9100/22000 loss=0.5991 lr=1.46e-03 elapsed=2447.3s
+step= 9200/22000 loss=0.8035 lr=1.44e-03 elapsed=2471.6s
+step= 9300/22000 loss=0.6857 lr=1.43e-03 elapsed=2495.6s
+step= 9400/22000 loss=0.5420 lr=1.41e-03 elapsed=2519.6s
+step= 9500/22000 loss=0.5846 lr=1.40e-03 elapsed=2543.7s
+step= 9600/22000 loss=0.5855 lr=1.38e-03 elapsed=2567.8s
+step= 9700/22000 loss=0.6750 lr=1.36e-03 elapsed=2591.8s
+step= 9800/22000 loss=0.5232 lr=1.35e-03 elapsed=2615.9s
+step= 9900/22000 loss=0.4738 lr=1.33e-03 elapsed=2640.0s
+step=10000/22000 loss=0.6111 lr=1.32e-03 elapsed=2664.4s
+[VAL step=10000] CER=58.10% | Exact=0.00%
+step=10100/22000 loss=0.4991 lr=1.30e-03 elapsed=2717.6s
+step=10200/22000 loss=0.3977 lr=1.29e-03 elapsed=2741.8s
+step=10300/22000 loss=0.4568 lr=1.27e-03 elapsed=2766.0s
+step=10400/22000 loss=0.4528 lr=1.25e-03 elapsed=2790.1s
+step=10500/22000 loss=0.6119 lr=1.24e-03 elapsed=2814.4s
+step=10600/22000 loss=0.5643 lr=1.22e-03 elapsed=2838.6s
+step=10700/22000 loss=0.5148 lr=1.21e-03 elapsed=2862.9s
+step=10800/22000 loss=0.5896 lr=1.19e-03 elapsed=2886.7s
+step=10900/22000 loss=0.5112 lr=1.17e-03 elapsed=2910.9s
+step=11000/22000 loss=0.5086 lr=1.16e-03 elapsed=2934.9s
+[VAL step=11000] CER=64.70% | Exact=0.78%
+step=11100/22000 loss=0.6345 lr=1.14e-03 elapsed=2987.6s
+step=11200/22000 loss=0.4896 lr=1.13e-03 elapsed=3011.6s
+step=11300/22000 loss=0.3809 lr=1.11e-03 elapsed=3035.8s
+step=11400/22000 loss=0.4428 lr=1.10e-03 elapsed=3060.0s
+step=11500/22000 loss=0.5333 lr=1.08e-03 elapsed=3084.2s
+step=11600/22000 loss=0.4904 lr=1.06e-03 elapsed=3108.2s
+step=11700/22000 loss=0.4859 lr=1.05e-03 elapsed=3132.2s
+step=11800/22000 loss=0.4860 lr=1.03e-03 elapsed=3156.3s
+step=11900/22000 loss=0.4049 lr=1.02e-03 elapsed=3180.6s
+step=12000/22000 loss=0.5942 lr=9.99e-04 elapsed=3204.9s
+[VAL step=12000] CER=22.70% | Exact=11.72%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] enc=3.95 MB | dec_fp32=11.75 MB | dec_int8=9.36 MB
+step=12100/22000 loss=0.5205 lr=9.83e-04 elapsed=3254.2s
+step=12200/22000 loss=0.4325 lr=9.68e-04 elapsed=3278.3s
+step=12300/22000 loss=0.5393 lr=9.52e-04 elapsed=3302.6s
+step=12400/22000 loss=0.4286 lr=9.36e-04 elapsed=3326.7s
+step=12500/22000 loss=0.4450 lr=9.20e-04 elapsed=3350.9s
+step=12600/22000 loss=0.4567 lr=9.04e-04 elapsed=3375.1s
+step=12700/22000 loss=0.4291 lr=8.89e-04 elapsed=3399.2s
+step=12800/22000 loss=0.4992 lr=8.73e-04 elapsed=3423.3s
+step=12900/22000 loss=0.4258 lr=8.58e-04 elapsed=3447.4s
+step=13000/22000 loss=0.4110 lr=8.42e-04 elapsed=3471.7s
+[VAL step=13000] CER=15.90% | Exact=25.00%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] enc=3.95 MB | dec_fp32=11.75 MB | dec_int8=9.36 MB
+step=13100/22000 loss=0.3743 lr=8.27e-04 elapsed=3520.5s
+step=13200/22000 loss=0.3573 lr=8.11e-04 elapsed=3544.5s
+step=13300/22000 loss=0.3120 lr=7.96e-04 elapsed=3568.7s
+step=13400/22000 loss=0.5319 lr=7.81e-04 elapsed=3592.8s
+step=13500/22000 loss=0.4470 lr=7.65e-04 elapsed=3617.1s
+step=13600/22000 loss=0.3557 lr=7.50e-04 elapsed=3641.2s
+step=13700/22000 loss=0.3481 lr=7.35e-04 elapsed=3665.4s
+step=13800/22000 loss=0.3191 lr=7.20e-04 elapsed=3689.5s
+step=13900/22000 loss=0.2982 lr=7.05e-04 elapsed=3713.6s
+step=14000/22000 loss=0.3867 lr=6.91e-04 elapsed=3737.8s
+[VAL step=14000] CER=18.12% | Exact=23.44%
+step=14100/22000 loss=0.4314 lr=6.76e-04 elapsed=3786.1s
+step=14200/22000 loss=0.2787 lr=6.61e-04 elapsed=3810.0s
+step=14300/22000 loss=0.3546 lr=6.47e-04 elapsed=3834.1s
+step=14400/22000 loss=0.2906 lr=6.32e-04 elapsed=3858.1s
+step=14500/22000 loss=0.3571 lr=6.18e-04 elapsed=3882.2s
+step=14600/22000 loss=0.4502 lr=6.04e-04 elapsed=3906.4s
+step=14700/22000 loss=0.3863 lr=5.90e-04 elapsed=3930.4s
+step=14800/22000 loss=0.3955 lr=5.76e-04 elapsed=3954.7s
+step=14900/22000 loss=0.4903 lr=5.62e-04 elapsed=3978.8s
+step=15000/22000 loss=0.3206 lr=5.48e-04 elapsed=4003.1s
+[VAL step=15000] CER=15.54% | Exact=25.78%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] enc=3.95 MB | dec_fp32=11.75 MB | dec_int8=9.36 MB
+step=15100/22000 loss=0.4367 lr=5.35e-04 elapsed=4051.7s
+step=15200/22000 loss=0.3534 lr=5.21e-04 elapsed=4075.5s
+step=15300/22000 loss=0.2952 lr=5.08e-04 elapsed=4099.6s
+step=15400/22000 loss=0.3172 lr=4.94e-04 elapsed=4123.8s
+step=15500/22000 loss=0.3585 lr=4.81e-04 elapsed=4147.7s
+step=15600/22000 loss=0.4664 lr=4.68e-04 elapsed=4172.0s
+step=15700/22000 loss=0.4071 lr=4.55e-04 elapsed=4196.4s
+step=15800/22000 loss=0.3437 lr=4.43e-04 elapsed=4220.8s
+step=15900/22000 loss=0.3886 lr=4.30e-04 elapsed=4244.8s
+step=16000/22000 loss=0.3256 lr=4.18e-04 elapsed=4268.9s
+[VAL step=16000] CER=17.09% | Exact=20.31%
+step=16100/22000 loss=0.2823 lr=4.06e-04 elapsed=4317.8s
+step=16200/22000 loss=0.3430 lr=3.93e-04 elapsed=4341.9s
+step=16300/22000 loss=0.3386 lr=3.82e-04 elapsed=4366.2s
+step=16400/22000 loss=0.3603 lr=3.70e-04 elapsed=4390.4s
+step=16500/22000 loss=0.3288 lr=3.58e-04 elapsed=4414.7s
+step=16600/22000 loss=0.3129 lr=3.47e-04 elapsed=4438.7s
+step=16700/22000 loss=0.2182 lr=3.35e-04 elapsed=4462.7s
+step=16800/22000 loss=0.3366 lr=3.24e-04 elapsed=4486.8s
+step=16900/22000 loss=0.3262 lr=3.13e-04 elapsed=4511.0s
+step=17000/22000 loss=0.3472 lr=3.02e-04 elapsed=4535.2s
+[VAL step=17000] CER=14.82% | Exact=29.69%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] enc=3.95 MB | dec_fp32=11.75 MB | dec_int8=9.36 MB
+step=17100/22000 loss=0.2812 lr=2.92e-04 elapsed=4584.0s
+step=17200/22000 loss=0.2651 lr=2.81e-04 elapsed=4608.2s
+step=17300/22000 loss=0.4415 lr=2.71e-04 elapsed=4632.4s
+step=17400/22000 loss=0.3179 lr=2.61e-04 elapsed=4656.6s
+step=17500/22000 loss=0.2424 lr=2.51e-04 elapsed=4680.9s
+step=17600/22000 loss=0.3175 lr=2.41e-04 elapsed=4705.0s
+step=17700/22000 loss=0.3506 lr=2.32e-04 elapsed=4729.4s
+step=17800/22000 loss=0.4107 lr=2.23e-04 elapsed=4753.5s
+step=17900/22000 loss=0.3351 lr=2.13e-04 elapsed=4777.6s
+step=18000/22000 loss=0.3109 lr=2.04e-04 elapsed=4801.8s
+[VAL step=18000] CER=14.63% | Exact=25.00%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] enc=3.95 MB | dec_fp32=11.75 MB | dec_int8=9.36 MB
+step=18100/22000 loss=0.3184 lr=1.96e-04 elapsed=4850.2s
+step=18200/22000 loss=0.3288 lr=1.87e-04 elapsed=4874.3s
+step=18300/22000 loss=0.2447 lr=1.79e-04 elapsed=4898.2s
+step=18400/22000 loss=0.3027 lr=1.71e-04 elapsed=4922.4s
+step=18500/22000 loss=0.2976 lr=1.63e-04 elapsed=4946.6s
+step=18600/22000 loss=0.3162 lr=1.55e-04 elapsed=4970.6s
+step=18700/22000 loss=0.2793 lr=1.47e-04 elapsed=4995.0s
+step=18800/22000 loss=0.2546 lr=1.40e-04 elapsed=5019.2s
+step=18900/22000 loss=0.3702 lr=1.33e-04 elapsed=5043.3s
+step=19000/22000 loss=0.2380 lr=1.26e-04 elapsed=5067.6s
+[VAL step=19000] CER=14.28% | Exact=28.91%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] enc=3.95 MB | dec_fp32=11.75 MB | dec_int8=9.36 MB
+step=19100/22000 loss=0.2727 lr=1.19e-04 elapsed=5116.4s
+step=19200/22000 loss=0.2659 lr=1.13e-04 elapsed=5140.5s
+step=19300/22000 loss=0.2459 lr=1.06e-04 elapsed=5164.6s
+step=19400/22000 loss=0.3437 lr=1.00e-04 elapsed=5188.9s
+step=19500/22000 loss=0.3825 lr=9.45e-05 elapsed=5213.0s
+step=19600/22000 loss=0.2647 lr=8.89e-05 elapsed=5237.4s
+step=19700/22000 loss=0.2630 lr=8.35e-05 elapsed=5261.3s
+step=19800/22000 loss=0.2870 lr=7.83e-05 elapsed=5285.6s
+step=19900/22000 loss=0.2389 lr=7.33e-05 elapsed=5309.8s
+step=20000/22000 loss=0.2452 lr=6.86e-05 elapsed=5333.9s
+[VAL step=20000] CER=14.47% | Exact=28.12%
+step=20100/22000 loss=0.2933 lr=6.41e-05 elapsed=5382.1s
+step=20200/22000 loss=0.3032 lr=5.98e-05 elapsed=5406.2s
+step=20300/22000 loss=0.2936 lr=5.57e-05 elapsed=5430.3s
+step=20400/22000 loss=0.2753 lr=5.19e-05 elapsed=5454.5s
+step=20500/22000 loss=0.4054 lr=4.83e-05 elapsed=5478.6s
+step=20600/22000 loss=0.2597 lr=4.49e-05 elapsed=5502.8s
+step=20700/22000 loss=0.3388 lr=4.18e-05 elapsed=5526.9s
+step=20800/22000 loss=0.2292 lr=3.89e-05 elapsed=5551.3s
+step=20900/22000 loss=0.3717 lr=3.62e-05 elapsed=5575.4s
+step=21000/22000 loss=0.2236 lr=3.37e-05 elapsed=5599.6s
+[VAL step=21000] CER=14.58% | Exact=25.78%
+step=21100/22000 loss=0.2862 lr=3.15e-05 elapsed=5647.8s
+step=21200/22000 loss=0.2516 lr=2.95e-05 elapsed=5672.0s
+step=21300/22000 loss=0.2618 lr=2.77e-05 elapsed=5696.2s
+step=21400/22000 loss=0.2565 lr=2.62e-05 elapsed=5720.4s
+step=21500/22000 loss=0.2092 lr=2.49e-05 elapsed=5744.5s
+step=21600/22000 loss=0.2477 lr=2.39e-05 elapsed=5768.4s
+step=21700/22000 loss=0.2253 lr=2.31e-05 elapsed=5792.5s
+step=21800/22000 loss=0.2167 lr=2.25e-05 elapsed=5816.7s
+step=21900/22000 loss=0.2243 lr=2.21e-05 elapsed=5841.0s
+step=22000/22000 loss=0.3337 lr=2.20e-05 elapsed=5865.1s
+[VAL step=22000] CER=14.42% | Exact=28.91%
+[DONE] NebulaMath-v2.2-LoopedKV best_cer=14.28%

@@ -44,9 +44,13 @@ models/nebula-nano-v4-rust-111k/
 models/nebula-chartmath-v2/
 models/nebula-chart-v2.3/
 models/nebula-ocr-v0/backup_v1_1/
+models/nebula-ocr-v0/backup_v1_5/
+models/_stage_v16/
+benchmarks/_shadow_liteparse/
 
 # Logs & temporary scratch files
 experiments/results/
+experiments/logs/dashboard.log
 *.tmp
 *.bak
 .DS_Store

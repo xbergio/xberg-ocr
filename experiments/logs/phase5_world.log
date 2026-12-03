@@ -1,0 +1,440 @@
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:68: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[NebulaWorld-1C] script=Latn: train=7800, val=200
+[NebulaWorld-1C] script=Hans: train=7800, val=200
+[NebulaWorld-1C] script=Deva: train=7800, val=200
+[NebulaWorld-1C] script=Arab: train=7800, val=200
+[NebulaWorld-1C] script=Jpan: train=7800, val=200
+[NebulaWorld-1C] total train=39000 | val=1000 | vocab=3501
+[NebulaWorld-1C] params=1.10M (~4.39 MB FP32) | loops=3 | device=cuda
+step=    1/12000 loss=35.8979 lr=1.25e-05 elapsed=4.8s
+step=  100/12000 loss=5.7540 lr=6.31e-04 elapsed=8.5s
+step=  200/12000 loss=5.3453 lr=1.26e-03 elapsed=12.4s
+step=  300/12000 loss=5.1196 lr=1.88e-03 elapsed=16.2s
+step=  400/12000 loss=4.5026 lr=2.50e-03 elapsed=20.4s
+step=  500/12000 loss=3.6345 lr=2.50e-03 elapsed=24.2s
+step=  600/12000 loss=3.2246 lr=2.50e-03 elapsed=28.1s
+step=  700/12000 loss=2.6891 lr=2.50e-03 elapsed=32.4s
+step=  800/12000 loss=2.6291 lr=2.49e-03 elapsed=36.2s
+step=  900/12000 loss=2.4197 lr=2.49e-03 elapsed=40.1s
+step= 1000/12000 loss=2.1065 lr=2.48e-03 elapsed=44.4s
+[VAL step=1000] CER=99.95% | Exact=0.00% | Latn:99.9% | Hans:100.0% | Deva:99.9% | Arab:100.0% | Jpan:100.0%
+/home/ubuntu/nebula-ocr/training/train_nebula_world_1c.py:306: UserWarning: Exporting a model while it is in training mode. Please ensure that this is intended, as it may lead to different behavior during inference. Calling model.eval() before export is recommended.
+  torch.onnx.export(
+/home/ubuntu/nebula-ocr/training/train_nebula_world_1c.py:306: UserWarning: # 'dynamic_axes' is not recommended when dynamo=True, and may lead to 'torch._dynamo.exc.UserError: Constraints violated.' Supply the 'dynamic_shapes' argument instead if export is unsuccessful.
+  torch.onnx.export(
+W1201 16:06:45.169000 68638 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `NebulaWorld1CExport([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `NebulaWorld1CExport([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[EXPORT] /home/ubuntu/nebula-ocr/models/nebula-world-1c/nebula_world_1c.onnx (total=4.60 MB FP32, vocab=3501)
+step= 1100/12000 loss=2.5457 lr=2.48e-03 elapsed=54.7s
+step= 1200/12000 loss=1.9878 lr=2.47e-03 elapsed=58.6s
+step= 1300/12000 loss=1.7275 lr=2.46e-03 elapsed=63.0s
+step= 1400/12000 loss=2.0708 lr=2.45e-03 elapsed=66.9s
+step= 1500/12000 loss=1.7569 lr=2.45e-03 elapsed=70.8s
+step= 1600/12000 loss=1.7915 lr=2.44e-03 elapsed=75.2s
+step= 1700/12000 loss=1.6214 lr=2.42e-03 elapsed=79.2s
+step= 1800/12000 loss=1.7172 lr=2.41e-03 elapsed=83.1s
+step= 1900/12000 loss=1.4231 lr=2.40e-03 elapsed=87.5s
+step= 2000/12000 loss=1.6860 lr=2.39e-03 elapsed=91.4s
+[VAL step=2000] CER=50.87% | Exact=5.00% | Latn:26.7% | Hans:71.1% | Deva:29.4% | Arab:82.4% | Jpan:49.0%
+/home/ubuntu/nebula-ocr/training/train_nebula_world_1c.py:306: UserWarning: Exporting a model while it is in training mode. Please ensure that this is intended, as it may lead to different behavior during inference. Calling model.eval() before export is recommended.
+  torch.onnx.export(
+/home/ubuntu/nebula-ocr/training/train_nebula_world_1c.py:306: UserWarning: # 'dynamic_axes' is not recommended when dynamo=True, and may lead to 'torch._dynamo.exc.UserError: Constraints violated.' Supply the 'dynamic_shapes' argument instead if export is unsuccessful.
+  torch.onnx.export(
+W1201 16:07:30.774000 68638 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `NebulaWorld1CExport([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `NebulaWorld1CExport([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[EXPORT] /home/ubuntu/nebula-ocr/models/nebula-world-1c/nebula_world_1c.onnx (total=4.60 MB FP32, vocab=3501)
+step= 2100/12000 loss=1.6974 lr=2.37e-03 elapsed=99.9s
+step= 2200/12000 loss=1.3280 lr=2.36e-03 elapsed=104.3s
+step= 2300/12000 loss=1.4143 lr=2.34e-03 elapsed=108.2s
+step= 2400/12000 loss=1.3890 lr=2.32e-03 elapsed=112.2s
+step= 2500/12000 loss=1.3980 lr=2.31e-03 elapsed=116.6s
+step= 2600/12000 loss=1.3962 lr=2.29e-03 elapsed=120.5s
+step= 2700/12000 loss=1.2675 lr=2.27e-03 elapsed=124.5s
+step= 2800/12000 loss=1.2610 lr=2.25e-03 elapsed=128.9s
+step= 2900/12000 loss=1.4055 lr=2.23e-03 elapsed=132.9s
+step= 3000/12000 loss=1.3861 lr=2.21e-03 elapsed=136.8s
+[VAL step=3000] CER=39.92% | Exact=10.20% | Latn:17.9% | Hans:55.9% | Deva:20.8% | Arab:74.2% | Jpan:33.1%
+/home/ubuntu/nebula-ocr/training/train_nebula_world_1c.py:306: UserWarning: Exporting a model while it is in training mode. Please ensure that this is intended, as it may lead to different behavior during inference. Calling model.eval() before export is recommended.
+  torch.onnx.export(
+/home/ubuntu/nebula-ocr/training/train_nebula_world_1c.py:306: UserWarning: # 'dynamic_axes' is not recommended when dynamo=True, and may lead to 'torch._dynamo.exc.UserError: Constraints violated.' Supply the 'dynamic_shapes' argument instead if export is unsuccessful.
+  torch.onnx.export(
+W1201 16:08:16.185000 68638 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `NebulaWorld1CExport([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `NebulaWorld1CExport([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[EXPORT] /home/ubuntu/nebula-ocr/models/nebula-world-1c/nebula_world_1c.onnx (total=4.60 MB FP32, vocab=3501)
+step= 3100/12000 loss=1.3954 lr=2.18e-03 elapsed=145.9s
+step= 3200/12000 loss=1.3188 lr=2.16e-03 elapsed=149.9s
+step= 3300/12000 loss=1.3932 lr=2.14e-03 elapsed=153.8s
+step= 3400/12000 loss=1.1481 lr=2.11e-03 elapsed=158.2s
+step= 3500/12000 loss=1.1794 lr=2.09e-03 elapsed=162.2s
+step= 3600/12000 loss=1.2431 lr=2.06e-03 elapsed=166.1s
+step= 3700/12000 loss=1.2433 lr=2.04e-03 elapsed=170.5s
+step= 3800/12000 loss=1.0168 lr=2.01e-03 elapsed=174.5s
+step= 3900/12000 loss=1.1821 lr=1.98e-03 elapsed=178.4s
+step= 4000/12000 loss=0.9674 lr=1.96e-03 elapsed=182.8s
+[VAL step=4000] CER=36.01% | Exact=11.80% | Latn:15.7% | Hans:48.8% | Deva:16.6% | Arab:71.4% | Jpan:29.7%
+/home/ubuntu/nebula-ocr/training/train_nebula_world_1c.py:306: UserWarning: Exporting a model while it is in training mode. Please ensure that this is intended, as it may lead to different behavior during inference. Calling model.eval() before export is recommended.
+  torch.onnx.export(
+/home/ubuntu/nebula-ocr/training/train_nebula_world_1c.py:306: UserWarning: # 'dynamic_axes' is not recommended when dynamo=True, and may lead to 'torch._dynamo.exc.UserError: Constraints violated.' Supply the 'dynamic_shapes' argument instead if export is unsuccessful.
+  torch.onnx.export(
+W1201 16:09:02.213000 68638 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `NebulaWorld1CExport([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `NebulaWorld1CExport([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[EXPORT] /home/ubuntu/nebula-ocr/models/nebula-world-1c/nebula_world_1c.onnx (total=4.60 MB FP32, vocab=3501)
+step= 4100/12000 loss=1.0461 lr=1.93e-03 elapsed=191.1s
+step= 4200/12000 loss=1.0948 lr=1.90e-03 elapsed=195.1s
+step= 4300/12000 loss=1.1100 lr=1.87e-03 elapsed=199.6s
+step= 4400/12000 loss=0.9406 lr=1.84e-03 elapsed=203.6s
+step= 4500/12000 loss=1.0167 lr=1.81e-03 elapsed=207.5s
+step= 4600/12000 loss=0.9267 lr=1.78e-03 elapsed=212.0s
+step= 4700/12000 loss=1.0295 lr=1.75e-03 elapsed=216.0s
+step= 4800/12000 loss=1.1247 lr=1.72e-03 elapsed=220.0s
+step= 4900/12000 loss=1.0813 lr=1.69e-03 elapsed=224.4s
+step= 5000/12000 loss=0.9226 lr=1.66e-03 elapsed=228.4s
+[VAL step=5000] CER=36.48% | Exact=3.50% | Latn:17.0% | Hans:45.6% | Deva:18.7% | Arab:72.9% | Jpan:29.9%
+step= 5100/12000 loss=0.7114 lr=1.63e-03 elapsed=232.8s
+step= 5200/12000 loss=1.1580 lr=1.59e-03 elapsed=237.3s
+step= 5300/12000 loss=1.0385 lr=1.56e-03 elapsed=241.2s
+step= 5400/12000 loss=1.0289 lr=1.53e-03 elapsed=245.2s
+step= 5500/12000 loss=0.8624 lr=1.50e-03 elapsed=249.6s
+step= 5600/12000 loss=0.9504 lr=1.46e-03 elapsed=253.6s
+step= 5700/12000 loss=0.8666 lr=1.43e-03 elapsed=257.6s
+step= 5800/12000 loss=0.9418 lr=1.40e-03 elapsed=262.1s
+step= 5900/12000 loss=0.8289 lr=1.36e-03 elapsed=266.1s
+step= 6000/12000 loss=0.9412 lr=1.33e-03 elapsed=270.1s
+[VAL step=6000] CER=34.77% | Exact=6.00% | Latn:15.9% | Hans:43.3% | Deva:15.9% | Arab:71.8% | Jpan:28.9%
+/home/ubuntu/nebula-ocr/training/train_nebula_world_1c.py:306: UserWarning: Exporting a model while it is in training mode. Please ensure that this is intended, as it may lead to different behavior during inference. Calling model.eval() before export is recommended.
+  torch.onnx.export(
+/home/ubuntu/nebula-ocr/training/train_nebula_world_1c.py:306: UserWarning: # 'dynamic_axes' is not recommended when dynamo=True, and may lead to 'torch._dynamo.exc.UserError: Constraints violated.' Supply the 'dynamic_shapes' argument instead if export is unsuccessful.
+  torch.onnx.export(
+W1201 16:10:29.445000 68638 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `NebulaWorld1CExport([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `NebulaWorld1CExport([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[EXPORT] /home/ubuntu/nebula-ocr/models/nebula-world-1c/nebula_world_1c.onnx (total=4.60 MB FP32, vocab=3501)
+step= 6100/12000 loss=0.7293 lr=1.30e-03 elapsed=279.2s
+step= 6200/12000 loss=0.8176 lr=1.26e-03 elapsed=283.1s
+step= 6300/12000 loss=0.9361 lr=1.23e-03 elapsed=287.1s
+step= 6400/12000 loss=0.7980 lr=1.20e-03 elapsed=291.6s
+step= 6500/12000 loss=1.1126 lr=1.16e-03 elapsed=295.6s
+step= 6600/12000 loss=0.8613 lr=1.13e-03 elapsed=299.6s
+step= 6700/12000 loss=0.8982 lr=1.10e-03 elapsed=304.0s
+step= 6800/12000 loss=0.8920 lr=1.06e-03 elapsed=308.0s
+step= 6900/12000 loss=0.7533 lr=1.03e-03 elapsed=312.0s
+step= 7000/12000 loss=0.9547 lr=9.96e-04 elapsed=316.4s
+[VAL step=7000] CER=32.75% | Exact=11.50% | Latn:13.8% | Hans:40.8% | Deva:14.4% | Arab:70.7% | Jpan:25.4%
+/home/ubuntu/nebula-ocr/training/train_nebula_world_1c.py:306: UserWarning: Exporting a model while it is in training mode. Please ensure that this is intended, as it may lead to different behavior during inference. Calling model.eval() before export is recommended.
+  torch.onnx.export(
+/home/ubuntu/nebula-ocr/training/train_nebula_world_1c.py:306: UserWarning: # 'dynamic_axes' is not recommended when dynamo=True, and may lead to 'torch._dynamo.exc.UserError: Constraints violated.' Supply the 'dynamic_shapes' argument instead if export is unsuccessful.
+  torch.onnx.export(
+W1201 16:11:15.768000 68638 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `NebulaWorld1CExport([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `NebulaWorld1CExport([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[EXPORT] /home/ubuntu/nebula-ocr/models/nebula-world-1c/nebula_world_1c.onnx (total=4.60 MB FP32, vocab=3501)
+step= 7100/12000 loss=0.7224 lr=9.64e-04 elapsed=325.1s
+step= 7200/12000 loss=0.7351 lr=9.31e-04 elapsed=329.1s
+step= 7300/12000 loss=0.8519 lr=8.99e-04 elapsed=333.6s
+step= 7400/12000 loss=1.0037 lr=8.67e-04 elapsed=337.6s
+step= 7500/12000 loss=0.6588 lr=8.36e-04 elapsed=341.6s
+step= 7600/12000 loss=0.9834 lr=8.04e-04 elapsed=345.6s
+step= 7700/12000 loss=0.6180 lr=7.73e-04 elapsed=350.2s
+step= 7800/12000 loss=0.8917 lr=7.43e-04 elapsed=354.1s
+step= 7900/12000 loss=0.9477 lr=7.13e-04 elapsed=358.1s
+step= 8000/12000 loss=0.7581 lr=6.83e-04 elapsed=362.6s
+[VAL step=8000] CER=31.35% | Exact=15.90% | Latn:12.8% | Hans:39.8% | Deva:13.7% | Arab:67.6% | Jpan:24.3%
+/home/ubuntu/nebula-ocr/training/train_nebula_world_1c.py:306: UserWarning: Exporting a model while it is in training mode. Please ensure that this is intended, as it may lead to different behavior during inference. Calling model.eval() before export is recommended.
+  torch.onnx.export(
+/home/ubuntu/nebula-ocr/training/train_nebula_world_1c.py:306: UserWarning: # 'dynamic_axes' is not recommended when dynamo=True, and may lead to 'torch._dynamo.exc.UserError: Constraints violated.' Supply the 'dynamic_shapes' argument instead if export is unsuccessful.
+  torch.onnx.export(
+W1201 16:12:01.946000 68638 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `NebulaWorld1CExport([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `NebulaWorld1CExport([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[EXPORT] /home/ubuntu/nebula-ocr/models/nebula-world-1c/nebula_world_1c.onnx (total=4.60 MB FP32, vocab=3501)
+step= 8100/12000 loss=0.8573 lr=6.53e-04 elapsed=371.3s
+step= 8200/12000 loss=0.7207 lr=6.25e-04 elapsed=375.3s
+step= 8300/12000 loss=0.6615 lr=5.96e-04 elapsed=379.8s
+step= 8400/12000 loss=0.8357 lr=5.68e-04 elapsed=383.8s
+step= 8500/12000 loss=0.8829 lr=5.41e-04 elapsed=387.7s
+step= 8600/12000 loss=0.9445 lr=5.14e-04 elapsed=392.2s
+step= 8700/12000 loss=0.7346 lr=4.87e-04 elapsed=396.2s
+step= 8800/12000 loss=0.6698 lr=4.61e-04 elapsed=400.2s
+step= 8900/12000 loss=0.6247 lr=4.36e-04 elapsed=404.6s
+step= 9000/12000 loss=0.5218 lr=4.11e-04 elapsed=408.6s
+[VAL step=9000] CER=30.99% | Exact=16.20% | Latn:12.8% | Hans:39.6% | Deva:13.5% | Arab:66.7% | Jpan:23.8%
+/home/ubuntu/nebula-ocr/training/train_nebula_world_1c.py:306: UserWarning: Exporting a model while it is in training mode. Please ensure that this is intended, as it may lead to different behavior during inference. Calling model.eval() before export is recommended.
+  torch.onnx.export(
+/home/ubuntu/nebula-ocr/training/train_nebula_world_1c.py:306: UserWarning: # 'dynamic_axes' is not recommended when dynamo=True, and may lead to 'torch._dynamo.exc.UserError: Constraints violated.' Supply the 'dynamic_shapes' argument instead if export is unsuccessful.
+  torch.onnx.export(
+W1201 16:12:47.991000 68638 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `NebulaWorld1CExport([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `NebulaWorld1CExport([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[EXPORT] /home/ubuntu/nebula-ocr/models/nebula-world-1c/nebula_world_1c.onnx (total=4.60 MB FP32, vocab=3501)
+step= 9100/12000 loss=0.8018 lr=3.87e-04 elapsed=416.9s
+step= 9200/12000 loss=0.6759 lr=3.64e-04 elapsed=421.4s
+step= 9300/12000 loss=0.9051 lr=3.41e-04 elapsed=425.4s
+step= 9400/12000 loss=0.6022 lr=3.19e-04 elapsed=429.4s
+step= 9500/12000 loss=0.6817 lr=2.98e-04 elapsed=433.8s
+step= 9600/12000 loss=0.7740 lr=2.77e-04 elapsed=437.8s
+step= 9700/12000 loss=0.7955 lr=2.57e-04 elapsed=441.8s
+step= 9800/12000 loss=0.6899 lr=2.38e-04 elapsed=446.3s
+step= 9900/12000 loss=0.6944 lr=2.20e-04 elapsed=450.3s
+step=10000/12000 loss=0.7008 lr=2.02e-04 elapsed=454.3s
+[VAL step=10000] CER=31.90% | Exact=12.10% | Latn:13.6% | Hans:40.2% | Deva:14.2% | Arab:67.9% | Jpan:24.8%
+step=10100/12000 loss=0.7511 lr=1.85e-04 elapsed=459.2s
+step=10200/12000 loss=0.6992 lr=1.69e-04 elapsed=463.2s
+step=10300/12000 loss=0.7299 lr=1.54e-04 elapsed=467.2s
+step=10400/12000 loss=0.7776 lr=1.39e-04 elapsed=471.7s
+step=10500/12000 loss=0.8620 lr=1.26e-04 elapsed=475.7s
+step=10600/12000 loss=0.4868 lr=1.13e-04 elapsed=479.7s
+step=10700/12000 loss=0.5596 lr=1.01e-04 elapsed=484.2s
+step=10800/12000 loss=0.6874 lr=8.98e-05 elapsed=488.2s
+step=10900/12000 loss=0.6731 lr=7.95e-05 elapsed=492.2s
+step=11000/12000 loss=0.6117 lr=7.01e-05 elapsed=496.6s
+[VAL step=11000] CER=31.61% | Exact=13.30% | Latn:13.4% | Hans:40.3% | Deva:13.8% | Arab:67.2% | Jpan:24.8%
+step=11100/12000 loss=0.6987 lr=6.16e-05 elapsed=501.2s
+step=11200/12000 loss=0.7049 lr=5.39e-05 elapsed=505.2s
+step=11300/12000 loss=0.6823 lr=4.72e-05 elapsed=509.6s
+step=11400/12000 loss=0.6606 lr=4.13e-05 elapsed=513.6s
+step=11500/12000 loss=0.7724 lr=3.63e-05 elapsed=517.6s
+step=11600/12000 loss=0.7877 lr=3.23e-05 elapsed=522.0s
+step=11700/12000 loss=0.9088 lr=2.91e-05 elapsed=525.9s
+step=11800/12000 loss=0.6587 lr=2.68e-05 elapsed=530.0s
+step=11900/12000 loss=0.6951 lr=2.55e-05 elapsed=534.4s
+step=12000/12000 loss=0.7860 lr=2.50e-05 elapsed=538.4s
+[VAL step=12000] CER=30.63% | Exact=17.10% | Latn:12.7% | Hans:39.6% | Deva:13.3% | Arab:65.4% | Jpan:23.6%
+/home/ubuntu/nebula-ocr/training/train_nebula_world_1c.py:306: UserWarning: Exporting a model while it is in training mode. Please ensure that this is intended, as it may lead to different behavior during inference. Calling model.eval() before export is recommended.
+  torch.onnx.export(
+/home/ubuntu/nebula-ocr/training/train_nebula_world_1c.py:306: UserWarning: # 'dynamic_axes' is not recommended when dynamo=True, and may lead to 'torch._dynamo.exc.UserError: Constraints violated.' Supply the 'dynamic_shapes' argument instead if export is unsuccessful.
+  torch.onnx.export(
+W1201 16:14:57.778000 68638 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `NebulaWorld1CExport([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `NebulaWorld1CExport([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[EXPORT] /home/ubuntu/nebula-ocr/models/nebula-world-1c/nebula_world_1c.onnx (total=4.60 MB FP32, vocab=3501)
+[DONE] NebulaWorld-1C best_cer=30.63%

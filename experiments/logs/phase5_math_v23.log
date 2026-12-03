@@ -1,0 +1,112 @@
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:68: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[nebula-math-v2.3] Loaded vocab=768, warm-starting from /home/ubuntu/nebula-ocr/models/nebula-math-v2.1/best_ema.pt
+[chartmath] Loaded im2latex-100k (CC0-1.0): train=52268, val=5770
+[chartmath] Loaded latex-ocr-styled (CC-BY-4.0) train: +70000
+[chartmath] Loaded latex-ocr-styled (CC-BY-4.0) validation: +1500
+[chartmath] Loaded ChartX (Apache-2.0, drop_prose=False): train=4217, val=300
+[nebula-math-v2.3] Cleaned targets: train=122268, val=7270
+  [EVAL step=0] REAL_CLEAN_CER=27.33% (ex=4.0%) | ARCHIVAL_STIX_CER=166.06% (ex=0.0%)
+    ex0 GT : \therefore u = \int \sqrt{1 + \frac{du^{2}}{dx^{2}}} dx = \int \frac{\sqrt{q^{2} - x^{2}}}{x} dx
+    ex0 PR : \mathbb{R}\mathbb{R}{{{\mathbb{R}}}}{{{\mathbb{R}}}}{{{\mathbb{R}}}}{{{\mathbb{R}}}}{{{\mathbb{R}}}}{{\mathbb{
+    ex0 GT : = \int \frac{dz}{\sqrt{q^{2} - z^{2}}} = \sin^{-1} \frac{z}{q}
+    ex0 PR : =\int_{(\mathsf{q}^{2}{\mathbf{q}_{2}-2}^{2}}=\mathsf{s}{\mathbf{n}}^{-1}{\frac{{1}}{{\mathsf{q}}}}}
+step     1/6000 | loss0=2.9668 (ema=2.9668) | lr=6.40e-07 | 0.08 steps/s | 13.2s
+step   200/6000 | loss0=0.9418 (ema=0.9227) | lr=1.28e-04 | 4.53 steps/s | 44.2s
+step   400/6000 | loss0=0.7919 (ema=0.8066) | lr=1.60e-04 | 5.30 steps/s | 75.4s
+Font 'bf' does not have a glyph for '\\perp' [U+27c2], substituting with a dummy symbol.
+Font 'bf' does not have a glyph for '\\perp' [U+27c2], substituting with a dummy symbol.
+step   600/6000 | loss0=0.7628 (ema=0.7620) | lr=1.59e-04 | 5.46 steps/s | 110.0s
+step   800/6000 | loss0=0.8394 (ema=0.7437) | lr=1.56e-04 | 5.68 steps/s | 140.9s
+Font 'bf' does not have a glyph for '\\cdot' [U+22c5], substituting with a dummy symbol.
+Font 'bf' does not have a glyph for '\\cdot' [U+22c5], substituting with a dummy symbol.
+step  1000/6000 | loss0=0.7501 (ema=0.7215) | lr=1.53e-04 | 5.81 steps/s | 172.2s
+  [EVAL step=1000] REAL_CLEAN_CER=11.44% (ex=27.5%) | ARCHIVAL_STIX_CER=8.05% (ex=72.5%) | score=9.41%
+    GT : \therefore u = \int \sqrt{1 + \frac{du^{2}}{dx^{2}}} dx = \int \frac{\sqrt{q^{2} - x^{2}}}{x} dx
+    PR : \therefore u = \int \sqrt{1 + \frac{du^{2}}{dx^{2}}} dx = \int \frac{\sqrt{q^{2} - x^{2}}}{x} dx
+    GT : = \int \frac{dz}{\sqrt{q^{2} - z^{2}}} = \sin^{-1} \frac{z}{q}
+    PR : = \int \frac{dz}{\sqrt{q^{2} - z^{2}}} = \sin^{-1} \frac{z}{q}
+  [EXPORT] New best (score=9.41%)! enc=3.92 MB | dec_fp32=18.94 MB | dec_int8=5.34 MB
+step  1200/6000 | loss0=0.6952 (ema=0.7183) | lr=1.50e-04 | 5.78 steps/s | 207.6s
+Font 'rm' does not have a glyph for '\u1e0a' [U+1e0a], substituting with a dummy symbol.
+Font 'rm' does not have a glyph for '\u1e0c' [U+1e0c], substituting with a dummy symbol.
+Font 'rm' does not have a glyph for '\u1e0a' [U+1e0a], substituting with a dummy symbol.
+step  1400/6000 | loss0=0.7963 (ema=0.7076) | lr=1.45e-04 | 5.88 steps/s | 238.3s
+Font 'rm' does not have a glyph for '\u1e0a' [U+1e0a], substituting with a dummy symbol.
+Font 'rm' does not have a glyph for '\u1e0c' [U+1e0c], substituting with a dummy symbol.
+Font 'rm' does not have a glyph for '\u1e0a' [U+1e0a], substituting with a dummy symbol.
+Font 'bf' does not have a glyph for '\\cdot' [U+22c5], substituting with a dummy symbol.
+step  1600/6000 | loss0=0.6844 (ema=0.7028) | lr=1.39e-04 | 5.93 steps/s | 269.8s
+step  1800/6000 | loss0=0.6782 (ema=0.7072) | lr=1.33e-04 | 5.99 steps/s | 300.6s
+Font 'bf' does not have a glyph for '\\cdot' [U+22c5], substituting with a dummy symbol.
+Font 'bf' does not have a glyph for '\\cdot' [U+22c5], substituting with a dummy symbol.
+step  2000/6000 | loss0=0.7418 (ema=0.7120) | lr=1.27e-04 | 6.03 steps/s | 331.7s
+  [EVAL step=2000] REAL_CLEAN_CER=11.00% (ex=31.0%) | ARCHIVAL_STIX_CER=6.66% (ex=79.0%) | score=8.40%
+    GT : \therefore u = \int \sqrt{1 + \frac{du^{2}}{dx^{2}}} dx = \int \frac{\sqrt{q^{2} - x^{2}}}{x} dx
+    PR : \therefore u = \int \sqrt{1 + \frac{du^{2}}{dx^{2}}} dx = \int \frac{\sqrt{q^{2} - x^{2}}}{x} dx
+    GT : = \int \frac{dz}{\sqrt{q^{2} - z^{2}}} = \sin^{-1} \frac{z}{q}
+    PR : = \int \frac{dz}{\sqrt{q^{2} - z^{2}}} = \sin^{-1} \frac{z}{q}
+  [EXPORT] New best (score=8.40%)! enc=3.92 MB | dec_fp32=18.94 MB | dec_int8=5.34 MB
+step  2200/6000 | loss0=0.6992 (ema=0.7015) | lr=1.19e-04 | 5.99 steps/s | 367.4s
+step  2400/6000 | loss0=0.6949 (ema=0.6896) | lr=1.11e-04 | 6.03 steps/s | 398.2s
+Font 'bf' does not have a glyph for '\\cdot' [U+22c5], substituting with a dummy symbol.
+Font 'bf' does not have a glyph for '\\cdot' [U+22c5], substituting with a dummy symbol.
+Font 'bf' does not have a glyph for '\\cdot' [U+22c5], substituting with a dummy symbol.
+Font 'bf' does not have a glyph for '\\cdot' [U+22c5], substituting with a dummy symbol.
+step  2600/6000 | loss0=0.6655 (ema=0.6976) | lr=1.03e-04 | 6.06 steps/s | 429.3s
+step  2800/6000 | loss0=0.6551 (ema=0.6872) | lr=9.48e-05 | 6.07 steps/s | 460.9s
+Font 'bf' does not have a glyph for '\\perp' [U+27c2], substituting with a dummy symbol.
+Font 'bf' does not have a glyph for '\\perp' [U+27c2], substituting with a dummy symbol.
+step  3000/6000 | loss0=0.6518 (ema=0.6932) | lr=8.62e-05 | 6.09 steps/s | 492.5s
+  [EVAL step=3000] REAL_CLEAN_CER=10.10% (ex=32.0%) | ARCHIVAL_STIX_CER=5.56% (ex=80.0%) | score=7.38%
+    GT : \therefore u = \int \sqrt{1 + \frac{du^{2}}{dx^{2}}} dx = \int \frac{\sqrt{q^{2} - x^{2}}}{x} dx
+    PR : \therefore u = \int \sqrt{1 + \frac{du^{2}}{dx^{2}}} dx = \int \frac{\sqrt{q^{2} - x^{2}}}{x} dx
+    GT : = \int \frac{dz}{\sqrt{q^{2} - z^{2}}} = \sin^{-1} \frac{z}{q}
+    PR : = \int \frac{dz}{\sqrt{q^{2} - z^{2}}} = \sin^{-1} \frac{z}{q}
+  [EXPORT] New best (score=7.38%)! enc=3.92 MB | dec_fp32=18.94 MB | dec_int8=5.34 MB
+step  3200/6000 | loss0=0.7158 (ema=0.6969) | lr=7.76e-05 | 6.06 steps/s | 528.1s
+Font 'rm' does not have a glyph for '\u1e0c' [U+1e0c], substituting with a dummy symbol.
+step  3400/6000 | loss0=0.7160 (ema=0.6997) | lr=6.90e-05 | 6.09 steps/s | 558.7s
+step  3600/6000 | loss0=0.7017 (ema=0.6812) | lr=6.05e-05 | 6.10 steps/s | 590.5s
+step  3800/6000 | loss0=0.7030 (ema=0.6961) | lr=5.23e-05 | 6.12 steps/s | 621.0s
+step  4000/6000 | loss0=0.7255 (ema=0.6903) | lr=4.44e-05 | 6.13 steps/s | 652.7s
+  [EVAL step=4000] REAL_CLEAN_CER=10.30% (ex=31.5%) | ARCHIVAL_STIX_CER=5.25% (ex=79.0%) | score=7.27%
+    GT : \therefore u = \int \sqrt{1 + \frac{du^{2}}{dx^{2}}} dx = \int \frac{\sqrt{q^{2} - x^{2}}}{x} dx
+    PR : \therefore u = \int \sqrt{1 + \frac{du^{2}}{dx^{2}}} dx = \int \frac{\sqrt{q^{2} - x^{2}}}{x} dx
+    GT : = \int \frac{dz}{\sqrt{q^{2} - z^{2}}} = \sin^{-1} \frac{z}{q}
+    PR : = \int \frac{dz}{\sqrt{q^{2} - z^{2}}} = \sin^{-1} \frac{z}{q}
+  [EXPORT] New best (score=7.27%)! enc=3.92 MB | dec_fp32=18.94 MB | dec_int8=5.34 MB
+Font 'bf' does not have a glyph for '\\cdot' [U+22c5], substituting with a dummy symbol.
+step  4200/6000 | loss0=0.6610 (ema=0.6749) | lr=3.69e-05 | 6.11 steps/s | 687.8s
+Font 'bf' does not have a glyph for '\\cdot' [U+22c5], substituting with a dummy symbol.
+Font 'bf' does not have a glyph for '\\cdot' [U+22c5], substituting with a dummy symbol.
+step  4400/6000 | loss0=0.6875 (ema=0.6859) | lr=3.00e-05 | 6.12 steps/s | 719.1s
+Font 'bf' does not have a glyph for '\\cdot' [U+22c5], substituting with a dummy symbol.
+Font 'bf' does not have a glyph for '\\cdot' [U+22c5], substituting with a dummy symbol.
+step  4600/6000 | loss0=0.6598 (ema=0.6819) | lr=2.37e-05 | 6.13 steps/s | 749.8s
+Font 'bf' does not have a glyph for '\\perp' [U+27c2], substituting with a dummy symbol.
+Font 'bf' does not have a glyph for '\\perp' [U+27c2], substituting with a dummy symbol.
+step  4800/6000 | loss0=0.6737 (ema=0.6785) | lr=1.80e-05 | 6.15 steps/s | 780.5s
+step  5000/6000 | loss0=0.6445 (ema=0.6814) | lr=1.32e-05 | 6.16 steps/s | 812.3s
+  [EVAL step=5000] REAL_CLEAN_CER=10.40% (ex=32.0%) | ARCHIVAL_STIX_CER=4.49% (ex=83.0%) | score=6.85%
+    GT : \therefore u = \int \sqrt{1 + \frac{du^{2}}{dx^{2}}} dx = \int \frac{\sqrt{q^{2} - x^{2}}}{x} dx
+    PR : \therefore u = \int \sqrt{1 + \frac{du^{2}}{dx^{2}}} dx = \int \frac{\sqrt{q^{2} - x^{2}}}{x} dx
+    GT : = \int \frac{dz}{\sqrt{q^{2} - z^{2}}} = \sin^{-1} \frac{z}{q}
+    PR : = \int \frac{dz}{\sqrt{q^{2} - z^{2}}} = \sin^{-1} \frac{z}{q}
+  [EXPORT] New best (score=6.85%)! enc=3.92 MB | dec_fp32=18.94 MB | dec_int8=5.34 MB
+step  5200/6000 | loss0=0.6606 (ema=0.6773) | lr=9.06e-06 | 6.14 steps/s | 847.3s
+Font 'rm' does not have a glyph for '\u1e0c' [U+1e0c], substituting with a dummy symbol.
+step  5400/6000 | loss0=0.6742 (ema=0.6746) | lr=5.83e-06 | 6.15 steps/s | 878.4s
+Font 'bf' does not have a glyph for '\\cdot' [U+22c5], substituting with a dummy symbol.
+step  5600/6000 | loss0=0.7228 (ema=0.6871) | lr=3.49e-06 | 6.16 steps/s | 909.5s
+step  5800/6000 | loss0=0.6631 (ema=0.6806) | lr=2.08e-06 | 6.16 steps/s | 941.6s
+Font 'rm' does not have a glyph for '\u1e0a' [U+1e0a], substituting with a dummy symbol.
+Font 'rm' does not have a glyph for '\u1e0c' [U+1e0c], substituting with a dummy symbol.
+step  6000/6000 | loss0=0.6674 (ema=0.6846) | lr=1.60e-06 | 6.17 steps/s | 972.8s
+  [EVAL step=6000] REAL_CLEAN_CER=10.11% (ex=32.5%) | ARCHIVAL_STIX_CER=4.36% (ex=82.5%) | score=6.66%
+    GT : \therefore u = \int \sqrt{1 + \frac{du^{2}}{dx^{2}}} dx = \int \frac{\sqrt{q^{2} - x^{2}}}{x} dx
+    PR : \therefore u = \int \sqrt{1 + \frac{du^{2}}{dx^{2}}} dx = \int \frac{\sqrt{q^{2} - x^{2}}}{x} dx
+    GT : = \int \frac{dz}{\sqrt{q^{2} - z^{2}}} = \sin^{-1} \frac{z}{q}
+    PR : = \int \frac{dz}{\sqrt{q^{2} - z^{2}}} = \sin^{-1} \frac{z}{q}
+  [EXPORT] New best (score=6.66%)! enc=3.92 MB | dec_fp32=18.94 MB | dec_int8=5.34 MB
+[nebula-math-v2.3] DONE in 979.4s | best_score=6.66% | out=/home/ubuntu/nebula-ocr/models/nebula-math-v2.3

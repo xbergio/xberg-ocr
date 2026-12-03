@@ -1,0 +1,311 @@
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:68: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[SynthTablesV1] split=train: 1840 tables loaded
+[SynthTablesV1] split=val: 159 tables loaded
+[NebulaTSR-Looped-v1] params=0.64M (~2.57 MB FP32) | loops=3 | device=cuda
+step=    1/6000 loss=3.9669 lr=1.33e-05 elapsed=6.5s
+step=  100/6000 loss=0.9437 lr=6.73e-04 elapsed=13.1s
+step=  200/6000 loss=0.7419 lr=1.34e-03 elapsed=20.6s
+step=  300/6000 loss=0.7741 lr=2.00e-03 elapsed=28.3s
+step=  400/6000 loss=0.8011 lr=2.00e-03 elapsed=35.8s
+step=  500/6000 loss=0.7544 lr=1.99e-03 elapsed=42.8s
+[VAL step=500] CER=98.92% | Exact=1.08%
+W1201 14:57:20.597000 49023 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `NebulaTSRLoopedV1([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `NebulaTSRLoopedV1([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[EXPORT] /home/ubuntu/nebula-ocr/models/nebula-tsr-looped-v1/nebula_tsr_looped_v1.onnx (0.19 MB FP32)
+step=  600/6000 loss=0.6552 lr=1.99e-03 elapsed=55.7s
+step=  700/6000 loss=0.7172 lr=1.98e-03 elapsed=63.3s
+step=  800/6000 loss=0.5258 lr=1.96e-03 elapsed=71.1s
+step=  900/6000 loss=0.5987 lr=1.95e-03 elapsed=78.2s
+step= 1000/6000 loss=0.5319 lr=1.93e-03 elapsed=85.9s
+[VAL step=1000] CER=91.40% | Exact=8.60%
+W1201 14:58:01.977000 49023 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `NebulaTSRLoopedV1([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `NebulaTSRLoopedV1([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[EXPORT] /home/ubuntu/nebula-ocr/models/nebula-tsr-looped-v1/nebula_tsr_looped_v1.onnx (0.19 MB FP32)
+step= 1100/6000 loss=0.6116 lr=1.91e-03 elapsed=96.3s
+step= 1200/6000 loss=0.5583 lr=1.88e-03 elapsed=103.9s
+step= 1300/6000 loss=0.5305 lr=1.85e-03 elapsed=111.2s
+step= 1400/6000 loss=0.5032 lr=1.82e-03 elapsed=118.9s
+step= 1500/6000 loss=0.4922 lr=1.79e-03 elapsed=126.6s
+[VAL step=1500] CER=82.38% | Exact=17.62%
+W1201 14:58:42.642000 49023 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `NebulaTSRLoopedV1([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `NebulaTSRLoopedV1([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[EXPORT] /home/ubuntu/nebula-ocr/models/nebula-tsr-looped-v1/nebula_tsr_looped_v1.onnx (0.19 MB FP32)
+step= 1600/6000 loss=0.5740 lr=1.76e-03 elapsed=137.1s
+step= 1700/6000 loss=0.4834 lr=1.72e-03 elapsed=144.3s
+step= 1800/6000 loss=0.5745 lr=1.68e-03 elapsed=151.9s
+step= 1900/6000 loss=0.4634 lr=1.64e-03 elapsed=159.5s
+step= 2000/6000 loss=0.4796 lr=1.60e-03 elapsed=167.2s
+[VAL step=2000] CER=50.94% | Exact=49.06%
+W1201 14:59:23.206000 49023 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `NebulaTSRLoopedV1([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `NebulaTSRLoopedV1([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[EXPORT] /home/ubuntu/nebula-ocr/models/nebula-tsr-looped-v1/nebula_tsr_looped_v1.onnx (0.19 MB FP32)
+step= 2100/6000 loss=0.4858 lr=1.55e-03 elapsed=177.0s
+step= 2200/6000 loss=0.4851 lr=1.51e-03 elapsed=184.8s
+step= 2300/6000 loss=0.4271 lr=1.46e-03 elapsed=192.6s
+step= 2400/6000 loss=0.3514 lr=1.41e-03 elapsed=200.5s
+step= 2500/6000 loss=0.4056 lr=1.36e-03 elapsed=207.8s
+[VAL step=2500] CER=28.95% | Exact=71.05%
+W1201 15:00:03.846000 49023 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `NebulaTSRLoopedV1([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `NebulaTSRLoopedV1([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[EXPORT] /home/ubuntu/nebula-ocr/models/nebula-tsr-looped-v1/nebula_tsr_looped_v1.onnx (0.19 MB FP32)
+step= 2600/6000 loss=0.3245 lr=1.31e-03 elapsed=218.2s
+step= 2700/6000 loss=0.5013 lr=1.25e-03 elapsed=225.9s
+step= 2800/6000 loss=0.4078 lr=1.20e-03 elapsed=233.6s
+step= 2900/6000 loss=0.4139 lr=1.15e-03 elapsed=240.8s
+step= 3000/6000 loss=0.3041 lr=1.09e-03 elapsed=248.4s
+[VAL step=3000] CER=24.99% | Exact=75.01%
+W1201 15:00:44.512000 49023 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `NebulaTSRLoopedV1([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `NebulaTSRLoopedV1([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[EXPORT] /home/ubuntu/nebula-ocr/models/nebula-tsr-looped-v1/nebula_tsr_looped_v1.onnx (0.19 MB FP32)
+step= 3100/6000 loss=0.2893 lr=1.04e-03 elapsed=259.0s
+step= 3200/6000 loss=0.2902 lr=9.83e-04 elapsed=266.6s
+step= 3300/6000 loss=0.2808 lr=9.28e-04 elapsed=273.8s
+step= 3400/6000 loss=0.2784 lr=8.74e-04 elapsed=281.5s
+step= 3500/6000 loss=0.3177 lr=8.20e-04 elapsed=289.1s
+[VAL step=3500] CER=24.69% | Exact=75.31%
+W1201 15:01:25.229000 49023 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `NebulaTSRLoopedV1([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `NebulaTSRLoopedV1([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[EXPORT] /home/ubuntu/nebula-ocr/models/nebula-tsr-looped-v1/nebula_tsr_looped_v1.onnx (0.19 MB FP32)
+step= 3600/6000 loss=0.3228 lr=7.67e-04 elapsed=299.5s
+step= 3700/6000 loss=0.3511 lr=7.14e-04 elapsed=306.7s
+step= 3800/6000 loss=0.3234 lr=6.63e-04 elapsed=314.4s
+step= 3900/6000 loss=0.2895 lr=6.12e-04 elapsed=322.0s
+step= 4000/6000 loss=0.2305 lr=5.63e-04 elapsed=330.0s
+[VAL step=4000] CER=25.43% | Exact=74.57%
+step= 4100/6000 loss=0.2246 lr=5.15e-04 elapsed=338.0s
+step= 4200/6000 loss=0.3235 lr=4.69e-04 elapsed=345.6s
+step= 4300/6000 loss=0.2044 lr=4.24e-04 elapsed=353.4s
+step= 4400/6000 loss=0.2511 lr=3.81e-04 elapsed=361.1s
+step= 4500/6000 loss=0.1864 lr=3.39e-04 elapsed=368.3s
+[VAL step=4500] CER=23.40% | Exact=76.60%
+W1201 15:02:44.371000 49023 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `NebulaTSRLoopedV1([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `NebulaTSRLoopedV1([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[EXPORT] /home/ubuntu/nebula-ocr/models/nebula-tsr-looped-v1/nebula_tsr_looped_v1.onnx (0.19 MB FP32)
+step= 4600/6000 loss=0.1632 lr=3.00e-04 elapsed=379.0s
+step= 4700/6000 loss=0.1590 lr=2.63e-04 elapsed=387.0s
+step= 4800/6000 loss=0.1974 lr=2.29e-04 elapsed=394.7s
+step= 4900/6000 loss=0.2165 lr=1.96e-04 elapsed=402.1s
+step= 5000/6000 loss=0.1696 lr=1.67e-04 elapsed=410.0s
+[VAL step=5000] CER=23.65% | Exact=76.35%
+step= 5100/6000 loss=0.1721 lr=1.39e-04 elapsed=418.4s
+step= 5200/6000 loss=0.1442 lr=1.15e-04 elapsed=426.5s
+step= 5300/6000 loss=0.1057 lr=9.28e-05 elapsed=433.6s
+step= 5400/6000 loss=0.1846 lr=7.36e-05 elapsed=441.6s
+step= 5500/6000 loss=0.1166 lr=5.74e-05 elapsed=449.4s
+[VAL step=5500] CER=24.03% | Exact=75.97%
+step= 5600/6000 loss=0.1189 lr=4.40e-05 elapsed=458.2s
+step= 5700/6000 loss=0.1483 lr=3.35e-05 elapsed=465.4s
+step= 5800/6000 loss=0.1055 lr=2.60e-05 elapsed=473.3s
+step= 5900/6000 loss=0.1239 lr=2.15e-05 elapsed=481.3s
+step= 6000/6000 loss=0.0654 lr=2.00e-05 elapsed=489.1s
+[VAL step=6000] CER=24.79% | Exact=75.21%
+[DONE] NebulaTSR-Looped-v1 best_tok_acc=76.60%

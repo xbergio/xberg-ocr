@@ -35,6 +35,12 @@ STEP_RE = re.compile(
     r"loss=\s*([0-9.]+)\s*\(ema=\s*([0-9.]+)\)\s*\|\s*lr=([0-9.eE+-]+)\s*\|\s*"
     r"([0-9.]+)\s*steps/s\s*\|\s*([0-9.]+)s"
 )
+PHASE5_STEP_RE = re.compile(
+    r"step=\s*(\d+)/(\d+)\s+loss=\s*([0-9.]+)\s+lr=([0-9.eE+-]+)\s+elapsed=([0-9.]+)s"
+)
+PHASE5_VAL_RE = re.compile(
+    r"\[VAL step=(\d+)\]\s*CER=([0-9.]+)%\s*\|\s*Exact=([0-9.]+)%"
+)
 EVAL_BOTH_RE = re.compile(
     r"\[EVAL step=(\d+)\]\s*(?:REAL_CER|REAL_VAL_CER)=([0-9.]+)%\s*\(exact=([0-9.]+)%\)\s*\|\s*"
     r"(?:SYNTH_CER|LATINEXT_VAL_CER)=([0-9.]+)%\s*\(exact=([0-9.]+)%\)"
@@ -43,8 +49,8 @@ EVAL_SYNTH_RE = re.compile(
     r"\[EVAL step=(\d+)\]\s*SYNTH_CER=([0-9.]+)%\s*\(exact=([0-9.]+)%\)"
 )
 EXPORT_RE = re.compile(r"\[EXPORT\]\s*New best\s*\((?:score|comb)=([0-9.]+)%\).*?(?:Saved\s+|->\s*)(\S+)")
-DONE_RE = re.compile(r"\[(?:nebula-train|nebula-v1\.3|nebula-v1\.4|nebula-v1\.5-seqkd|v2\.3-chart|nebula-layout-1c)\]\s*DONE in\s*([0-9.]+)s\s*\|\s*(?:best_combined_CER|best_score|best_comb)=([0-9.]+)%")
-INIT_RE = re.compile(r"(?:Initialized\s+(.+?)\s+on\s+CUDA|\[(?:nebula-v1\.3|nebula-v1\.4|nebula-v1\.5-seqkd|v2\.3-chart|nebula-layout-1c)\]\s*(?:Model|Student)\s+(.+))")
+DONE_RE = re.compile(r"(?:\[(?:nebula-train|nebula-v1\.3|nebula-v1\.4|nebula-v1\.5-seqkd|v2\.3-chart|nebula-layout-1c)\]\s*DONE in\s*([0-9.]+)s\s*\|\s*(?:best_combined_CER|best_score|best_comb)=([0-9.]+)%|\[DONE\]\s*(.+))")
+INIT_RE = re.compile(r"(?:Initialized\s+(.+?)\s+on\s+CUDA|\[(?:nebula-v1\.3|nebula-v1\.4|nebula-v1\.5-seqkd|v2\.3-chart|nebula-layout-1c)\]\s*(?:Model|Student)\s+(.+)|\[(Nebula\S+)\]\s*(params=.+))")
 
 GPU_HISTORY: deque[dict] = deque(maxlen=90)
 GPU_LOCK = threading.Lock()
@@ -191,7 +197,10 @@ def parse_log_file(path: Path, run_id: str, label: str) -> dict:
     for line in lines:
         m_init = INIT_RE.search(line)
         if m_init:
-            model_desc = (m_init.group(1) or m_init.group(2) or "").strip()
+            if m_init.lastindex and m_init.lastindex >= 4 and m_init.group(3):
+                model_desc = f"{m_init.group(3)} ({m_init.group(4)})".strip()
+            else:
+                model_desc = (m_init.group(1) or m_init.group(2) or "").strip()
 
         m_step = STEP_RE.search(line)
         if m_step:
@@ -206,6 +215,38 @@ def parse_log_file(path: Path, run_id: str, label: str) -> dict:
                     "lr": float(m_step.group(7)),
                     "sps": float(m_step.group(8)),
                     "elapsed_s": float(m_step.group(9)),
+                }
+            )
+            continue
+
+        m_p5 = PHASE5_STEP_RE.search(line)
+        if m_p5:
+            st, tot = int(m_p5.group(1)), int(m_p5.group(2))
+            ls, lr_v, el = float(m_p5.group(3)), float(m_p5.group(4)), float(m_p5.group(5))
+            steps.append(
+                {
+                    "step": st,
+                    "total_steps": tot,
+                    "w": 384,
+                    "bs": 96,
+                    "loss": ls,
+                    "ema": ls,
+                    "lr": lr_v,
+                    "sps": round(st / max(1e-3, el), 2),
+                    "elapsed_s": el,
+                }
+            )
+            continue
+
+        m_p5v = PHASE5_VAL_RE.search(line)
+        if m_p5v:
+            evals.append(
+                {
+                    "step": int(m_p5v.group(1)),
+                    "real_cer": float(m_p5v.group(2)),
+                    "real_exact": float(m_p5v.group(3)),
+                    "synth_cer": float(m_p5v.group(2)),
+                    "synth_exact": float(m_p5v.group(3)),
                 }
             )
             continue
@@ -253,16 +294,22 @@ def parse_log_file(path: Path, run_id: str, label: str) -> dict:
 
         m_done = DONE_RE.search(line)
         if m_done:
-            done_sec = float(m_done.group(1))
-            done_cer = float(m_done.group(2))
+            if m_done.group(1) and m_done.group(2):
+                done_sec = float(m_done.group(1))
+                done_cer = float(m_done.group(2))
+            else:
+                done_cer = 0.0
+                done_sec = steps[-1]["elapsed_s"] if steps else 0.0
 
     mtime = path.stat().st_mtime if path.exists() else 0.0
     age = time.time() - mtime
+    active_tmux = _get_active_tmux_sessions()
+    is_tmux_live = (label in active_tmux) or (run_id.split(":", 1)[-1] in active_tmux)
     if done_cer is not None or "exit_code: 0" in text[-400:]:
         status = "completed"
     elif "exit_code:" in text[-400:] and "exit_code: 0" not in text[-400:]:
         status = "failed"
-    elif (steps or "Pre-rendering" in text or "Loaded ChartX" in text or "Loaded PP-DocLayoutV3" in text) and age < 120:
+    elif is_tmux_live or ((steps or "Pre-rendering" in text or "Loaded ChartX" in text or "Loaded PP-DocLayoutV3" in text or "SynthTablesV1" in text or "NebulaWorld" in text) and age < 120):
         status = "running"
     elif steps:
         status = "paused"
@@ -298,11 +345,22 @@ def parse_log_file(path: Path, run_id: str, label: str) -> dict:
     }
 
 
+def _get_active_tmux_sessions() -> set[str]:
+    try:
+        out = subprocess.check_output(["tmux", "list-sessions", "-F", "#{session_name}"], text=True, timeout=1.0, stderr=subprocess.DEVNULL)
+        return {ln.strip() for ln in out.splitlines() if ln.strip()}
+    except Exception:
+        return set()
+
+
 def discover_runs() -> list[dict]:
     candidates: list[tuple[float, str, str, Path]] = []
+    skip_stems = {"dashboard", "phase5_data"}
 
     if LOG_DIR.exists():
         for p in LOG_DIR.glob("*.log"):
+            if p.stem in skip_stems:
+                continue
             candidates.append((p.stat().st_mtime, f"log:{p.stem}", p.stem, p))
 
     if MODELS_DIR.exists():
@@ -320,19 +378,25 @@ def discover_runs() -> list[dict]:
                 lbl = m_out.group(1) if m_out else f"run-{p.stem}"
                 candidates.append((p.stat().st_mtime, f"term:{p.stem}", lbl, p))
 
-    # Sort newest first and deduplicate by version/label (keeping newest)
+    # Sort newest first and deduplicate by resolved path + label
     candidates.sort(key=lambda x: x[0], reverse=True)
-    seen_keys = set()
+    seen_paths: set[str] = set()
+    seen_labels: set[str] = set()
     runs = []
     for _, rid, lbl, p in candidates:
-        ver = infer_version(lbl)
-        key = ver if ver != "dev" else lbl
-        if key in seen_keys:
+        try:
+            rpath = str(p.resolve())
+        except Exception:
+            rpath = str(p)
+        if rpath in seen_paths or lbl in seen_labels:
             continue
-        seen_keys.add(key)
+        seen_paths.add(rpath)
+        seen_labels.add(lbl)
         parsed = parse_log_file(p, rid, lbl)
-        if parsed["steps"] or parsed["evals"]:
+        if parsed["status"] == "running" or parsed["steps"] or parsed["evals"]:
             runs.append(parsed)
+    # Always put actively running jobs at the very top
+    runs.sort(key=lambda r: (0 if r["status"] == "running" else 1, -r["mtime"]))
     return runs
 
 

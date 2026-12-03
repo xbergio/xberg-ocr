@@ -1,0 +1,75 @@
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:68: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[nebula-v1.6-scandeskew] Student vocab=332, Teacher vocab=298
+[shard] Loaded  48032 real crops from docmatix_clean_train
+[shard] Loaded  11717 real crops from cordv2_clean_train
+[shard] Loaded  19151 real crops from olmocr_archival_train
+[shard] Loaded   1071 real crops from clean_commercial_val
+  [EVAL step=0] REAL_VAL_CER=3.17% (ex=97.5%) | SCAN_SKEW_CER=16.40% (ex=67.5%) | LATINEXT_CER=1.73%
+step     1/5000 | w= 320 bs=160 | loss= 0.1577 (ema= 0.1577) | lr=1.40e-06 | 0.09 steps/s | 10.6s [seqkd=0.1458 n=119]
+step   100/5000 | w= 480 bs=160 | loss= 0.0999 (ema= 0.1840) | lr=1.40e-04 | 1.02 steps/s | 98.4s [seqkd=0.1280 n=115]
+step   200/5000 | w= 480 bs=160 | loss= 0.1715 (ema= 0.1394) | lr=2.80e-04 | 1.53 steps/s | 130.4s [seqkd=0.2167 n=116]
+step   300/5000 | w= 480 bs=160 | loss= 0.0708 (ema= 0.1331) | lr=2.80e-04 | 1.96 steps/s | 152.9s [seqkd=0.0829 n=119]
+step   400/5000 | w= 480 bs=160 | loss= 0.0663 (ema= 0.1206) | lr=2.79e-04 | 2.23 steps/s | 179.7s [seqkd=0.0635 n=129]
+step   500/5000 | w= 480 bs=160 | loss= 0.1002 (ema= 0.1157) | lr=2.77e-04 | 2.49 steps/s | 200.6s [seqkd=0.1188 n=128]
+  [EVAL step=500] REAL_VAL_CER=3.50% (ex=95.8%) | SCAN_SKEW_CER=13.08% (ex=71.5%) | LATINEXT_CER=1.82%
+  [EXPORT] New best (score=6.52%)! Saved /home/ubuntu/nebula-ocr/models/nebula-hyperturbo-1c-v1.6/nebula_nano_rec.onnx (2.72 MB FP32)
+step   600/5000 | w= 480 bs=160 | loss= 0.0721 (ema= 0.1029) | lr=2.75e-04 | 2.67 steps/s | 225.1s [seqkd=0.1082 n=123]
+step   700/5000 | w= 480 bs=160 | loss= 0.0752 (ema= 0.1024) | lr=2.73e-04 | 2.84 steps/s | 246.4s [seqkd=0.1011 n=123]
+step   800/5000 | w= 480 bs=160 | loss= 0.0917 (ema= 0.0948) | lr=2.69e-04 | 3.05 steps/s | 262.2s [seqkd=0.1489 n=118]
+step   900/5000 | w= 480 bs=160 | loss= 0.0711 (ema= 0.1033) | lr=2.66e-04 | 3.20 steps/s | 281.5s [seqkd=0.0945 n=121]
+step  1000/5000 | w= 480 bs=160 | loss= 0.0833 (ema= 0.1009) | lr=2.61e-04 | 3.38 steps/s | 295.5s [seqkd=0.1312 n=118]
+  [EVAL step=1000] REAL_VAL_CER=3.63% (ex=96.5%) | SCAN_SKEW_CER=12.13% (ex=72.5%) | LATINEXT_CER=2.00%
+  [EXPORT] New best (score=6.28%)! Saved /home/ubuntu/nebula-ocr/models/nebula-hyperturbo-1c-v1.6/nebula_nano_rec.onnx (2.72 MB FP32)
+step  1100/5000 | w= 480 bs=160 | loss= 0.0658 (ema= 0.1030) | lr=2.57e-04 | 3.51 steps/s | 313.0s [seqkd=0.0950 n=131]
+step  1200/5000 | w= 480 bs=160 | loss= 0.0644 (ema= 0.0921) | lr=2.51e-04 | 3.64 steps/s | 329.3s [seqkd=0.0655 n=122]
+step  1300/5000 | w= 480 bs=160 | loss= 0.0610 (ema= 0.0985) | lr=2.46e-04 | 3.75 steps/s | 346.9s [seqkd=0.0549 n=116]
+step  1400/5000 | w= 480 bs=160 | loss= 0.0817 (ema= 0.0963) | lr=2.39e-04 | 3.85 steps/s | 363.7s [seqkd=0.1099 n=121]
+step  1500/5000 | w= 480 bs=160 | loss= 0.1155 (ema= 0.0952) | lr=2.33e-04 | 3.95 steps/s | 379.7s [seqkd=0.1286 n=115]
+  [EVAL step=1500] REAL_VAL_CER=3.38% (ex=96.5%) | SCAN_SKEW_CER=11.39% (ex=74.0%) | LATINEXT_CER=2.15%
+  [EXPORT] New best (score=5.94%)! Saved /home/ubuntu/nebula-ocr/models/nebula-hyperturbo-1c-v1.6/nebula_nano_rec.onnx (2.72 MB FP32)
+step  1600/5000 | w= 480 bs=160 | loss= 0.0609 (ema= 0.1015) | lr=2.26e-04 | 4.03 steps/s | 397.5s [seqkd=0.0819 n=115]
+step  1700/5000 | w= 480 bs=160 | loss= 0.0563 (ema= 0.0891) | lr=2.18e-04 | 4.11 steps/s | 413.2s [seqkd=0.0942 n=123]
+step  1800/5000 | w= 480 bs=160 | loss= 0.0940 (ema= 0.0861) | lr=2.11e-04 | 4.20 steps/s | 428.9s [seqkd=0.0693 n=127]
+step  1900/5000 | w= 480 bs=160 | loss= 0.0346 (ema= 0.0821) | lr=2.03e-04 | 4.28 steps/s | 444.2s [seqkd=0.0581 n=125]
+step  2000/5000 | w= 480 bs=160 | loss= 0.0483 (ema= 0.0798) | lr=1.95e-04 | 4.35 steps/s | 459.9s [seqkd=0.0650 n=121]
+  [EVAL step=2000] REAL_VAL_CER=3.79% (ex=96.0%) | SCAN_SKEW_CER=11.31% (ex=73.8%) | LATINEXT_CER=2.33%
+step  2100/5000 | w= 480 bs=160 | loss= 0.0934 (ema= 0.0913) | lr=1.86e-04 | 4.41 steps/s | 476.2s [seqkd=0.1144 n=118]
+step  2200/5000 | w= 480 bs=160 | loss= 0.0586 (ema= 0.0845) | lr=1.77e-04 | 4.49 steps/s | 490.4s [seqkd=0.0911 n=118]
+step  2300/5000 | w= 480 bs=160 | loss= 0.0974 (ema= 0.0866) | lr=1.69e-04 | 4.56 steps/s | 504.4s [seqkd=0.0961 n=118]
+step  2400/5000 | w= 480 bs=160 | loss= 0.0887 (ema= 0.0871) | lr=1.60e-04 | 4.63 steps/s | 518.5s [seqkd=0.1258 n=119]
+step  2500/5000 | w= 480 bs=160 | loss= 0.0519 (ema= 0.0816) | lr=1.51e-04 | 4.68 steps/s | 533.6s [seqkd=0.0967 n=120]
+  [EVAL step=2500] REAL_VAL_CER=3.37% (ex=97.0%) | SCAN_SKEW_CER=10.57% (ex=74.8%) | LATINEXT_CER=2.33%
+  [EXPORT] New best (score=5.68%)! Saved /home/ubuntu/nebula-ocr/models/nebula-hyperturbo-1c-v1.6/nebula_nano_rec.onnx (2.72 MB FP32)
+step  2600/5000 | w= 480 bs=160 | loss= 0.0379 (ema= 0.0802) | lr=1.41e-04 | 4.73 steps/s | 549.4s [seqkd=0.0557 n=122]
+step  2700/5000 | w= 480 bs=160 | loss= 0.0713 (ema= 0.0770) | lr=1.32e-04 | 4.79 steps/s | 563.5s [seqkd=0.0845 n=127]
+step  2800/5000 | w= 480 bs=160 | loss= 0.0415 (ema= 0.0760) | lr=1.23e-04 | 4.83 steps/s | 579.3s [seqkd=0.0549 n=120]
+step  2900/5000 | w= 480 bs=160 | loss= 0.1479 (ema= 0.1181) | lr=1.14e-04 | 4.88 steps/s | 594.0s [seqkd=0.1142 n=117]
+step  3000/5000 | w= 480 bs=160 | loss= 0.0445 (ema= 0.0882) | lr=1.06e-04 | 4.94 steps/s | 607.9s [seqkd=0.0662 n=127]
+  [EVAL step=3000] REAL_VAL_CER=3.42% (ex=95.8%) | SCAN_SKEW_CER=10.60% (ex=75.0%) | LATINEXT_CER=2.32%
+step  3100/5000 | w= 480 bs=160 | loss= 0.0839 (ema= 0.0774) | lr=9.69e-05 | 4.97 steps/s | 624.2s [seqkd=0.0497 n=117]
+step  3200/5000 | w= 480 bs=160 | loss= 0.0320 (ema= 0.0822) | lr=8.84e-05 | 5.01 steps/s | 638.3s [seqkd=0.0722 n=131]
+step  3300/5000 | w= 480 bs=160 | loss= 0.0743 (ema= 0.0863) | lr=8.02e-05 | 5.04 steps/s | 654.5s [seqkd=0.1200 n=126]
+step  3400/5000 | w= 480 bs=160 | loss= 0.0752 (ema= 0.0785) | lr=7.22e-05 | 5.09 steps/s | 668.6s [seqkd=0.0961 n=118]
+step  3500/5000 | w= 480 bs=160 | loss= 0.0444 (ema= 0.0842) | lr=6.45e-05 | 5.13 steps/s | 682.7s [seqkd=0.0771 n=108]
+  [EVAL step=3500] REAL_VAL_CER=3.14% (ex=96.8%) | SCAN_SKEW_CER=10.41% (ex=75.2%) | LATINEXT_CER=2.31%
+  [EXPORT] New best (score=5.52%)! Saved /home/ubuntu/nebula-ocr/models/nebula-hyperturbo-1c-v1.6/nebula_nano_rec.onnx (2.72 MB FP32)
+step  3600/5000 | w= 480 bs=160 | loss= 0.0682 (ema= 0.0745) | lr=5.71e-05 | 5.16 steps/s | 698.2s [seqkd=0.1203 n=111]
+step  3700/5000 | w= 480 bs=160 | loss= 0.0354 (ema= 0.0807) | lr=5.01e-05 | 5.19 steps/s | 713.0s [seqkd=0.0712 n=125]
+step  3800/5000 | w= 480 bs=160 | loss= 0.0463 (ema= 0.0752) | lr=4.35e-05 | 5.22 steps/s | 727.8s [seqkd=0.1029 n=118]
+step  3900/5000 | w= 480 bs=160 | loss= 0.0522 (ema= 0.0751) | lr=3.73e-05 | 5.26 steps/s | 742.1s [seqkd=0.0587 n=116]
+step  4000/5000 | w= 480 bs=160 | loss= 0.0430 (ema= 0.0766) | lr=3.15e-05 | 5.28 steps/s | 758.2s [seqkd=0.0750 n=122]
+  [EVAL step=4000] REAL_VAL_CER=3.36% (ex=96.2%) | SCAN_SKEW_CER=10.52% (ex=74.8%) | LATINEXT_CER=2.29%
+step  4100/5000 | w= 480 bs=160 | loss= 0.0545 (ema= 0.0812) | lr=2.62e-05 | 5.30 steps/s | 773.6s [seqkd=0.0814 n=121]
+step  4200/5000 | w= 480 bs=160 | loss= 0.0637 (ema= 0.0853) | lr=2.14e-05 | 5.33 steps/s | 788.4s [seqkd=0.1152 n=117]
+step  4300/5000 | w= 480 bs=160 | loss= 0.0801 (ema= 0.0788) | lr=1.71e-05 | 5.36 steps/s | 802.7s [seqkd=0.0757 n=119]
+step  4400/5000 | w= 480 bs=160 | loss= 0.0848 (ema= 0.0833) | lr=1.34e-05 | 5.38 steps/s | 817.6s [seqkd=0.1045 n=125]
+step  4500/5000 | w= 480 bs=160 | loss= 0.0707 (ema= 0.0802) | lr=1.02e-05 | 5.41 steps/s | 831.8s [seqkd=0.1000 n=128]
+  [EVAL step=4500] REAL_VAL_CER=3.29% (ex=96.8%) | SCAN_SKEW_CER=10.27% (ex=75.8%) | LATINEXT_CER=2.34%
+step  4600/5000 | w= 480 bs=160 | loss= 0.0911 (ema= 0.0716) | lr=7.55e-06 | 5.43 steps/s | 847.1s [seqkd=0.1068 n=123]
+step  4700/5000 | w= 480 bs=160 | loss= 0.0471 (ema= 0.0785) | lr=5.48e-06 | 5.46 steps/s | 861.4s [seqkd=0.0693 n=126]
+step  4800/5000 | w= 480 bs=160 | loss= 0.0486 (ema= 0.0749) | lr=4.00e-06 | 5.48 steps/s | 875.6s [seqkd=0.0671 n=124]
+step  4900/5000 | w= 480 bs=160 | loss= 0.0645 (ema= 0.0947) | lr=3.10e-06 | 5.51 steps/s | 889.6s [seqkd=0.0618 n=127]
+step  5000/5000 | w= 480 bs=160 | loss= 0.0400 (ema= 0.0716) | lr=2.80e-06 | 5.53 steps/s | 903.7s [seqkd=0.0702 n=123]
+  [EVAL step=5000] REAL_VAL_CER=3.35% (ex=96.5%) | SCAN_SKEW_CER=10.33% (ex=75.8%) | LATINEXT_CER=2.37%
+[nebula-v1.6-scandeskew] DONE in 904.9s | best_score=5.52% | out=/home/ubuntu/nebula-ocr/models/nebula-hyperturbo-1c-v1.6

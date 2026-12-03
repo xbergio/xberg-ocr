@@ -1,0 +1,136 @@
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:68: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[nebula-struct-1c] Warm-started 246/246 exact tensors from /home/ubuntu/nebula-ocr/models/nebula-struct-1c/best_ema.pt
+[nebula-struct-1c] Params=3.454M | vocab=823
+[chartmath] Loaded im2latex-100k (CC0-1.0): train=52268, val=5770
+[chartmath] Loaded latex-ocr-styled (CC-BY-4.0) train: +70000
+[chartmath] Loaded latex-ocr-styled (CC-BY-4.0) validation: +1500
+[chartmath] Loaded ChartX (Apache-2.0, drop_prose=False): train=4217, val=300
+[nebula-struct-1c] Data: TSR(train=20995, val=671) | Math(train=122268, val=7270) | ChartX(train=1536, val=60)
+step     1/20000 | loss=1.990 ce0=0.798 box=0.0189 | lr=4.50e-06 | 0.07 steps/s | 13.5s
+step   200/20000 | loss=2.031 ce0=0.731 box=0.0288 | lr=4.52e-04 | 6.49 steps/s | 30.8s
+step   400/20000 | loss=2.216 ce0=0.802 box=0.0299 | lr=9.00e-04 | 8.23 steps/s | 48.6s
+step   600/20000 | loss=2.204 ce0=0.791 box=0.0318 | lr=9.00e-04 | 8.92 steps/s | 67.3s
+step   800/20000 | loss=2.275 ce0=0.780 box=0.0390 | lr=8.99e-04 | 9.38 steps/s | 85.3s
+step  1000/20000 | loss=2.142 ce0=0.760 box=0.0315 | lr=8.98e-04 | 9.56 steps/s | 104.6s
+step  1200/20000 | loss=2.162 ce0=0.758 box=0.0337 | lr=8.96e-04 | 9.74 steps/s | 123.2s
+step  1400/20000 | loss=2.173 ce0=0.748 box=0.0351 | lr=8.94e-04 | 9.88 steps/s | 141.6s
+step  1600/20000 | loss=2.182 ce0=0.739 box=0.0385 | lr=8.92e-04 | 10.00 steps/s | 160.0s
+step  1800/20000 | loss=2.303 ce0=0.798 box=0.0368 | lr=8.89e-04 | 10.12 steps/s | 177.8s
+step  2000/20000 | loss=2.207 ce0=0.772 box=0.0342 | lr=8.85e-04 | 10.18 steps/s | 196.5s
+  [EVAL step=2000] COMP=52.83% || TBL(Clean=80.37% IoU=48.8% | Deg=77.02% IoU=46.1% | 3.74t/s) || MATH(RealCER=97.56% ArchCER=74.49% ArchEx=0.0% | 3.07t/s) || CHART(CER=34.18% Ex=0.0% | 2.94t/s)
+  [BEST] Saved /home/ubuntu/nebula-ocr/models/nebula-struct-1c-v2/best_ema.pt (COMP=52.83%)
+step  2200/20000 | loss=2.048 ce0=0.731 box=0.0300 | lr=8.82e-04 | 9.21 steps/s | 238.8s
+step  2400/20000 | loss=2.084 ce0=0.716 box=0.0356 | lr=8.77e-04 | 9.36 steps/s | 256.5s
+step  2600/20000 | loss=2.064 ce0=0.750 box=0.0277 | lr=8.73e-04 | 9.46 steps/s | 274.9s
+step  2800/20000 | loss=2.153 ce0=0.752 box=0.0333 | lr=8.67e-04 | 9.56 steps/s | 292.8s
+step  3000/20000 | loss=2.182 ce0=0.766 box=0.0335 | lr=8.62e-04 | 9.66 steps/s | 310.5s
+step  3200/20000 | loss=2.126 ce0=0.755 box=0.0318 | lr=8.56e-04 | 9.71 steps/s | 329.7s
+step  3400/20000 | loss=2.104 ce0=0.735 box=0.0344 | lr=8.49e-04 | 9.74 steps/s | 349.2s
+step  3600/20000 | loss=2.070 ce0=0.732 box=0.0313 | lr=8.43e-04 | 9.80 steps/s | 367.3s
+step  3800/20000 | loss=2.155 ce0=0.734 box=0.0376 | lr=8.35e-04 | 9.86 steps/s | 385.6s
+step  4000/20000 | loss=2.037 ce0=0.693 box=0.0356 | lr=8.28e-04 | 9.88 steps/s | 404.7s
+  [EVAL step=4000] COMP=53.29% || TBL(Clean=81.91% IoU=51.0% | Deg=75.47% IoU=46.0% | 3.71t/s) || MATH(RealCER=87.17% ArchCER=80.62% ArchEx=0.0% | 2.86t/s) || CHART(CER=35.29% Ex=0.0% | 2.97t/s)
+  [BEST] Saved /home/ubuntu/nebula-ocr/models/nebula-struct-1c-v2/best_ema.pt (COMP=53.29%)
+step  4200/20000 | loss=2.005 ce0=0.734 box=0.0261 | lr=8.20e-04 | 9.44 steps/s | 444.8s
+step  4400/20000 | loss=2.184 ce0=0.778 box=0.0324 | lr=8.12e-04 | 9.49 steps/s | 463.7s
+step  4600/20000 | loss=2.025 ce0=0.696 box=0.0343 | lr=8.03e-04 | 9.53 steps/s | 482.8s
+step  4800/20000 | loss=2.113 ce0=0.746 box=0.0327 | lr=7.94e-04 | 9.57 steps/s | 501.7s
+step  5000/20000 | loss=2.069 ce0=0.742 box=0.0299 | lr=7.84e-04 | 9.61 steps/s | 520.0s
+step  5200/20000 | loss=1.906 ce0=0.695 box=0.0252 | lr=7.75e-04 | 9.65 steps/s | 539.0s
+step  5400/20000 | loss=1.967 ce0=0.697 box=0.0293 | lr=7.64e-04 | 9.70 steps/s | 556.7s
+step  5600/20000 | loss=2.101 ce0=0.719 box=0.0362 | lr=7.54e-04 | 9.73 steps/s | 575.7s
+step  5800/20000 | loss=2.114 ce0=0.721 box=0.0364 | lr=7.43e-04 | 9.76 steps/s | 594.2s
+step  6000/20000 | loss=1.981 ce0=0.704 box=0.0294 | lr=7.32e-04 | 9.78 steps/s | 613.5s
+  [EVAL step=6000] COMP=51.56% || TBL(Clean=86.50% IoU=54.8% | Deg=79.22% IoU=49.1% | 3.75t/s) || MATH(RealCER=105.76% ArchCER=86.47% ArchEx=0.0% | 2.73t/s) || CHART(CER=31.75% Ex=0.0% | 3.10t/s)
+step  6200/20000 | loss=1.969 ce0=0.699 box=0.0290 | lr=7.21e-04 | 9.46 steps/s | 655.4s
+step  6400/20000 | loss=2.015 ce0=0.717 box=0.0299 | lr=7.09e-04 | 9.49 steps/s | 674.4s
+step  6600/20000 | loss=2.060 ce0=0.728 box=0.0313 | lr=6.98e-04 | 9.52 steps/s | 693.3s
+step  6800/20000 | loss=1.958 ce0=0.711 box=0.0272 | lr=6.85e-04 | 9.55 steps/s | 711.9s
+step  7000/20000 | loss=1.899 ce0=0.690 box=0.0256 | lr=6.73e-04 | 9.59 steps/s | 730.3s
+step  7200/20000 | loss=2.006 ce0=0.709 box=0.0310 | lr=6.61e-04 | 9.62 steps/s | 748.8s
+step  7400/20000 | loss=1.950 ce0=0.699 box=0.0282 | lr=6.48e-04 | 9.65 steps/s | 767.1s
+step  7600/20000 | loss=1.816 ce0=0.654 box=0.0267 | lr=6.35e-04 | 9.68 steps/s | 785.4s
+step  7800/20000 | loss=2.027 ce0=0.719 box=0.0307 | lr=6.22e-04 | 9.71 steps/s | 803.4s
+step  8000/20000 | loss=1.939 ce0=0.670 box=0.0334 | lr=6.08e-04 | 9.72 steps/s | 823.3s
+  [EVAL step=8000] COMP=56.16% || TBL(Clean=88.78% IoU=54.5% | Deg=81.95% IoU=47.1% | 3.78t/s) || MATH(RealCER=106.34% ArchCER=75.53% ArchEx=0.0% | 2.45t/s) || CHART(CER=24.64% Ex=0.0% | 3.07t/s)
+  [BEST] Saved /home/ubuntu/nebula-ocr/models/nebula-struct-1c-v2/best_ema.pt (COMP=56.16%)
+step  8200/20000 | loss=1.962 ce0=0.709 box=0.0270 | lr=5.95e-04 | 9.49 steps/s | 864.3s
+step  8400/20000 | loss=1.932 ce0=0.703 box=0.0264 | lr=5.81e-04 | 9.52 steps/s | 882.3s
+step  8600/20000 | loss=1.930 ce0=0.690 box=0.0287 | lr=5.68e-04 | 9.54 steps/s | 901.1s
+step  8800/20000 | loss=1.898 ce0=0.689 box=0.0261 | lr=5.54e-04 | 9.57 steps/s | 919.3s
+step  9000/20000 | loss=1.864 ce0=0.680 box=0.0246 | lr=5.40e-04 | 9.60 steps/s | 937.6s
+step  9200/20000 | loss=1.844 ce0=0.674 box=0.0250 | lr=5.26e-04 | 9.63 steps/s | 955.7s
+step  9400/20000 | loss=1.863 ce0=0.693 box=0.0224 | lr=5.11e-04 | 9.66 steps/s | 973.5s
+step  9600/20000 | loss=1.943 ce0=0.703 box=0.0270 | lr=4.97e-04 | 9.68 steps/s | 991.3s
+step  9800/20000 | loss=1.919 ce0=0.697 box=0.0272 | lr=4.83e-04 | 9.70 steps/s | 1009.8s
+step 10000/20000 | loss=1.997 ce0=0.712 box=0.0294 | lr=4.69e-04 | 9.73 steps/s | 1027.9s
+  [EVAL step=10000] COMP=56.19% || TBL(Clean=88.61% IoU=60.7% | Deg=85.82% IoU=53.0% | 3.79t/s) || MATH(RealCER=113.99% ArchCER=77.26% ArchEx=0.0% | 2.50t/s) || CHART(CER=20.93% Ex=0.0% | 3.08t/s)
+  [BEST] Saved /home/ubuntu/nebula-ocr/models/nebula-struct-1c-v2/best_ema.pt (COMP=56.19%)
+step 10200/20000 | loss=1.797 ce0=0.648 box=0.0255 | lr=4.54e-04 | 9.54 steps/s | 1069.1s
+step 10400/20000 | loss=1.790 ce0=0.645 box=0.0254 | lr=4.40e-04 | 9.56 steps/s | 1087.5s
+step 10600/20000 | loss=1.764 ce0=0.648 box=0.0231 | lr=4.26e-04 | 9.59 steps/s | 1105.9s
+step 10800/20000 | loss=1.946 ce0=0.676 box=0.0327 | lr=4.12e-04 | 9.60 steps/s | 1125.1s
+step 11000/20000 | loss=1.870 ce0=0.703 box=0.0210 | lr=3.98e-04 | 9.62 steps/s | 1143.1s
+step 11200/20000 | loss=1.839 ce0=0.668 box=0.0254 | lr=3.83e-04 | 9.64 steps/s | 1161.9s
+step 11400/20000 | loss=1.742 ce0=0.644 box=0.0215 | lr=3.69e-04 | 9.66 steps/s | 1180.6s
+step 11600/20000 | loss=1.698 ce0=0.636 box=0.0208 | lr=3.55e-04 | 9.68 steps/s | 1198.9s
+step 11800/20000 | loss=1.770 ce0=0.649 box=0.0219 | lr=3.41e-04 | 9.69 steps/s | 1217.6s
+step 12000/20000 | loss=1.884 ce0=0.667 box=0.0290 | lr=3.28e-04 | 9.71 steps/s | 1235.5s
+  [EVAL step=12000] COMP=57.94% || TBL(Clean=90.19% IoU=61.0% | Deg=83.71% IoU=52.5% | 3.79t/s) || MATH(RealCER=105.03% ArchCER=80.21% ArchEx=0.0% | 2.54t/s) || CHART(CER=17.68% Ex=0.0% | 3.10t/s)
+  [BEST] Saved /home/ubuntu/nebula-ocr/models/nebula-struct-1c-v2/best_ema.pt (COMP=57.94%)
+step 12200/20000 | loss=1.813 ce0=0.663 box=0.0232 | lr=3.14e-04 | 9.55 steps/s | 1277.1s
+step 12400/20000 | loss=1.902 ce0=0.700 box=0.0247 | lr=3.01e-04 | 9.57 steps/s | 1295.2s
+step 12600/20000 | loss=1.894 ce0=0.695 box=0.0241 | lr=2.87e-04 | 9.59 steps/s | 1314.1s
+step 12800/20000 | loss=1.722 ce0=0.668 box=0.0167 | lr=2.74e-04 | 9.60 steps/s | 1333.6s
+step 13000/20000 | loss=1.748 ce0=0.651 box=0.0208 | lr=2.61e-04 | 9.61 steps/s | 1352.5s
+step 13200/20000 | loss=1.728 ce0=0.644 box=0.0209 | lr=2.48e-04 | 9.63 steps/s | 1370.9s
+step 13400/20000 | loss=1.865 ce0=0.681 box=0.0255 | lr=2.36e-04 | 9.64 steps/s | 1389.6s
+step 13600/20000 | loss=1.721 ce0=0.652 box=0.0190 | lr=2.24e-04 | 9.65 steps/s | 1408.8s
+step 13800/20000 | loss=1.764 ce0=0.666 box=0.0196 | lr=2.11e-04 | 9.67 steps/s | 1427.3s
+step 14000/20000 | loss=1.746 ce0=0.647 box=0.0216 | lr=2.00e-04 | 9.68 steps/s | 1445.8s
+  [EVAL step=14000] COMP=61.06% || TBL(Clean=91.74% IoU=64.0% | Deg=88.83% IoU=56.4% | 3.78t/s) || MATH(RealCER=106.08% ArchCER=71.81% ArchEx=0.0% | 2.57t/s) || CHART(CER=15.71% Ex=0.0% | 3.10t/s)
+  [BEST] Saved /home/ubuntu/nebula-ocr/models/nebula-struct-1c-v2/best_ema.pt (COMP=61.06%)
+step 14200/20000 | loss=1.741 ce0=0.661 box=0.0185 | lr=1.88e-04 | 9.55 steps/s | 1486.3s
+step 14400/20000 | loss=1.785 ce0=0.684 box=0.0185 | lr=1.77e-04 | 9.57 steps/s | 1504.7s
+step 14600/20000 | loss=1.711 ce0=0.622 box=0.0249 | lr=1.66e-04 | 9.59 steps/s | 1523.2s
+step 14800/20000 | loss=1.831 ce0=0.683 box=0.0212 | lr=1.55e-04 | 9.60 steps/s | 1541.5s
+step 15000/20000 | loss=1.784 ce0=0.669 box=0.0194 | lr=1.45e-04 | 9.62 steps/s | 1559.7s
+step 15200/20000 | loss=1.674 ce0=0.633 box=0.0179 | lr=1.34e-04 | 9.63 steps/s | 1578.5s
+step 15400/20000 | loss=1.948 ce0=0.683 box=0.0324 | lr=1.25e-04 | 9.64 steps/s | 1597.2s
+step 15600/20000 | loss=1.773 ce0=0.667 box=0.0201 | lr=1.15e-04 | 9.65 steps/s | 1615.8s
+step 15800/20000 | loss=1.731 ce0=0.641 box=0.0213 | lr=1.06e-04 | 9.66 steps/s | 1634.9s
+step 16000/20000 | loss=1.695 ce0=0.615 box=0.0236 | lr=9.75e-05 | 9.67 steps/s | 1654.1s
+  [EVAL step=16000] COMP=57.79% || TBL(Clean=91.33% IoU=64.5% | Deg=88.43% IoU=56.2% | 3.75t/s) || MATH(RealCER=116.27% ArchCER=83.16% ArchEx=0.0% | 2.57t/s) || CHART(CER=13.04% Ex=0.0% | 3.14t/s)
+step 16200/20000 | loss=1.681 ce0=0.619 box=0.0219 | lr=8.91e-05 | 9.56 steps/s | 1694.7s
+step 16400/20000 | loss=1.724 ce0=0.653 box=0.0189 | lr=8.11e-05 | 9.57 steps/s | 1713.8s
+step 16600/20000 | loss=1.625 ce0=0.606 box=0.0194 | lr=7.35e-05 | 9.58 steps/s | 1732.6s
+step 16800/20000 | loss=1.773 ce0=0.653 box=0.0224 | lr=6.63e-05 | 9.60 steps/s | 1750.4s
+step 17000/20000 | loss=1.716 ce0=0.645 box=0.0195 | lr=5.95e-05 | 9.61 steps/s | 1769.6s
+step 17200/20000 | loss=1.775 ce0=0.681 box=0.0176 | lr=5.31e-05 | 9.62 steps/s | 1787.8s
+step 17400/20000 | loss=1.734 ce0=0.653 box=0.0191 | lr=4.71e-05 | 9.63 steps/s | 1807.1s
+step 17600/20000 | loss=1.691 ce0=0.631 box=0.0215 | lr=4.16e-05 | 9.64 steps/s | 1825.5s
+step 17800/20000 | loss=1.650 ce0=0.629 box=0.0170 | lr=3.64e-05 | 9.65 steps/s | 1843.6s
+step 18000/20000 | loss=1.768 ce0=0.669 box=0.0204 | lr=3.17e-05 | 9.66 steps/s | 1863.7s
+  [EVAL step=18000] COMP=60.63% || TBL(Clean=92.95% IoU=65.8% | Deg=88.67% IoU=58.6% | 3.76t/s) || MATH(RealCER=103.12% ArchCER=80.62% ArchEx=0.0% | 2.48t/s) || CHART(CER=14.14% Ex=0.0% | 3.12t/s)
+step 18200/20000 | loss=1.623 ce0=0.628 box=0.0154 | lr=2.74e-05 | 9.55 steps/s | 1905.1s
+step 18400/20000 | loss=1.716 ce0=0.658 box=0.0183 | lr=2.36e-05 | 9.56 steps/s | 1923.8s
+step 18600/20000 | loss=1.601 ce0=0.620 box=0.0155 | lr=2.02e-05 | 9.57 steps/s | 1943.1s
+step 18800/20000 | loss=1.724 ce0=0.665 box=0.0174 | lr=1.72e-05 | 9.59 steps/s | 1961.3s
+step 19000/20000 | loss=1.607 ce0=0.615 box=0.0161 | lr=1.47e-05 | 9.59 steps/s | 1980.3s
+step 19200/20000 | loss=1.639 ce0=0.620 box=0.0184 | lr=1.27e-05 | 9.61 steps/s | 1998.4s
+step 19400/20000 | loss=1.569 ce0=0.598 box=0.0166 | lr=1.11e-05 | 9.62 steps/s | 2016.9s
+step 19600/20000 | loss=1.771 ce0=0.654 box=0.0236 | lr=9.92e-06 | 9.63 steps/s | 2035.0s
+step 19800/20000 | loss=1.652 ce0=0.615 box=0.0200 | lr=9.23e-06 | 9.64 steps/s | 2054.4s
+step 20000/20000 | loss=1.728 ce0=0.650 box=0.0201 | lr=9.00e-06 | 9.65 steps/s | 2071.9s
+  [EVAL step=20000] COMP=59.74% || TBL(Clean=92.72% IoU=66.8% | Deg=88.77% IoU=59.1% | 3.78t/s) || MATH(RealCER=105.58% ArchCER=83.48% ArchEx=0.0% | 2.53t/s) || CHART(CER=13.89% Ex=0.0% | 3.07t/s)
+/home/ubuntu/nebula-ocr/training/train_nebula_struct_1c.py:705: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(
+/home/ubuntu/nebula-ocr/training/train_nebula_struct_1c.py:714: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(
+[EXPORT NebulaStruct-1C] FP32=14.76 MB (enc=4.37, dec=10.39) -> INT8=5.63 MB (enc=1.97, dec=3.65)
+  [1C/1T INT8 TABLE] BitExact(K1==K4)=True | toks=149 in 38 steps (3.92 tok/step) | 47.9 ms/crop
+  [1C/1T INT8 MATH ] BitExact(K1==K4)=True | toks= 84 in 24 steps (3.50 tok/step) | 36.2 ms/crop
+  [1C/1T INT8 CHART] BitExact(K1==K4)=True | toks= 68 in 22 steps (3.09 tok/step) | 34.1 ms/crop
+  [BitExact Summary] 3/3 tasks bit-identical K1==K4!
+[nebula-struct-1c] DONE in 2095.9s | best_comp=61.06%

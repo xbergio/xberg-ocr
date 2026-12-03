@@ -1,0 +1,173 @@
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:68: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[SynthTablesV1] split=train: 9193 tables loaded
+[SynthTablesV1] split=val: 799 tables loaded
+[0;93m2026-12-01 18:20:12.795314797 [W:onnxruntime:, transformer_memcpy.cc:111 ApplyImpl] 2 Memcpy nodes are added to the graph PaddlePaddle Graph in PIR mode for CUDAExecutionProvider. It might have negative impact on performance (including unable to run CUDA graph). Set session_options.log_severity_level=1 to see the detail logs before this message.[m
+[0;93m2026-12-01 18:20:12.797118597 [W:onnxruntime:, transformer_memcpy.cc:111 ApplyImpl] 15 Memcpy nodes are added to the graph PaddlePaddle Graph in PIR mode for CUDAExecutionProvider. It might have negative impact on performance (including unable to run CUDA graph). Set session_options.log_severity_level=1 to see the detail logs before this message.[m
+[SLANet+ Teacher] Precomputed 9193 tables in 837.5s
+[0;93m2026-12-01 18:34:10.385631780 [W:onnxruntime:, transformer_memcpy.cc:111 ApplyImpl] 2 Memcpy nodes are added to the graph PaddlePaddle Graph in PIR mode for CUDAExecutionProvider. It might have negative impact on performance (including unable to run CUDA graph). Set session_options.log_severity_level=1 to see the detail logs before this message.[m
+[0;93m2026-12-01 18:34:10.387482730 [W:onnxruntime:, transformer_memcpy.cc:111 ApplyImpl] 15 Memcpy nodes are added to the graph PaddlePaddle Graph in PIR mode for CUDAExecutionProvider. It might have negative impact on performance (including unable to run CUDA graph). Set session_options.log_severity_level=1 to see the detail logs before this message.[m
+[SLANet+ Teacher] Precomputed 799 tables in 73.6s
+[NebulaTSR-Looped-v3] params=0.73M (~2.91 MB FP32) | T=400 | device=cuda
+step=    1/14000 loss=5.0549 lr=1.00e-05 elapsed=4.6s
+step=  100/14000 loss=1.3525 lr=5.05e-04 elapsed=10.9s
+step=  200/14000 loss=1.3044 lr=1.01e-03 elapsed=17.6s
+step=  300/14000 loss=1.8577 lr=1.51e-03 elapsed=24.8s
+step=  400/14000 loss=1.4405 lr=2.00e-03 elapsed=31.4s
+step=  500/14000 loss=1.3090 lr=2.00e-03 elapsed=37.9s
+step=  600/14000 loss=1.2862 lr=2.00e-03 elapsed=45.1s
+step=  700/14000 loss=1.3557 lr=2.00e-03 elapsed=51.7s
+step=  800/14000 loss=1.4202 lr=2.00e-03 elapsed=58.3s
+step=  900/14000 loss=1.4300 lr=1.99e-03 elapsed=65.5s
+step= 1000/14000 loss=1.4515 lr=1.99e-03 elapsed=72.1s
+[VAL step=1000] CER=39.70% | Exact=60.30% | BoxMAE=0.2148
+/home/ubuntu/nebula-ocr/training/train_nebula_tsr_looped_v3.py:97: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(
+[EXPORT] /home/ubuntu/nebula-ocr/models/nebula-tsr-looped-v3/nebula_tsr_looped_v3.onnx (2.96 MB single-file FP32, softmax + dynamic batch)
+step= 1100/14000 loss=1.3363 lr=1.99e-03 elapsed=82.5s
+step= 1200/14000 loss=1.3003 lr=1.98e-03 elapsed=89.5s
+step= 1300/14000 loss=1.2752 lr=1.98e-03 elapsed=95.5s
+step= 1400/14000 loss=1.3480 lr=1.97e-03 elapsed=101.5s
+step= 1500/14000 loss=1.4166 lr=1.97e-03 elapsed=108.3s
+step= 1600/14000 loss=1.3822 lr=1.96e-03 elapsed=114.3s
+step= 1700/14000 loss=1.3858 lr=1.96e-03 elapsed=120.3s
+step= 1800/14000 loss=1.4585 lr=1.95e-03 elapsed=127.1s
+step= 1900/14000 loss=1.2493 lr=1.94e-03 elapsed=133.1s
+step= 2000/14000 loss=1.2546 lr=1.93e-03 elapsed=139.1s
+[VAL step=2000] CER=40.00% | Exact=60.00% | BoxMAE=0.1882
+[EXPORT] /home/ubuntu/nebula-ocr/models/nebula-tsr-looped-v3/nebula_tsr_looped_v3.onnx (2.96 MB single-file FP32, softmax + dynamic batch)
+step= 2100/14000 loss=1.2785 lr=1.92e-03 elapsed=149.7s
+step= 2200/14000 loss=1.3257 lr=1.92e-03 elapsed=155.8s
+step= 2300/14000 loss=1.3794 lr=1.91e-03 elapsed=162.6s
+step= 2400/14000 loss=1.2720 lr=1.90e-03 elapsed=168.6s
+step= 2500/14000 loss=1.2078 lr=1.89e-03 elapsed=174.6s
+step= 2600/14000 loss=1.2436 lr=1.87e-03 elapsed=181.5s
+step= 2700/14000 loss=1.4692 lr=1.86e-03 elapsed=187.4s
+step= 2800/14000 loss=1.3549 lr=1.85e-03 elapsed=193.4s
+step= 2900/14000 loss=1.1250 lr=1.84e-03 elapsed=200.3s
+step= 3000/14000 loss=1.2429 lr=1.83e-03 elapsed=206.3s
+[VAL step=3000] CER=41.35% | Exact=58.65% | BoxMAE=0.1773
+[EXPORT] /home/ubuntu/nebula-ocr/models/nebula-tsr-looped-v3/nebula_tsr_looped_v3.onnx (2.96 MB single-file FP32, softmax + dynamic batch)
+step= 3100/14000 loss=1.2550 lr=1.81e-03 elapsed=216.1s
+step= 3200/14000 loss=1.3250 lr=1.80e-03 elapsed=222.8s
+step= 3300/14000 loss=1.3109 lr=1.79e-03 elapsed=228.8s
+step= 3400/14000 loss=1.2420 lr=1.77e-03 elapsed=234.8s
+step= 3500/14000 loss=1.2726 lr=1.76e-03 elapsed=241.7s
+step= 3600/14000 loss=1.3017 lr=1.74e-03 elapsed=247.7s
+step= 3700/14000 loss=1.1320 lr=1.73e-03 elapsed=253.7s
+step= 3800/14000 loss=1.3438 lr=1.71e-03 elapsed=260.5s
+step= 3900/14000 loss=1.2984 lr=1.69e-03 elapsed=266.5s
+step= 4000/14000 loss=1.2994 lr=1.68e-03 elapsed=272.5s
+[VAL step=4000] CER=39.91% | Exact=60.09% | BoxMAE=0.1898
+step= 4100/14000 loss=1.2005 lr=1.66e-03 elapsed=282.7s
+step= 4200/14000 loss=1.2721 lr=1.64e-03 elapsed=288.7s
+step= 4300/14000 loss=1.4362 lr=1.62e-03 elapsed=294.7s
+step= 4400/14000 loss=1.4829 lr=1.61e-03 elapsed=301.6s
+step= 4500/14000 loss=1.3180 lr=1.59e-03 elapsed=307.6s
+step= 4600/14000 loss=1.4333 lr=1.57e-03 elapsed=314.4s
+step= 4700/14000 loss=1.3407 lr=1.55e-03 elapsed=320.4s
+step= 4800/14000 loss=1.5405 lr=1.53e-03 elapsed=326.4s
+step= 4900/14000 loss=1.4092 lr=1.51e-03 elapsed=333.2s
+step= 5000/14000 loss=1.5189 lr=1.49e-03 elapsed=339.2s
+[VAL step=5000] CER=40.32% | Exact=59.68% | BoxMAE=0.1909
+step= 5100/14000 loss=1.4689 lr=1.47e-03 elapsed=348.6s
+step= 5200/14000 loss=1.3602 lr=1.45e-03 elapsed=355.4s
+step= 5300/14000 loss=1.2031 lr=1.43e-03 elapsed=361.5s
+step= 5400/14000 loss=1.4505 lr=1.41e-03 elapsed=367.5s
+step= 5500/14000 loss=1.4569 lr=1.39e-03 elapsed=374.3s
+step= 5600/14000 loss=1.3167 lr=1.37e-03 elapsed=380.3s
+step= 5700/14000 loss=1.3245 lr=1.35e-03 elapsed=386.3s
+step= 5800/14000 loss=1.5519 lr=1.32e-03 elapsed=393.2s
+step= 5900/14000 loss=1.5333 lr=1.30e-03 elapsed=399.2s
+step= 6000/14000 loss=1.1864 lr=1.28e-03 elapsed=405.2s
+[VAL step=6000] CER=40.44% | Exact=59.56% | BoxMAE=0.1840
+step= 6100/14000 loss=1.4086 lr=1.26e-03 elapsed=415.5s
+step= 6200/14000 loss=1.4521 lr=1.24e-03 elapsed=421.5s
+step= 6300/14000 loss=1.5052 lr=1.21e-03 elapsed=427.7s
+step= 6400/14000 loss=1.6227 lr=1.19e-03 elapsed=434.6s
+step= 6500/14000 loss=1.3263 lr=1.17e-03 elapsed=440.6s
+step= 6600/14000 loss=1.4017 lr=1.15e-03 elapsed=446.7s
+step= 6700/14000 loss=1.3300 lr=1.12e-03 elapsed=453.5s
+step= 6800/14000 loss=1.4203 lr=1.10e-03 elapsed=459.5s
+step= 6900/14000 loss=1.5950 lr=1.08e-03 elapsed=466.4s
+step= 7000/14000 loss=1.2841 lr=1.06e-03 elapsed=472.4s
+[VAL step=7000] CER=40.49% | Exact=59.51% | BoxMAE=0.1770
+[EXPORT] /home/ubuntu/nebula-ocr/models/nebula-tsr-looped-v3/nebula_tsr_looped_v3.onnx (2.96 MB single-file FP32, softmax + dynamic batch)
+step= 7100/14000 loss=1.3151 lr=1.03e-03 elapsed=482.2s
+step= 7200/14000 loss=1.4953 lr=1.01e-03 elapsed=489.1s
+step= 7300/14000 loss=1.3418 lr=9.87e-04 elapsed=495.1s
+step= 7400/14000 loss=1.5193 lr=9.64e-04 elapsed=501.2s
+step= 7500/14000 loss=1.2636 lr=9.41e-04 elapsed=508.0s
+step= 7600/14000 loss=1.2293 lr=9.19e-04 elapsed=514.1s
+step= 7700/14000 loss=1.6065 lr=8.96e-04 elapsed=520.1s
+step= 7800/14000 loss=1.4018 lr=8.73e-04 elapsed=527.0s
+step= 7900/14000 loss=1.2647 lr=8.51e-04 elapsed=533.0s
+step= 8000/14000 loss=1.6592 lr=8.28e-04 elapsed=539.0s
+[VAL step=8000] CER=38.88% | Exact=61.12% | BoxMAE=0.2078
+step= 8100/14000 loss=1.5107 lr=8.06e-04 elapsed=549.3s
+step= 8200/14000 loss=1.3400 lr=7.83e-04 elapsed=555.3s
+step= 8300/14000 loss=1.4639 lr=7.61e-04 elapsed=561.3s
+step= 8400/14000 loss=1.5385 lr=7.39e-04 elapsed=568.2s
+step= 8500/14000 loss=1.4183 lr=7.17e-04 elapsed=574.3s
+step= 8600/14000 loss=1.6317 lr=6.95e-04 elapsed=580.3s
+step= 8700/14000 loss=1.5102 lr=6.74e-04 elapsed=587.2s
+step= 8800/14000 loss=1.4029 lr=6.52e-04 elapsed=593.2s
+step= 8900/14000 loss=1.2869 lr=6.31e-04 elapsed=600.0s
+step= 9000/14000 loss=1.3852 lr=6.10e-04 elapsed=606.0s
+[VAL step=9000] CER=40.62% | Exact=59.38% | BoxMAE=0.1901
+step= 9100/14000 loss=1.4182 lr=5.89e-04 elapsed=615.4s
+step= 9200/14000 loss=1.3550 lr=5.69e-04 elapsed=622.2s
+step= 9300/14000 loss=1.2711 lr=5.48e-04 elapsed=628.3s
+step= 9400/14000 loss=1.2970 lr=5.28e-04 elapsed=634.4s
+step= 9500/14000 loss=1.4359 lr=5.08e-04 elapsed=641.2s
+step= 9600/14000 loss=1.4060 lr=4.89e-04 elapsed=647.2s
+step= 9700/14000 loss=1.7364 lr=4.70e-04 elapsed=653.2s
+step= 9800/14000 loss=1.2829 lr=4.51e-04 elapsed=659.9s
+step= 9900/14000 loss=1.2108 lr=4.32e-04 elapsed=665.9s
+step=10000/14000 loss=1.4080 lr=4.13e-04 elapsed=671.9s
+[VAL step=10000] CER=41.04% | Exact=58.96% | BoxMAE=0.1735
+step=10100/14000 loss=1.3429 lr=3.95e-04 elapsed=682.1s
+step=10200/14000 loss=1.2911 lr=3.78e-04 elapsed=688.1s
+step=10300/14000 loss=1.2643 lr=3.60e-04 elapsed=694.1s
+step=10400/14000 loss=1.4687 lr=3.43e-04 elapsed=700.9s
+step=10500/14000 loss=1.1897 lr=3.26e-04 elapsed=706.9s
+step=10600/14000 loss=1.5096 lr=3.10e-04 elapsed=712.9s
+step=10700/14000 loss=1.3747 lr=2.94e-04 elapsed=719.8s
+step=10800/14000 loss=1.4456 lr=2.78e-04 elapsed=725.8s
+step=10900/14000 loss=1.4400 lr=2.63e-04 elapsed=731.9s
+step=11000/14000 loss=1.1927 lr=2.48e-04 elapsed=738.6s
+[VAL step=11000] CER=41.27% | Exact=58.73% | BoxMAE=0.1744
+step=11100/14000 loss=1.5334 lr=2.34e-04 elapsed=748.1s
+step=11200/14000 loss=1.4515 lr=2.20e-04 elapsed=754.9s
+step=11300/14000 loss=1.4193 lr=2.06e-04 elapsed=760.9s
+step=11400/14000 loss=1.4330 lr=1.93e-04 elapsed=766.9s
+step=11500/14000 loss=1.4198 lr=1.81e-04 elapsed=773.8s
+step=11600/14000 loss=1.1928 lr=1.68e-04 elapsed=779.8s
+step=11700/14000 loss=1.3468 lr=1.56e-04 elapsed=785.8s
+step=11800/14000 loss=1.3049 lr=1.45e-04 elapsed=792.7s
+step=11900/14000 loss=1.3852 lr=1.34e-04 elapsed=798.7s
+step=12000/14000 loss=1.4418 lr=1.24e-04 elapsed=804.7s
+[VAL step=12000] CER=41.74% | Exact=58.26% | BoxMAE=0.1719
+step=12100/14000 loss=1.4013 lr=1.14e-04 elapsed=815.0s
+step=12200/14000 loss=1.4546 lr=1.04e-04 elapsed=821.0s
+step=12300/14000 loss=1.3411 lr=9.54e-05 elapsed=827.1s
+step=12400/14000 loss=1.3040 lr=8.69e-05 elapsed=833.9s
+step=12500/14000 loss=1.4412 lr=7.88e-05 elapsed=840.1s
+step=12600/14000 loss=1.4179 lr=7.13e-05 elapsed=846.1s
+step=12700/14000 loss=1.2166 lr=6.43e-05 elapsed=852.9s
+step=12800/14000 loss=1.3519 lr=5.78e-05 elapsed=858.9s
+step=12900/14000 loss=1.4242 lr=5.18e-05 elapsed=864.9s
+step=13000/14000 loss=1.3914 lr=4.63e-05 elapsed=871.8s
+[VAL step=13000] CER=42.30% | Exact=57.70% | BoxMAE=0.1713
+step=13100/14000 loss=1.4735 lr=4.13e-05 elapsed=881.2s
+step=13200/14000 loss=1.7531 lr=3.69e-05 elapsed=887.2s
+step=13300/14000 loss=1.5717 lr=3.29e-05 elapsed=894.0s
+step=13400/14000 loss=1.3262 lr=2.95e-05 elapsed=900.1s
+step=13500/14000 loss=1.3813 lr=2.66e-05 elapsed=906.9s
+step=13600/14000 loss=1.2215 lr=2.42e-05 elapsed=913.0s
+step=13700/14000 loss=1.1646 lr=2.24e-05 elapsed=919.0s
+step=13800/14000 loss=1.2664 lr=2.11e-05 elapsed=925.8s
+step=13900/14000 loss=1.4207 lr=2.03e-05 elapsed=931.8s
+step=14000/14000 loss=1.4167 lr=2.00e-05 elapsed=937.8s
+[VAL step=14000] CER=42.38% | Exact=57.62% | BoxMAE=0.1717
+[DONE] NebulaTSR-Looped-v3 best_score=32.95

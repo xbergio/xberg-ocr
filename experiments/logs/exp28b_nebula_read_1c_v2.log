@@ -1,0 +1,111 @@
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:68: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[nebula-read-1c] Unified vocab=5146 (EN slice=[0:332] space_id=331, World tail=[332:5146])
+[nebula-read-1c] Warm-started 139 trunk/refiner tensors + 5001/5146 exact CTC head rows from /home/ubuntu/nebula-ocr/models/nebula-world-1c-v4/best_ema.pt
+[nebula-read-1c] Params=2.142M
+[shard] Loaded  48032 real crops from docmatix_clean_train
+[shard] Loaded  11717 real crops from cordv2_clean_train
+[shard] Loaded  19151 real crops from olmocr_archival_train
+[shard] Loaded   1071 real crops from clean_commercial_val
+[IAM-HW] Loaded train=5882, val=600 real handwritten lines
+[NebulaWorld-v4] script=Latn ( 8 shards): train= 25700, val=300 (109.6s)
+[NebulaWorld-v4] script=Hans (10 shards): train= 25700, val=300 (110.4s)
+[NebulaWorld-v4] script=Deva ( 8 shards): train= 25700, val=300 (106.6s)
+[NebulaWorld-v4] script=Arab (10 shards): train= 25700, val=300 (117.0s)
+[NebulaWorld-v4] script=Jpan ( 8 shards): train= 25700, val=300 (106.5s)
+[nebula-read-1c] World extracted: train=128500, val=1500
+[nebula-read-1c] Loaded frozen v1.0-SOTA teacher (/home/ubuntu/nebula-ocr/models/nebula-sota-v1/best_ema.pt) for Clean->Degraded SeqKD
+  [STEP-0] 5SCRIPT=7.97% (Latn=5.7% Hans=5.6% Deva=3.8% Arab=18.5% Jpan=3.9%) || REAL=39.73% SKEW=63.12% IAM=54.50% TINY=23.23% LAT=25.26%
+step     1/14000 | w= 320 | loss=2.9160 | lr=3.25e-06 | 0.13 steps/s | 8.0s
+step   200/14000 | w= 320 | loss=1.0188 | lr=3.27e-04 | 1.95 steps/s | 102.3s
+step   400/14000 | w= 640 | loss=0.8375 | lr=6.50e-04 | 2.85 steps/s | 140.3s
+step   600/14000 | w= 320 | loss=0.8021 | lr=6.50e-04 | 3.51 steps/s | 170.7s
+step   800/14000 | w= 480 | loss=0.7372 | lr=6.49e-04 | 4.02 steps/s | 198.8s
+step  1000/14000 | w=1280 | loss=0.7507 | lr=6.47e-04 | 4.44 steps/s | 225.0s
+step  1200/14000 | w= 320 | loss=0.6872 | lr=6.45e-04 | 4.82 steps/s | 248.8s
+step  1400/14000 | w= 640 | loss=0.6913 | lr=6.41e-04 | 5.09 steps/s | 274.8s
+step  1600/14000 | w= 960 | loss=0.6651 | lr=6.38e-04 | 5.35 steps/s | 299.3s
+step  1800/14000 | w= 640 | loss=0.6606 | lr=6.33e-04 | 5.55 steps/s | 324.1s
+step  2000/14000 | w= 480 | loss=0.6294 | lr=6.28e-04 | 5.74 steps/s | 348.6s
+  [EVAL step=2000] COMP=17.15% || REAL=15.73% (ex=55.0%) SKEW=27.91% IAM=25.39% TINY=11.38% (ex=24.7%) LAT=7.09% || 5SCRIPT=9.84% (ex=40.5% | Latn=7.96% Hans=8.49% Deva=4.93% Arab=19.89% Jpan=5.83%)
+  [BEST] Saved /home/ubuntu/nebula-ocr/models/nebula-read-1c-v2/best_ema.pt (COMP=17.15%)
+step  2200/14000 | w=1280 | loss=0.7101 | lr=6.23e-04 | 5.86 steps/s | 375.6s
+step  2400/14000 | w= 480 | loss=0.6274 | lr=6.16e-04 | 6.01 steps/s | 399.4s
+step  2600/14000 | w= 320 | loss=0.6077 | lr=6.09e-04 | 6.12 steps/s | 424.7s
+step  2800/14000 | w= 480 | loss=0.6224 | lr=6.02e-04 | 6.26 steps/s | 447.3s
+step  3000/14000 | w= 480 | loss=0.6575 | lr=5.94e-04 | 6.35 steps/s | 472.2s
+step  3200/14000 | w= 320 | loss=0.6195 | lr=5.85e-04 | 6.45 steps/s | 496.0s
+step  3400/14000 | w= 480 | loss=0.6464 | lr=5.76e-04 | 6.52 steps/s | 521.2s
+step  3600/14000 | w= 320 | loss=0.6038 | lr=5.66e-04 | 6.60 steps/s | 545.8s
+step  3800/14000 | w= 320 | loss=0.5962 | lr=5.56e-04 | 6.68 steps/s | 569.3s
+step  4000/14000 | w= 480 | loss=0.6141 | lr=5.45e-04 | 6.75 steps/s | 592.7s
+  [EVAL step=4000] COMP=15.97% || REAL=14.48% (ex=56.7%) SKEW=26.75% IAM=22.43% TINY=10.33% (ex=27.3%) LAT=5.77% || 5SCRIPT=10.11% (ex=38.9% | Latn=7.77% Hans=8.54% Deva=5.37% Arab=20.83% Jpan=5.73%)
+  [BEST] Saved /home/ubuntu/nebula-ocr/models/nebula-read-1c-v2/best_ema.pt (COMP=15.97%)
+step  4200/14000 | w= 320 | loss=0.5886 | lr=5.34e-04 | 6.77 steps/s | 620.1s
+step  4400/14000 | w= 320 | loss=0.6101 | lr=5.22e-04 | 6.83 steps/s | 643.9s
+step  4600/14000 | w= 320 | loss=0.5683 | lr=5.10e-04 | 6.89 steps/s | 667.8s
+step  4800/14000 | w= 320 | loss=0.5771 | lr=4.98e-04 | 6.95 steps/s | 691.1s
+step  5000/14000 | w= 640 | loss=0.6188 | lr=4.85e-04 | 7.00 steps/s | 713.8s
+step  5200/14000 | w= 480 | loss=0.5521 | lr=4.72e-04 | 7.06 steps/s | 736.8s
+step  5400/14000 | w= 960 | loss=0.5421 | lr=4.58e-04 | 7.09 steps/s | 761.2s
+step  5600/14000 | w= 960 | loss=0.5644 | lr=4.44e-04 | 7.14 steps/s | 784.3s
+step  5800/14000 | w= 960 | loss=0.5642 | lr=4.30e-04 | 7.17 steps/s | 808.9s
+step  6000/14000 | w= 640 | loss=0.5956 | lr=4.16e-04 | 7.20 steps/s | 833.3s
+  [EVAL step=6000] COMP=15.20% || REAL=13.90% (ex=57.7%) SKEW=25.15% IAM=20.99% TINY=9.92% (ex=32.0%) LAT=4.91% || 5SCRIPT=10.07% (ex=40.3% | Latn=7.71% Hans=8.75% Deva=5.13% Arab=20.60% Jpan=6.10%)
+  [BEST] Saved /home/ubuntu/nebula-ocr/models/nebula-read-1c-v2/best_ema.pt (COMP=15.20%)
+step  6200/14000 | w= 640 | loss=0.5676 | lr=4.02e-04 | 7.19 steps/s | 862.0s
+step  6400/14000 | w= 480 | loss=0.5425 | lr=3.87e-04 | 7.23 steps/s | 885.0s
+step  6600/14000 | w= 640 | loss=0.5187 | lr=3.73e-04 | 7.27 steps/s | 908.2s
+step  6800/14000 | w= 640 | loss=0.5581 | lr=3.58e-04 | 7.30 steps/s | 931.2s
+step  7000/14000 | w=1280 | loss=0.5328 | lr=3.43e-04 | 7.33 steps/s | 954.9s
+step  7200/14000 | w= 640 | loss=0.5332 | lr=3.28e-04 | 7.36 steps/s | 978.4s
+step  7400/14000 | w= 320 | loss=0.5397 | lr=3.13e-04 | 7.38 steps/s | 1002.5s
+step  7600/14000 | w=1280 | loss=0.5139 | lr=2.99e-04 | 7.41 steps/s | 1025.6s
+step  7800/14000 | w= 480 | loss=0.5461 | lr=2.84e-04 | 7.44 steps/s | 1049.0s
+step  8000/14000 | w=1280 | loss=0.5210 | lr=2.69e-04 | 7.46 steps/s | 1072.1s
+  [EVAL step=8000] COMP=15.03% || REAL=14.01% (ex=59.7%) SKEW=25.41% IAM=20.22% TINY=9.64% (ex=34.7%) LAT=4.55% || 5SCRIPT=9.91% (ex=39.8% | Latn=7.27% Hans=8.32% Deva=5.17% Arab=20.25% Jpan=6.78%)
+  [BEST] Saved /home/ubuntu/nebula-ocr/models/nebula-read-1c-v2/best_ema.pt (COMP=15.03%)
+step  8200/14000 | w= 640 | loss=0.5234 | lr=2.55e-04 | 7.46 steps/s | 1099.2s
+step  8400/14000 | w= 480 | loss=0.5153 | lr=2.40e-04 | 7.48 steps/s | 1123.1s
+step  8600/14000 | w= 480 | loss=0.5459 | lr=2.26e-04 | 7.50 steps/s | 1146.8s
+step  8800/14000 | w=1280 | loss=0.5529 | lr=2.12e-04 | 7.52 steps/s | 1170.5s
+step  9000/14000 | w= 480 | loss=0.4904 | lr=1.98e-04 | 7.54 steps/s | 1193.3s
+step  9200/14000 | w= 960 | loss=0.5378 | lr=1.85e-04 | 7.56 steps/s | 1216.7s
+step  9400/14000 | w=1280 | loss=0.5274 | lr=1.72e-04 | 7.58 steps/s | 1240.9s
+step  9600/14000 | w= 640 | loss=0.5075 | lr=1.59e-04 | 7.60 steps/s | 1263.6s
+step  9800/14000 | w= 320 | loss=0.4806 | lr=1.46e-04 | 7.62 steps/s | 1286.7s
+step 10000/14000 | w= 320 | loss=0.5461 | lr=1.34e-04 | 7.63 steps/s | 1310.3s
+  [EVAL step=10000] COMP=14.58% || REAL=13.26% (ex=60.7%) SKEW=24.43% IAM=19.68% TINY=9.46% (ex=35.3%) LAT=4.66% || 5SCRIPT=9.94% (ex=40.3% | Latn=7.31% Hans=7.79% Deva=5.22% Arab=20.73% Jpan=6.69%)
+  [BEST] Saved /home/ubuntu/nebula-ocr/models/nebula-read-1c-v2/best_ema.pt (COMP=14.58%)
+step 10200/14000 | w= 960 | loss=0.4949 | lr=1.23e-04 | 7.62 steps/s | 1338.0s
+step 10400/14000 | w= 640 | loss=0.5011 | lr=1.11e-04 | 7.64 steps/s | 1361.7s
+step 10600/14000 | w= 960 | loss=0.5157 | lr=1.01e-04 | 7.65 steps/s | 1386.5s
+step 10800/14000 | w= 320 | loss=0.4704 | lr=9.05e-05 | 7.66 steps/s | 1409.9s
+step 11000/14000 | w= 480 | loss=0.4919 | lr=8.07e-05 | 7.68 steps/s | 1432.9s
+step 11200/14000 | w=1280 | loss=0.5282 | lr=7.15e-05 | 7.69 steps/s | 1457.3s
+step 11400/14000 | w= 960 | loss=0.5097 | lr=6.28e-05 | 7.70 steps/s | 1481.4s
+step 11600/14000 | w= 960 | loss=0.4937 | lr=5.47e-05 | 7.71 steps/s | 1505.0s
+step 11800/14000 | w= 640 | loss=0.4754 | lr=4.72e-05 | 7.72 steps/s | 1528.9s
+step 12000/14000 | w= 320 | loss=0.4854 | lr=4.02e-05 | 7.73 steps/s | 1552.0s
+  [EVAL step=12000] COMP=14.38% || REAL=13.16% (ex=61.3%) SKEW=24.17% IAM=19.39% TINY=9.17% (ex=36.3%) LAT=4.18% || 5SCRIPT=9.86% (ex=41.1% | Latn=7.09% Hans=8.35% Deva=5.07% Arab=20.53% Jpan=6.36%)
+  [BEST] Saved /home/ubuntu/nebula-ocr/models/nebula-read-1c-v2/best_ema.pt (COMP=14.38%)
+step 12200/14000 | w= 640 | loss=0.5085 | lr=3.39e-05 | 7.72 steps/s | 1580.0s
+step 12400/14000 | w= 640 | loss=0.5540 | lr=2.82e-05 | 7.73 steps/s | 1603.6s
+step 12600/14000 | w= 640 | loss=0.4703 | lr=2.32e-05 | 7.75 steps/s | 1626.7s
+step 12800/14000 | w= 960 | loss=0.5342 | lr=1.88e-05 | 7.75 steps/s | 1651.1s
+step 13000/14000 | w= 480 | loss=0.4866 | lr=1.50e-05 | 7.76 steps/s | 1674.9s
+step 13200/14000 | w= 640 | loss=0.4682 | lr=1.20e-05 | 7.77 steps/s | 1697.8s
+step 13400/14000 | w= 960 | loss=0.4925 | lr=9.59e-06 | 7.79 steps/s | 1720.6s
+step 13600/14000 | w= 640 | loss=0.4938 | lr=7.87e-06 | 7.80 steps/s | 1743.7s
+step 13800/14000 | w= 640 | loss=0.5219 | lr=6.84e-06 | 7.80 steps/s | 1768.6s
+step 14000/14000 | w= 960 | loss=0.4932 | lr=6.50e-06 | 7.82 steps/s | 1791.4s
+  [EVAL step=14000] COMP=14.26% || REAL=13.01% (ex=61.7%) SKEW=23.77% IAM=19.34% TINY=9.11% (ex=37.0%) LAT=4.31% || 5SCRIPT=9.80% (ex=41.0% | Latn=7.12% Hans=7.87% Deva=5.14% Arab=20.62% Jpan=6.16%)
+  [BEST] Saved /home/ubuntu/nebula-ocr/models/nebula-read-1c-v2/best_ema.pt (COMP=14.26%)
+/home/ubuntu/nebula-ocr/training/train_nebula_read_1c.py:444: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(
+[EXPORT nebula_read_1c    ] FP32=8.62 MB -> INT8=3.00 MB
+[EXPORT nebula_read_1c_en ] FP32=3.67 MB -> INT8=1.75 MB
+  [1C/1T EN-INT8   REAL_VAL(w=320)] CER=13.45% | 3.61 ms/line
+  [1C/1T EN-INT8   ULTRA_TINY(640)] CER=9.95% | 7.64 ms/line
+  [1C/1T FULL-INT8 5-SCRIPT(250)  ] CER=9.11% (Latn=5.6% Hans=7.2% Deva=5.0% Arab=19.4% Jpan=8.8%) | 10.71 ms/line
+[nebula-read-1c] DONE in 1800.7s | best_comp=14.26%

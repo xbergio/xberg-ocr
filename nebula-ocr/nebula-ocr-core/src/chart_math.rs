@@ -290,6 +290,42 @@ pub fn parse_chart_output(raw: &str) -> ParsedChartOutput {
     out
 }
 
+/// Sanitize decoded LaTeX for strict KaTeX compatibility (fixes `\sqrt{}{...}` empty first-arg
+/// artifacts, balances stray `{`/`}`, and trims trailing standalone punctuation).
+pub fn sanitize_math_latex(raw: &str) -> String {
+    let mut s = raw.trim().replace("\\sqrt{}{", "\\sqrt{");
+    while s.contains("\\sqrt {}{") {
+        s = s.replace("\\sqrt {}{", "\\sqrt{");
+    }
+    // Balance curly braces cleanly (skipping escaped `\{` / `\}`)
+    let mut depth: i32 = 0;
+    let mut balanced = String::with_capacity(s.len() + 4);
+    let mut prev_bs = false;
+    for ch in s.chars() {
+        if !prev_bs && ch == '{' {
+            depth += 1;
+            balanced.push(ch);
+        } else if !prev_bs && ch == '}' {
+            if depth > 0 {
+                depth -= 1;
+                balanced.push(ch);
+            }
+        } else {
+            balanced.push(ch);
+        }
+        prev_bs = ch == '\\' && !prev_bs;
+    }
+    for _ in 0..depth {
+        balanced.push('}');
+    }
+    let trimmed = balanced.trim();
+    let trimmed = trimmed
+        .strip_suffix("\\ .")
+        .or_else(|| trimmed.strip_suffix("\\ ,"))
+        .unwrap_or(trimmed);
+    trimmed.trim().to_string()
+}
+
 /// In-process 4-Token MTP Chart & Math OCR engine.
 pub struct NebulaChartMathEngine {
     encoder: OrtInfer,
@@ -488,7 +524,11 @@ impl NebulaChartMathEngine {
                 }
             }
         }
-        Ok(out.trim().to_string())
+        if matches!(mode, ChartMathMode::Math) {
+            Ok(sanitize_math_latex(&out))
+        } else {
+            Ok(out.trim().to_string())
+        }
     }
 }
 
@@ -519,5 +559,14 @@ mod tests {
         assert!((arr[[0, 0, 96, 0]] - 1.0).abs() < 1e-5);
         // Center should be pure black (-1.0)
         assert!((arr[[0, 0, 96, 192]] + 1.0).abs() < 1e-5);
+    }
+
+    #[test]
+    fn sanitize_math_latex_fixes_sqrt_and_braces() {
+        assert_eq!(
+            sanitize_math_latex(r"\frac{\sqrt{}{a^2-x^2}}{2}} \ ."),
+            r"\frac{\sqrt{a^2-x^2}}{2}"
+        );
+        assert_eq!(sanitize_math_latex(r"\frac{a}{b"), r"\frac{a}{b}");
     }
 }

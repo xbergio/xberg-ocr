@@ -1,0 +1,131 @@
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:68: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[NebulaWorld-v4] script=Latn ( 8 shards): train= 54700, val=300 (238.1s)
+[NebulaWorld-v4] script=Hans (10 shards): train= 54700, val=300 (246.6s)
+[NebulaWorld-v4] script=Deva ( 8 shards): train= 52985, val=300 (216.4s)
+[NebulaWorld-v4] script=Arab (10 shards): train= 54700, val=300 (252.8s)
+[NebulaWorld-v4] script=Jpan ( 8 shards): train= 54700, val=300 (215.1s)
+[NebulaWorld-v4] total train=271785 | val=1500 | vocab=5001
+  val OOV Latn: 0.000%
+  val OOV Hans: 0.212%
+  val OOV Deva: 0.007%
+  val OOV Arab: 0.024%
+  val OOV Jpan: 0.100%
+[NebulaWorld-v4] params=2.10M (~8.42 MB FP32, ~2.63 MB INT8) | device=cuda
+step     1/32000 | w= 640 bs=160 | loss=33.9807 (ema=33.9807) | lr=2.50e-06 | 0.11 steps/s | 8.8s
+step   400/32000 | w= 960 bs=120 | loss=5.5384 (ema=5.4029) | lr=1.00e-03 | 5.95 steps/s | 67.2s
+step   800/32000 | w= 960 bs=120 | loss=3.4325 (ema=3.4529) | lr=2.00e-03 | 7.35 steps/s | 108.8s
+step  1200/32000 | w= 960 bs=120 | loss=2.1028 (ema=2.0101) | lr=2.00e-03 | 7.90 steps/s | 151.8s
+step  1600/32000 | w= 640 bs=160 | loss=1.4858 (ema=1.5876) | lr=2.00e-03 | 8.30 steps/s | 192.9s
+step  2000/32000 | w= 640 bs=160 | loss=1.3539 (ema=1.2940) | lr=1.99e-03 | 8.53 steps/s | 234.5s
+  [VAL step=2000] CER=22.87% | Exact=12.73% | Latn:17.28% | Hans:31.89% | Deva:17.05% | Arab:30.23% | Jpan:19.63%
+/home/ubuntu/nebula-ocr/training/train_nebula_world_1c_v4.py:471: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(
+  [EXPORT] fp32=8.47 MB | MatMul/Gemm int8=2.97 MB | vocab=5001
+step  2400/32000 | w= 960 bs=120 | loss=1.4388 (ema=1.2488) | lr=1.99e-03 | 8.49 steps/s | 282.7s
+step  2800/32000 | w= 320 bs=160 | loss=0.8107 (ema=1.0885) | lr=1.98e-03 | 8.60 steps/s | 325.4s
+step  3200/32000 | w= 640 bs=160 | loss=0.9413 (ema=1.0735) | lr=1.97e-03 | 8.71 steps/s | 367.3s
+step  3600/32000 | w=1280 bs= 88 | loss=1.1861 (ema=0.9496) | lr=1.96e-03 | 8.78 steps/s | 409.8s
+step  4000/32000 | w= 320 bs=160 | loss=0.7065 (ema=0.9413) | lr=1.95e-03 | 8.83 steps/s | 452.9s
+  [VAL step=4000] CER=15.67% | Exact=23.47% | Latn:11.86% | Hans:18.95% | Deva:10.82% | Arab:24.73% | Jpan:11.94%
+  [EXPORT] fp32=8.47 MB | MatMul/Gemm int8=2.97 MB | vocab=5001
+step  4400/32000 | w= 640 bs=160 | loss=0.6892 (ema=0.8383) | lr=1.94e-03 | 8.86 steps/s | 496.4s
+step  4800/32000 | w= 960 bs=120 | loss=0.9354 (ema=0.7562) | lr=1.92e-03 | 8.91 steps/s | 538.9s
+step  5200/32000 | w= 480 bs=160 | loss=0.7815 (ema=0.8382) | lr=1.90e-03 | 8.96 steps/s | 580.5s
+step  5600/32000 | w= 320 bs=160 | loss=0.4968 (ema=0.8732) | lr=1.89e-03 | 8.99 steps/s | 622.9s
+step  6000/32000 | w= 960 bs=120 | loss=0.8233 (ema=0.7732) | lr=1.87e-03 | 9.04 steps/s | 663.8s
+  [VAL step=6000] CER=13.03% | Exact=30.20% | Latn:9.92% | Hans:14.46% | Deva:8.28% | Arab:22.41% | Jpan:9.63%
+  [EXPORT] fp32=8.47 MB | MatMul/Gemm int8=2.97 MB | vocab=5001
+step  6400/32000 | w= 320 bs=160 | loss=0.5386 (ema=0.7189) | lr=1.85e-03 | 9.05 steps/s | 707.6s
+step  6800/32000 | w= 480 bs=160 | loss=0.6616 (ema=0.7598) | lr=1.82e-03 | 9.06 steps/s | 750.2s
+step  7200/32000 | w=1280 bs= 88 | loss=1.0300 (ema=0.7247) | lr=1.80e-03 | 9.10 steps/s | 791.5s
+step  7600/32000 | w= 320 bs=160 | loss=0.4797 (ema=0.7668) | lr=1.78e-03 | 9.11 steps/s | 834.3s
+step  8000/32000 | w= 320 bs=160 | loss=0.4449 (ema=0.7280) | lr=1.75e-03 | 9.13 steps/s | 876.7s
+  [VAL step=8000] CER=12.40% | Exact=31.13% | Latn:9.02% | Hans:13.44% | Deva:7.58% | Arab:22.19% | Jpan:9.40%
+  [EXPORT] fp32=8.47 MB | MatMul/Gemm int8=2.97 MB | vocab=5001
+step  8400/32000 | w= 320 bs=160 | loss=0.5675 (ema=0.6722) | lr=1.72e-03 | 9.14 steps/s | 919.5s
+step  8800/32000 | w= 320 bs=160 | loss=0.3847 (ema=0.6530) | lr=1.70e-03 | 9.14 steps/s | 962.4s
+step  9200/32000 | w= 320 bs=160 | loss=0.5313 (ema=0.6469) | lr=1.67e-03 | 9.16 steps/s | 1004.5s
+step  9600/32000 | w= 960 bs=120 | loss=0.7590 (ema=0.6637) | lr=1.64e-03 | 9.19 steps/s | 1045.0s
+step 10000/32000 | w= 320 bs=160 | loss=0.4033 (ema=0.6041) | lr=1.60e-03 | 9.19 steps/s | 1087.9s
+  [VAL step=10000] CER=11.07% | Exact=34.20% | Latn:8.53% | Hans:11.15% | Deva:6.41% | Arab:20.63% | Jpan:7.92%
+  [EXPORT] fp32=8.47 MB | MatMul/Gemm int8=2.97 MB | vocab=5001
+step 10400/32000 | w=1280 bs= 88 | loss=1.0954 (ema=0.6416) | lr=1.57e-03 | 9.19 steps/s | 1131.7s
+step 10800/32000 | w= 320 bs=160 | loss=0.5478 (ema=0.6264) | lr=1.54e-03 | 9.21 steps/s | 1173.3s
+step 11200/32000 | w= 320 bs=160 | loss=0.3168 (ema=0.5855) | lr=1.51e-03 | 9.22 steps/s | 1215.2s
+step 11600/32000 | w=1280 bs= 88 | loss=0.9203 (ema=0.6791) | lr=1.47e-03 | 9.23 steps/s | 1257.2s
+step 12000/32000 | w= 320 bs=160 | loss=0.4120 (ema=0.6249) | lr=1.43e-03 | 9.23 steps/s | 1300.3s
+  [VAL step=12000] CER=10.77% | Exact=36.13% | Latn:7.72% | Hans:11.77% | Deva:6.11% | Arab:20.33% | Jpan:7.31%
+  [EXPORT] fp32=8.47 MB | MatMul/Gemm int8=2.97 MB | vocab=5001
+step 12400/32000 | w=1280 bs= 88 | loss=0.8629 (ema=0.6081) | lr=1.40e-03 | 9.22 steps/s | 1345.6s
+step 12800/32000 | w= 640 bs=160 | loss=0.6834 (ema=0.5658) | lr=1.36e-03 | 9.22 steps/s | 1388.0s
+step 13200/32000 | w=1280 bs= 88 | loss=1.1727 (ema=0.6148) | lr=1.32e-03 | 9.23 steps/s | 1430.0s
+step 13600/32000 | w= 320 bs=160 | loss=0.3698 (ema=0.6213) | lr=1.29e-03 | 9.24 steps/s | 1472.2s
+step 14000/32000 | w= 640 bs=160 | loss=0.5186 (ema=0.6129) | lr=1.25e-03 | 9.25 steps/s | 1513.6s
+  [VAL step=14000] CER=9.96% | Exact=39.73% | Latn:7.08% | Hans:10.23% | Deva:5.65% | Arab:19.33% | Jpan:6.81%
+  [EXPORT] fp32=8.47 MB | MatMul/Gemm int8=2.97 MB | vocab=5001
+step 14400/32000 | w= 960 bs=120 | loss=0.6559 (ema=0.5452) | lr=1.21e-03 | 9.25 steps/s | 1556.2s
+step 14800/32000 | w=1280 bs= 88 | loss=1.0402 (ema=0.5618) | lr=1.17e-03 | 9.26 steps/s | 1598.9s
+step 15200/32000 | w= 320 bs=160 | loss=0.2844 (ema=0.5217) | lr=1.13e-03 | 9.25 steps/s | 1642.7s
+step 15600/32000 | w= 960 bs=120 | loss=0.6002 (ema=0.4978) | lr=1.09e-03 | 9.26 steps/s | 1684.9s
+step 16000/32000 | w= 640 bs=160 | loss=0.4687 (ema=0.5206) | lr=1.05e-03 | 9.27 steps/s | 1726.1s
+  [VAL step=16000] CER=9.57% | Exact=40.60% | Latn:6.86% | Hans:10.05% | Deva:5.35% | Arab:18.84% | Jpan:5.92%
+  [EXPORT] fp32=8.47 MB | MatMul/Gemm int8=2.97 MB | vocab=5001
+step 16400/32000 | w= 480 bs=160 | loss=0.4721 (ema=0.5311) | lr=1.01e-03 | 9.26 steps/s | 1770.2s
+step 16800/32000 | w= 480 bs=160 | loss=0.6478 (ema=0.5504) | lr=9.70e-04 | 9.27 steps/s | 1811.7s
+step 17200/32000 | w=1280 bs= 88 | loss=1.0569 (ema=0.5824) | lr=9.30e-04 | 9.28 steps/s | 1853.6s
+step 17600/32000 | w= 320 bs=160 | loss=0.4339 (ema=0.4869) | lr=8.91e-04 | 9.28 steps/s | 1895.8s
+step 18000/32000 | w= 640 bs=160 | loss=0.5013 (ema=0.5410) | lr=8.51e-04 | 9.29 steps/s | 1938.3s
+  [VAL step=18000] CER=9.18% | Exact=41.33% | Latn:6.46% | Hans:9.17% | Deva:4.71% | Arab:18.85% | Jpan:5.92%
+  [EXPORT] fp32=8.47 MB | MatMul/Gemm int8=2.97 MB | vocab=5001
+step 18400/32000 | w= 640 bs=160 | loss=0.6200 (ema=0.4945) | lr=8.12e-04 | 9.28 steps/s | 1982.1s
+step 18800/32000 | w= 480 bs=160 | loss=0.5383 (ema=0.4826) | lr=7.73e-04 | 9.28 steps/s | 2025.0s
+step 19200/32000 | w= 960 bs=120 | loss=0.6928 (ema=0.5043) | lr=7.35e-04 | 9.29 steps/s | 2067.8s
+step 19600/32000 | w=1280 bs= 88 | loss=0.9594 (ema=0.5585) | lr=6.97e-04 | 9.29 steps/s | 2110.9s
+step 20000/32000 | w= 480 bs=160 | loss=0.4381 (ema=0.4953) | lr=6.59e-04 | 9.29 steps/s | 2152.9s
+  [VAL step=20000] CER=8.92% | Exact=42.33% | Latn:6.45% | Hans:9.13% | Deva:4.43% | Arab:18.08% | Jpan:5.83%
+  [EXPORT] fp32=8.47 MB | MatMul/Gemm int8=2.97 MB | vocab=5001
+step 20400/32000 | w= 640 bs=160 | loss=0.7054 (ema=0.5487) | lr=6.22e-04 | 9.28 steps/s | 2197.2s
+step 20800/32000 | w=1280 bs= 88 | loss=0.7487 (ema=0.5628) | lr=5.86e-04 | 9.29 steps/s | 2239.0s
+step 21200/32000 | w=1280 bs= 88 | loss=0.8287 (ema=0.4451) | lr=5.50e-04 | 9.29 steps/s | 2282.8s
+step 21600/32000 | w= 320 bs=160 | loss=0.3372 (ema=0.5378) | lr=5.15e-04 | 9.29 steps/s | 2326.1s
+step 22000/32000 | w= 320 bs=160 | loss=0.3144 (ema=0.4938) | lr=4.81e-04 | 9.29 steps/s | 2368.7s
+  [VAL step=22000] CER=8.52% | Exact=43.60% | Latn:5.85% | Hans:8.40% | Deva:4.30% | Arab:17.70% | Jpan:5.62%
+  [EXPORT] fp32=8.47 MB | MatMul/Gemm int8=2.97 MB | vocab=5001
+step 22400/32000 | w= 320 bs=160 | loss=0.4219 (ema=0.4886) | lr=4.48e-04 | 9.28 steps/s | 2412.5s
+step 22800/32000 | w=1280 bs= 88 | loss=0.8042 (ema=0.5084) | lr=4.15e-04 | 9.29 steps/s | 2455.3s
+step 23200/32000 | w= 640 bs=160 | loss=0.4233 (ema=0.4637) | lr=3.84e-04 | 9.29 steps/s | 2497.9s
+step 23600/32000 | w= 480 bs=160 | loss=0.4317 (ema=0.4580) | lr=3.54e-04 | 9.29 steps/s | 2540.4s
+step 24000/32000 | w= 480 bs=160 | loss=0.4339 (ema=0.4642) | lr=3.24e-04 | 9.29 steps/s | 2582.5s
+  [VAL step=24000] CER=8.48% | Exact=44.07% | Latn:5.87% | Hans:8.40% | Deva:4.10% | Arab:17.86% | Jpan:5.39%
+  [EXPORT] fp32=8.47 MB | MatMul/Gemm int8=2.97 MB | vocab=5001
+step 24400/32000 | w= 960 bs=120 | loss=0.6423 (ema=0.4597) | lr=2.96e-04 | 9.29 steps/s | 2626.6s
+step 24800/32000 | w= 480 bs=160 | loss=0.3878 (ema=0.4169) | lr=2.69e-04 | 9.29 steps/s | 2669.2s
+step 25200/32000 | w= 320 bs=160 | loss=0.3162 (ema=0.4346) | lr=2.43e-04 | 9.30 steps/s | 2710.4s
+step 25600/32000 | w= 480 bs=160 | loss=0.3719 (ema=0.4708) | lr=2.19e-04 | 9.30 steps/s | 2752.6s
+step 26000/32000 | w= 640 bs=160 | loss=0.5811 (ema=0.4216) | lr=1.95e-04 | 9.30 steps/s | 2794.5s
+  [VAL step=26000] CER=8.30% | Exact=44.33% | Latn:5.83% | Hans:8.32% | Deva:4.01% | Arab:17.32% | Jpan:5.32%
+  [EXPORT] fp32=8.47 MB | MatMul/Gemm int8=2.97 MB | vocab=5001
+step 26400/32000 | w= 480 bs=160 | loss=0.3765 (ema=0.4477) | lr=1.73e-04 | 9.30 steps/s | 2839.0s
+step 26800/32000 | w= 480 bs=160 | loss=0.4810 (ema=0.4302) | lr=1.53e-04 | 9.30 steps/s | 2882.8s
+step 27200/32000 | w= 320 bs=160 | loss=0.2646 (ema=0.4454) | lr=1.33e-04 | 9.30 steps/s | 2925.1s
+step 27600/32000 | w= 640 bs=160 | loss=0.3988 (ema=0.4315) | lr=1.16e-04 | 9.30 steps/s | 2967.4s
+step 28000/32000 | w=1280 bs= 88 | loss=0.7311 (ema=0.4219) | lr=9.93e-05 | 9.31 steps/s | 3008.8s
+  [VAL step=28000] CER=8.23% | Exact=44.67% | Latn:5.75% | Hans:8.16% | Deva:3.87% | Arab:17.50% | Jpan:5.11%
+  [EXPORT] fp32=8.47 MB | MatMul/Gemm int8=2.97 MB | vocab=5001
+step 28400/32000 | w=1280 bs= 88 | loss=0.6703 (ema=0.4389) | lr=8.44e-05 | 9.30 steps/s | 3052.9s
+step 28800/32000 | w= 320 bs=160 | loss=0.3523 (ema=0.4493) | lr=7.10e-05 | 9.31 steps/s | 3094.5s
+step 29200/32000 | w= 960 bs=120 | loss=0.6403 (ema=0.4652) | lr=5.91e-05 | 9.31 steps/s | 3137.4s
+step 29600/32000 | w= 640 bs=160 | loss=0.3815 (ema=0.4683) | lr=4.88e-05 | 9.31 steps/s | 3179.5s
+step 30000/32000 | w= 320 bs=160 | loss=0.3311 (ema=0.4922) | lr=4.00e-05 | 9.31 steps/s | 3222.6s
+  [VAL step=30000] CER=8.26% | Exact=44.67% | Latn:5.64% | Hans:8.36% | Deva:3.90% | Arab:17.53% | Jpan:5.14%
+step 30400/32000 | w=1280 bs= 88 | loss=0.6783 (ema=0.4245) | lr=3.28e-05 | 9.31 steps/s | 3265.1s
+step 30800/32000 | w= 640 bs=160 | loss=0.4668 (ema=0.3996) | lr=2.72e-05 | 9.31 steps/s | 3306.5s
+step 31200/32000 | w= 320 bs=160 | loss=0.2472 (ema=0.4302) | lr=2.32e-05 | 9.32 steps/s | 3348.4s
+step 31600/32000 | w= 320 bs=160 | loss=0.2469 (ema=0.4611) | lr=2.08e-05 | 9.32 steps/s | 3390.7s
+step 32000/32000 | w= 320 bs=160 | loss=0.2495 (ema=0.4659) | lr=2.00e-05 | 9.32 steps/s | 3434.8s
+  [VAL step=32000] CER=8.23% | Exact=45.07% | Latn:5.66% | Hans:8.08% | Deva:3.92% | Arab:17.54% | Jpan:5.19%
+[NebulaWorld-v4] Verifying final Strict 1C/1T CPU FP32 vs INT8 across all 5 scripts...
+  [1C/1T FP32] Overall CER=8.01% | 13.15 ms/line | Latn:5.25% | Hans:11.62% | Deva:4.64% | Arab:14.92% | Jpan:2.96%
+  [1C/1T INT8] Overall CER=7.97% | 10.56 ms/line | Latn:5.33% | Hans:11.88% | Deva:4.44% | Arab:14.83% | Jpan:2.68%
+[NebulaWorld-v4] DONE in 3443.3s | best_cer=8.23% | out=/home/ubuntu/nebula-ocr/models/nebula-world-1c-v4

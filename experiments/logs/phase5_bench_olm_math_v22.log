@@ -1,0 +1,263 @@
+[liteparse] extract: 12110.7ms (1 pages)
+[liteparse] ocr: 4.4ms
+[liteparse] nebula table/layout: 3025.7ms over 1 pages (0 tables)
+[liteparse] project: 3026.3ms
+[liteparse] markdown: 0.7ms
+[liteparse] total: 15157.0ms
+[liteparse] extract: 10.4ms (1 pages)
+[liteparse] ocr: 4.4ms
+[liteparse] nebula table/layout: 91.8ms over 1 pages (0 tables)
+[liteparse] project: 92.3ms
+[liteparse] markdown: 0.7ms
+[liteparse] total: 123.0ms
+[liteparse] extract: 5.4ms (1 pages)
+[liteparse] ocr: 1863.6ms
+[liteparse] nebula table/layout: 82.2ms over 1 pages (0 tables)
+[liteparse] project: 82.6ms
+[liteparse] markdown: 0.3ms
+[liteparse] total: 1967.5ms
+[liteparse] extract: 0.3ms (1 pages)
+[liteparse] ocr: 1019.5ms
+[liteparse] nebula table/layout: 79.8ms over 1 pages (0 tables)
+[liteparse] project: 80.7ms
+[liteparse] markdown: 2.4ms
+[liteparse] total: 1129.3ms
+[liteparse] extract: 7.2ms (1 pages)
+[liteparse] ocr: 4.5ms
+[liteparse] nebula table/layout: 82.8ms over 1 pages (0 tables)
+[liteparse] project: 83.8ms
+[liteparse] markdown: 1.3ms
+[liteparse] total: 111.6ms
+[liteparse] extract: 0.3ms (1 pages)
+[liteparse] ocr: 500.5ms
+[liteparse] nebula table/layout: 80.2ms over 1 pages (0 tables)
+[liteparse] project: 80.6ms
+[liteparse] markdown: 0.3ms
+[liteparse] total: 624.9ms
+[liteparse] extract: 0.2ms (1 pages)
+[liteparse] ocr: 237.0ms
+[liteparse] nebula table/layout: 666.7ms over 1 pages (0 tables)
+[liteparse] project: 667.2ms
+[liteparse] markdown: 0.4ms
+[liteparse] total: 933.6ms
+[liteparse] extract: 13.1ms (1 pages)
+[liteparse] ocr: 412.1ms
+[liteparse] nebula table/layout: 350.5ms over 1 pages (2 tables)
+[liteparse] project: 351.4ms
+[liteparse] markdown: 0.9ms
+[liteparse] total: 868.0ms
+[liteparse] extract: 19.2ms (1 pages)
+[liteparse] ocr: 303.6ms
+[liteparse] nebula table/layout: 85.4ms over 1 pages (0 tables)
+[liteparse] project: 86.8ms
+[liteparse] markdown: 3.9ms
+[liteparse] total: 468.9ms
+[liteparse] extract: 8.6ms (1 pages)
+[liteparse] ocr: 5.9ms
+[liteparse] nebula table/layout: 82.4ms over 1 pages (0 tables)
+[liteparse] project: 84.9ms
+[liteparse] markdown: 1.6ms
+[liteparse] total: 114.2ms
+[liteparse] extract: 0.2ms (1 pages)
+[liteparse] ocr: 534.1ms
+[liteparse] nebula table/layout: 84.4ms over 1 pages (0 tables)
+[liteparse] project: 85.4ms
+[liteparse] markdown: 2.4ms
+[liteparse] total: 650.3ms
+[liteparse] extract: 6.8ms (1 pages)
+[liteparse] ocr: 3.8ms
+[liteparse] nebula table/layout: 80.9ms over 1 pages (0 tables)
+[liteparse] project: 81.9ms
+[liteparse] markdown: 1.7ms
+[liteparse] total: 109.9ms
+[liteparse] extract: 0.3ms (1 pages)
+[liteparse] ocr: 428.7ms
+[liteparse] nebula table/layout: 80.9ms over 1 pages (0 tables)
+[liteparse] project: 81.3ms
+[liteparse] markdown: 0.3ms
+[liteparse] total: 553.9ms
+[liteparse] extract: 0.2ms (1 pages)
+[liteparse] ocr: 263.9ms
+[liteparse] nebula table/layout: 221.4ms over 1 pages (0 tables)
+[liteparse] project: 222.1ms
+[liteparse] markdown: 0.6ms
+[liteparse] total: 514.6ms
+[liteparse] extract: 5.3ms (1 pages)
+[liteparse] ocr: 464.5ms
+[liteparse] nebula table/layout: 163.5ms over 1 pages (2 tables)
+[liteparse] project: 165.0ms
+[liteparse] markdown: 2.0ms
+[liteparse] total: 723.4ms
+[liteparse] extract: 10.1ms (1 pages)
+[liteparse] ocr: 4.8ms
+[liteparse] nebula table/layout: 149.2ms over 1 pages (0 tables)
+[liteparse] project: 149.8ms
+[liteparse] markdown: 0.7ms
+[liteparse] total: 178.4ms
+[liteparse] extract: 3.4ms (1 pages)
+[liteparse] ocr: 300.1ms
+[liteparse] nebula table/layout: 125.4ms over 1 pages (1 tables)
+[liteparse] project: 126.1ms
+[liteparse] markdown: 0.5ms
+[liteparse] total: 472.9ms
+[liteparse] extract: 0.3ms (1 pages)
+[liteparse] ocr: 518.7ms
+[liteparse] nebula table/layout: 85.2ms over 1 pages (0 tables)
+[liteparse] project: 86.2ms
+[liteparse] markdown: 2.3ms
+[liteparse] total: 634.2ms
+[liteparse] extract: 8.5ms (1 pages)
+[liteparse] ocr: 5.1ms
+[liteparse] nebula table/layout: 82.7ms over 1 pages (0 tables)
+[liteparse] project: 87.8ms
+[liteparse] markdown: 4.6ms
+[liteparse] total: 125.9ms
+[liteparse] extract: 0.3ms (1 pages)
+[liteparse] ocr: 456.9ms
+[liteparse] nebula table/layout: 80.7ms over 1 pages (0 tables)
+[liteparse] project: 81.3ms
+[liteparse] markdown: 0.4ms
+[liteparse] total: 579.7ms
+[liteparse] extract: 0.2ms (1 pages)
+[liteparse] ocr: 219.2ms
+[liteparse] nebula table/layout: 295.6ms over 1 pages (0 tables)
+[liteparse] project: 296.1ms
+[liteparse] markdown: 0.4ms
+[liteparse] total: 542.1ms
+[olmOCR-bench] Staged 20 stratified PDFs into runs/phase5_math_v22_cuda/bench_subset
+[olmOCR-bench] Running scorer: /home/ubuntu/nebula-ocr/benchmarks/olmocr/.venv/bin/python -m olmocr.bench.benchmark --dir runs/phase5_math_v22_cuda/bench_subset --candidate nebula_ocr_nano_cuda
+
+Running tests for each candidate:
+
+Evaluating candidate: nebula_ocr_nano_cuda
+
+Candidate: nebula_ocr_nano_cuda
+  [FAIL] Test 1_680487 on old_scans/1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: Expected 'as we are deprived of Voting for whoever...' with threshold 1.0 but best match ratio was 0.544
+  [FAIL] Test 008d1dbe3c5a5fd2bac6e4f29acc45e711aa_pg8_table_09 on tables/008d1dbe3c5a5fd2bac6e4f29acc45e711aa_pg8_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No cell matching '99 a' found in any table with threshold 1.0
+  [FAIL] Test 10_173032 on old_scans/10 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: Expected 'greet you, and in no uncertain tones. Pr...' with threshold 1.0 but best match ratio was 0.938
+  [FAIL] Test 0091c5b23fe54b3a7cbe5b0b8c26057b7d70_pg3_table_07 on tables/0091c5b23fe54b3a7cbe5b0b8c26057b7d70_pg3_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No cell matching '58' found in any table with threshold 1.0
+  [FAIL] Test 0091c5b23fe54b3a7cbe5b0b8c26057b7d70_pg3_table_01 on tables/0091c5b23fe54b3a7cbe5b0b8c26057b7d70_pg3_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No cell matching '28 (65)' found in any table with threshold 1.0
+  [FAIL] Test 0091c5b23fe54b3a7cbe5b0b8c26057b7d70_pg3_table_00 on tables/0091c5b23fe54b3a7cbe5b0b8c26057b7d70_pg3_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No cell matching 'Local council only' found in any table with threshold 1.0
+  [FAIL] Test 10_453143 on old_scans/10 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: 'before' text 'I am, Sincerely,...' not found with max_l_dist 0
+  [FAIL] Test 008d1dbe3c5a5fd2bac6e4f29acc45e711aa_pg8_table_08 on tables/008d1dbe3c5a5fd2bac6e4f29acc45e711aa_pg8_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No cell matching 'Staphylococcus kloosii/carnosus' found in any table with threshold 0.935483870967742
+  [FAIL] Test 10_810581 on old_scans/10 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: 'before' text 'We want no fusion or amalgamation with t...' not found with max_l_dist 0
+  [FAIL] Test 0091c5b23fe54b3a7cbe5b0b8c26057b7d70_pg3_table_09 on tables/0091c5b23fe54b3a7cbe5b0b8c26057b7d70_pg3_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No cell matching '27' found in any table with threshold 1.0
+  [FAIL] Test 008d1dbe3c5a5fd2bac6e4f29acc45e711aa_pg8_table_03 on tables/008d1dbe3c5a5fd2bac6e4f29acc45e711aa_pg8_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No cell matching 'DQ453577' found in any table with threshold 1.0
+  [FAIL] Test 0091c5b23fe54b3a7cbe5b0b8c26057b7d70_pg3_table_06 on tables/0091c5b23fe54b3a7cbe5b0b8c26057b7d70_pg3_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: Found cells matching 'No of patients with incomplete immunisations verified' but relationships were not satisfied: Cell compared to 'No of patients with complete immunisations erified' doesn't match expected 'No of patients with complete immunisations verified' (best similarity: 0.99)
+  [FAIL] Test 008d1dbe3c5a5fd2bac6e4f29acc45e711aa_pg8_table_01 on tables/008d1dbe3c5a5fd2bac6e4f29acc45e711aa_pg8_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No cell matching 'Staphylococcus kloosii/carnosus' found in any table with threshold 0.935483870967742
+  [FAIL] Test 008d1dbe3c5a5fd2bac6e4f29acc45e711aa_pg8_table_06 on tables/008d1dbe3c5a5fd2bac6e4f29acc45e711aa_pg8_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: Found cells matching 'DQ453596' but relationships were not satisfied: Cell compared to 'DQ4S3597' doesn't match expected 'DQ453597' (best similarity: 0.88)
+  [FAIL] Test 10_235772 on old_scans/10 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: Expected 'Dear Sir:- Indiana County Progressives s...' with threshold 1.0 but best match ratio was 0.953
+  [FAIL] Test 10_742052 on old_scans/10 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: Expected 'We want no fusion or amalgamation with t...' with threshold 1.0 but best match ratio was 0.989
+  [FAIL] Test 1_787572 on old_scans/1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: 'before' text 'Sickles old Regt & Brigade I served thro...' not found with max_l_dist 0
+  [FAIL] Test 1_36225 on old_scans/1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: Expected 'one Law Here must Be Repealed. as we are...' with threshold 0.9661016949152542 but best match ratio was 0.458
+  [FAIL] Test 1_298389 on old_scans/1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: 'before' text 'During your trip to S.A....' not found with max_l_dist 0
+  [FAIL] Test 0005784d0d255f6652180433936fa2998188_page_4.pdf_order_c5b84575 on multi_column/0005784d0d255f6652180433936fa2998188_page_4_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: 'before' text 'By the way, would you mind [...]" Anothe...' not found with max_l_dist 0
+  [FAIL] Test 1_pg113_equation_06 on old_scans_math/1_pg113 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for y = \frac{h(2cx - x^{2})}{c^{2}} anywhere in content
+  [FAIL] Test 1_pg113_equation_04 on old_scans_math/1_pg113 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for AD^{2}: AG.GB :: CD : EG anywhere in content
+  [FAIL] Test 1_pg113_equation_05 on old_scans_math/1_pg113 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for c^{2}: x (2c - x) :: h: y anywhere in content
+  [FAIL] Test 1_pg10_equation_04 on old_scans_math/1_pg10 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for \int \frac{-dx}{\sqrt{a^2-x^2}} = \cos^{-1} \frac{x}{a} anywhere in content
+  [FAIL] Test 1_pg10_equation_08 on old_scans_math/1_pg10 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for \int \frac{dx}{x\sqrt{x^2-a^2}} = \frac{1}{a} \sec^{-1} \frac{x}{a} anywhere in content
+  [FAIL] Test 1_pg113_equation_01 on old_scans_math/1_pg113 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for AB = 2c anywhere in content
+  [FAIL] Test 1_pg10_equation_03 on old_scans_math/1_pg10 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for \int \frac{dx}{\sqrt{a^2-x^2}} = \sin^{-1} \frac{x}{a} anywhere in content
+  [FAIL] Test 1_pg113_equation_08 on old_scans_math/1_pg113 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for V = \pi \int y^{2}dx anywhere in content
+  [FAIL] Test 1_pg113_equation_02 on old_scans_math/1_pg113 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for x = AG anywhere in content
+  [FAIL] Test 1_pg10_equation_00 on old_scans_math/1_pg10 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for \int \frac{dx}{x} = \log x anywhere in content
+  [FAIL] Test 1_pg10_equation_07 on old_scans_math/1_pg10 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for \int \frac{dx}{\sqrt{x^2\pm 2ax}} = \log (x\pm a + \sqrt{x^2\pm 2ax} anywhere in content
+  [FAIL] Test 1_pg113_equation_07 on old_scans_math/1_pg113 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for y^{2} = \frac{h^{2}}{c^{4}}(4c^{2}x^{2} - 4 cx^{3} + x^{4}) anywhere in content
+  [FAIL] Test 1_pg10_equation_05 on old_scans_math/1_pg10 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for \int \frac{dx}{\sqrt{x^2\pm a^2}} = \log \frac{(x+\sqrt{x^2\pm a^2})}{a} anywhere in content
+  [FAIL] Test 1_pg113_equation_13 on old_scans_math/1_pg113 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for A N'P' = \int \beta d\alpha = \frac{2}{3\sqrt{3} a}\int (\alpha - 2a)^{\frac{3}{2}} d\alpha anywhere in content
+  [FAIL] Test 1_pg125_equation_00 on old_scans_math/1_pg125 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for \therefore \text{semi-area} = \frac{c (c^2-a^2)}{4 a} sin^{-1} \frac{\sqrt{c^2 - a^2}}{\sqrt{c^2 - a^2}} anywhere in content
+  [FAIL] Test 1_pg125_equation_02 on old_scans_math/1_pg125 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for \text{area circle} = \frac{a}{2} 2\pi b = \pi ab anywhere in content
+  [FAIL] Test 1_pg125_equation_01 on old_scans_math/1_pg125 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for = \frac{c (c^2 - a^2)}{4 a} \frac{\pi}{2} anywhere in content
+  [FAIL] Test 1_pg113_equation_11 on old_scans_math/1_pg113 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for ANP = \int y dx anywhere in content
+  [FAIL] Test 1_pg113_equation_09 on old_scans_math/1_pg113 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for \pi\frac{h^{2}}{c^{4}}\int (4c^{2}x^{2} - 4 cx^{3} + x^{4})dx = \frac{\pi h^{2}}{c^{4}}(\frac{4 c^{2}x^{3}}{3} - cx^{4} + \frac{x^{5}}{5}) anywhere in content
+  [FAIL] Test 1_pg113_equation_00 on old_scans_math/1_pg113 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for CD = h anywhere in content
+  [FAIL] Test 1_pg125_equation_08 on old_scans_math/1_pg125 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for s = \int \sqrt{1 + \frac{d y^2}{dx^2}} = \int \sqrt{1 + \frac{y^{\frac{2}{3}}}{x^{\frac{2}{3}} }} anywhere in content
+  [FAIL] Test 1_pg10_equation_01 on old_scans_math/1_pg10 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for \int \frac{dx}{a+bx^2} = \frac{1}{\sqrt{ab}} \tan^{-1} (x \sqrt{\frac{b}{a}}) anywhere in content
+  [FAIL] Test 1_pg125_equation_07 on old_scans_math/1_pg125 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for x^{\frac{2}{3}} + y^{\frac{2}{3}} = a^{\frac{2}{3}} anywhere in content
+  [FAIL] Test 1_pg125_equation_03 on old_scans_math/1_pg125 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for = \frac{c (c^2 - a^2)}{4 a} \pi - \pi ab anywhere in content
+  [FAIL] Test 1_pg10_equation_06 on old_scans_math/1_pg10 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for \int \frac{dx}{\sqrt{2ax-x^2}} = \operatorname{vers}^{-1} \frac{x}{a} anywhere in content
+  [FAIL] Test 1_pg125_equation_10 on old_scans_math/1_pg125 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for s = \frac{3}{2} a anywhere in content
+  [FAIL] Test 1_pg113_equation_03 on old_scans_math/1_pg113 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for y= FG anywhere in content
+  [FAIL] Test 1_pg125_equation_09 on old_scans_math/1_pg125 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for = \int \sqrt{\frac{x^{\frac{2}{3}} + y^{\frac{2}{3}}}{x^{\frac{1}{3}}}} = \int \frac{a^{\frac{1}{3}}}{x^{\frac{1}{3}}} = \frac{3}{2} a^{\frac{1}{3}} x^{\frac{2}{3}} anywhere in content
+  [FAIL] Test 1_pg125_equation_05 on old_scans_math/1_pg125 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for = \frac{\pi}{a}(a^2b + 3ab + 2b^3 - a^2b) anywhere in content
+  [FAIL] Test 1_pg113_equation_10 on old_scans_math/1_pg113 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for \frac{\pi h^{2}}{c^{4}}(\frac{4 c^{5}}{3} - c^{5} + \frac{c^{5}}{5}) = \frac{8}{15} \pi h^{2} c = anywhere in content
+  [FAIL] Test 1_pg125_equation_11 on old_scans_math/1_pg125 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for 4 \times \frac{3}{2} a = 6 a anywhere in content
+  [FAIL] Test 1_pg125_equation_06 on old_scans_math/1_pg125 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for = \pi b^2 \left(3 + \frac{2 b}{a}\right) anywhere in content
+  [FAIL] Test 10a_pg1_text_01 on long_tiny_text/10a_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: Expected 'template /'templert/ noun [C] 1 a shape ...' with threshold 0.98 but best match ratio was 0.960
+  [FAIL] Test 10c_pg1_text_38 on long_tiny_text/10c_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: Expected 'especially; more than usual or more than...' with threshold 0.9807692307692307 but best match ratio was 0.981
+  [FAIL] Test 10a_pg1_text_06 on long_tiny_text/10a_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: Expected 'tenacity/tə'næsəti/...' with threshold 0.8421052631578947 but best match ratio was 0.737
+  [FAIL] Test 10a_pg1_text_00 on long_tiny_text/10a_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: Expected 'tell A and B apart → APART...' with threshold 1.0 but best match ratio was 0.923
+  [FAIL] Test 10a_pg1_text_08 on long_tiny_text/10a_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: Expected 'take sb's temperature (HEALTH) to measur...' with threshold 0.9777777777777777 but best match ratio was 0.956
+  [FAIL] Test 1_pg10_equation_02 on old_scans_math/1_pg10 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for = \frac{1}{a} \tan^{-1} \frac{x}{a} anywhere in content
+  [FAIL] Test 1_pg113_equation_12 on old_scans_math/1_pg113 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for = 2 \sqrt{a} \int \sqrt{x} dx = \frac{4}{3}\sqrt{a}x^{\frac{3}{2}} anywhere in content
+  [FAIL] Test 1_pg125_equation_04 on old_scans_math/1_pg125 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for = \frac{(a +2b) 4b(a + b)}{4 a} \pi - \pi ab anywhere in content
+  [FAIL] Test 10a_pg1_text_11 on long_tiny_text/10a_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: Expected 'temporarily /'temprərəli/adv....' with threshold 1.0 but best match ratio was 0.931
+  [FAIL] Test 10a_pg1_text_05 on long_tiny_text/10a_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: Expected 'tenant/'tenənt/ noun [C] a person who pa...' with threshold 1.0 but best match ratio was 0.938
+  [FAIL] Test 10a_pg1_text_12 on long_tiny_text/10a_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: Expected 'temperament /'temprəmənt/ noun [C,U] a...' with threshold 0.9736842105263158 but best match ratio was 0.974
+  [FAIL] Test 2503.02004_pg9_math_008 on arxiv_math/2503.02004_pg9 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for i=\underset{i\in T_{(l)}^{c}}{\arg\max}\ \bar{\mathbf{g}}_i,\ \operatorname{s.t.}\ D_1(\{i\},T_{(l)})\leq \Delta n anywhere in content
+  [FAIL] Test 2503.02004_pg9_math_003 on arxiv_math/2503.02004_pg9 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for i=\underset{i\in T_{(l)}^{c}}{\arg\max}\underset{k}{\min}\ \|\mathbf{h}_k\|_2,\ \text{s.t.}\ \mathbf{h}_k\in\text{Col}(\mathbf{H}_{T_{(l)}\cup\{i\}}) anywhere in content
+  [FAIL] Test 2503.03754_pg10_math_001 on arxiv_math/2503.03754_pg10 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for P_{XY}=\begin{pmatrix} 1-s & 0 \\ sd & s(1-d) \end{pmatrix} anywhere in content
+  [FAIL] Test 2502.15977_pg21_math_003 on arxiv_math/2502.15977_pg21 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for \theta_1 + ... + \theta_n anywhere in content
+  Average Score: 64.4% (95% CI: [57.9%, 70.3%]) over 145 tests.
+
+============================================================
+Final Summary with 95% Confidence Intervals:
+nebula_ocr_nano_cuda : Average Score: 64.4% ± 6.2% (average of per-JSONL scores)
+    absent  : 100.0% average pass rate over 12 tests
+    baseline: 100.0% average pass rate over 20 tests
+    math    : 18.8% average pass rate over 48 tests
+    order   : 75.0% average pass rate over 20 tests
+    present : 53.6% average pass rate over 28 tests
+    table   : 41.2% average pass rate over 17 tests
+
+    Results by JSONL file:
+        arxiv_math.jsonl              : 69.2% (9/13 tests)
+        baseline                      : 100.0% (20/20 tests)
+        headers_footers.jsonl         : 100.0% (7/7 tests)
+        long_tiny_text.jsonl          : 61.9% (13/21 tests)
+        multi_column.jsonl            : 92.9% (13/14 tests)
+        old_scans.jsonl               : 50.0% (9/18 tests)
+        old_scans_math.jsonl          : 0.0% (0/35 tests)
+        table_tests.jsonl             : 41.2% (7/17 tests)
+
+
+Loading tests:   0%|          | 0/13 [00:00<?, ?it/s]
+Loading tests: 100%|██████████| 13/13 [00:00<00:00, 2611.90it/s]
+
+Loading tests:   0%|          | 0/7 [00:00<?, ?it/s]
+Loading tests: 100%|██████████| 7/7 [00:00<00:00, 43113.26it/s]
+
+Loading tests:   0%|          | 0/17 [00:00<?, ?it/s]
+Loading tests: 100%|██████████| 17/17 [00:00<00:00, 18372.37it/s]
+
+Loading tests:   0%|          | 0/18 [00:00<?, ?it/s]
+Loading tests: 100%|██████████| 18/18 [00:00<00:00, 216325.13it/s]
+
+Loading tests:   0%|          | 0/14 [00:00<?, ?it/s]
+Loading tests: 100%|██████████| 14/14 [00:00<00:00, 162210.65it/s]
+
+Loading tests:   0%|          | 0/35 [00:00<?, ?it/s]
+Loading tests: 100%|██████████| 35/35 [00:00<00:00, 4949.78it/s]
+
+Loading tests:   0%|          | 0/21 [00:00<?, ?it/s]
+Loading tests: 100%|██████████| 21/21 [00:00<00:00, 245349.26it/s]
+
+Evaluating tests for nebula_ocr_nano_cuda:   0%|          | 0/145 [00:00<?, ?test/s]
+Evaluating tests for nebula_ocr_nano_cuda:  98%|█████████▊| 142/145 [00:00<00:00, 565.82test/s]
+Evaluating tests for nebula_ocr_nano_cuda: 100%|██████████| 145/145 [00:00<00:00, 493.79test/s]
+
+
+=== olmOCR-bench Run Summary ===
+{
+  "benchmark": "olmOCR-bench",
+  "variant": "nebula-ocr-v0-nano",
+  "device": "cuda",
+  "threads": null,
+  "pages": 20,
+  "parse_seconds": 11.444,
+  "wall_seconds": 11.903,
+  "pages_per_sec": 1.748,
+  "peak_vram_mib": 2386,
+  "scorer_returncode": 0
+}

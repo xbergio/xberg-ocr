@@ -1,0 +1,646 @@
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:68: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[chartmath] Loaded im2latex-100k (CC0-1.0): train=52268, val=5770
+[chartmath] Loaded latex-ocr-styled (CC-BY-4.0) train: +80000
+[chartmath] Loaded latex-ocr-styled (CC-BY-4.0) validation: +1500
+[chartmath] Loaded ChartX (Apache-2.0, drop_prose=False): train=4217, val=300
+[NebulaMath-Looped-v3] params=2.39M | loops=4 | vocab=512 | device=cuda
+step=    1/15000 loss=144.2183 lr=8.80e-06 elapsed=12.6s
+step=  100/15000 loss=8.4178 lr=4.44e-04 elapsed=28.1s
+step=  200/15000 loss=7.2470 lr=8.84e-04 elapsed=43.9s
+step=  300/15000 loss=6.2063 lr=1.32e-03 elapsed=59.9s
+step=  400/15000 loss=6.3652 lr=1.76e-03 elapsed=75.9s
+step=  500/15000 loss=6.3350 lr=2.20e-03 elapsed=91.8s
+step=  600/15000 loss=5.7851 lr=2.20e-03 elapsed=107.8s
+step=  700/15000 loss=5.5085 lr=2.20e-03 elapsed=123.9s
+step=  800/15000 loss=5.4828 lr=2.20e-03 elapsed=140.0s
+step=  900/15000 loss=5.3706 lr=2.20e-03 elapsed=156.1s
+step= 1000/15000 loss=5.0827 lr=2.19e-03 elapsed=172.2s
+[VAL step=1000] CER=146.48% | Exact=0.00%
+W1201 15:12:35.520000 55065 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `ChartMathEncoder([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `ChartMathEncoder([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+/home/ubuntu/nebula-ocr/training/train_nebula_math_looped_v3.py:248: UserWarning: # 'dynamic_axes' is not recommended when dynamo=True, and may lead to 'torch._dynamo.exc.UserError: Constraints violated.' Supply the 'dynamic_shapes' argument instead if export is unsuccessful.
+  torch.onnx.export(
+W1201 15:12:38.383000 55065 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `LoopedMTPDecoder([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `LoopedMTPDecoder([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[EXPORT] encoder=0.24 MB | looped_decoder=0.27 MB | TOTAL=0.51 MB
+step= 1100/15000 loss=5.1439 lr=2.19e-03 elapsed=223.5s
+step= 1200/15000 loss=5.1700 lr=2.19e-03 elapsed=239.6s
+step= 1300/15000 loss=4.7703 lr=2.18e-03 elapsed=255.7s
+step= 1400/15000 loss=5.0537 lr=2.18e-03 elapsed=271.9s
+step= 1500/15000 loss=5.2399 lr=2.17e-03 elapsed=288.1s
+step= 1600/15000 loss=4.6104 lr=2.17e-03 elapsed=304.2s
+step= 1700/15000 loss=4.5702 lr=2.16e-03 elapsed=320.5s
+step= 1800/15000 loss=4.4175 lr=2.16e-03 elapsed=336.7s
+step= 1900/15000 loss=4.6663 lr=2.15e-03 elapsed=352.9s
+step= 2000/15000 loss=4.5783 lr=2.14e-03 elapsed=369.1s
+[VAL step=2000] CER=77.38% | Exact=0.00%
+W1201 15:15:30.877000 55065 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `ChartMathEncoder([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `ChartMathEncoder([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+/home/ubuntu/nebula-ocr/training/train_nebula_math_looped_v3.py:248: UserWarning: # 'dynamic_axes' is not recommended when dynamo=True, and may lead to 'torch._dynamo.exc.UserError: Constraints violated.' Supply the 'dynamic_shapes' argument instead if export is unsuccessful.
+  torch.onnx.export(
+W1201 15:15:33.127000 55065 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `LoopedMTPDecoder([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `LoopedMTPDecoder([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[EXPORT] encoder=0.24 MB | looped_decoder=0.27 MB | TOTAL=0.51 MB
+step= 2100/15000 loss=4.5320 lr=2.14e-03 elapsed=398.6s
+step= 2200/15000 loss=4.7043 lr=2.13e-03 elapsed=414.7s
+step= 2300/15000 loss=4.5050 lr=2.12e-03 elapsed=430.7s
+step= 2400/15000 loss=3.9308 lr=2.11e-03 elapsed=446.9s
+step= 2500/15000 loss=4.6122 lr=2.10e-03 elapsed=463.1s
+step= 2600/15000 loss=4.6244 lr=2.09e-03 elapsed=479.4s
+step= 2700/15000 loss=4.3209 lr=2.08e-03 elapsed=495.5s
+step= 2800/15000 loss=4.3881 lr=2.07e-03 elapsed=511.8s
+step= 2900/15000 loss=4.3367 lr=2.06e-03 elapsed=528.1s
+step= 3000/15000 loss=4.0869 lr=2.04e-03 elapsed=544.2s
+[VAL step=3000] CER=82.26% | Exact=0.00%
+step= 3100/15000 loss=3.9335 lr=2.03e-03 elapsed=570.2s
+step= 3200/15000 loss=4.0513 lr=2.02e-03 elapsed=586.5s
+step= 3300/15000 loss=4.0632 lr=2.01e-03 elapsed=602.7s
+step= 3400/15000 loss=4.3275 lr=1.99e-03 elapsed=618.9s
+step= 3500/15000 loss=4.2481 lr=1.98e-03 elapsed=635.1s
+step= 3600/15000 loss=4.1310 lr=1.96e-03 elapsed=651.3s
+step= 3700/15000 loss=3.8661 lr=1.95e-03 elapsed=667.5s
+step= 3800/15000 loss=3.9417 lr=1.93e-03 elapsed=683.8s
+step= 3900/15000 loss=4.0631 lr=1.92e-03 elapsed=700.2s
+step= 4000/15000 loss=3.9569 lr=1.90e-03 elapsed=716.4s
+[VAL step=4000] CER=76.89% | Exact=0.00%
+W1201 15:21:28.337000 55065 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `ChartMathEncoder([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `ChartMathEncoder([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+/home/ubuntu/nebula-ocr/training/train_nebula_math_looped_v3.py:248: UserWarning: # 'dynamic_axes' is not recommended when dynamo=True, and may lead to 'torch._dynamo.exc.UserError: Constraints violated.' Supply the 'dynamic_shapes' argument instead if export is unsuccessful.
+  torch.onnx.export(
+W1201 15:21:30.349000 55065 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `LoopedMTPDecoder([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `LoopedMTPDecoder([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[EXPORT] encoder=0.24 MB | looped_decoder=0.27 MB | TOTAL=0.51 MB
+step= 4100/15000 loss=3.8088 lr=1.89e-03 elapsed=755.8s
+step= 4200/15000 loss=3.8915 lr=1.87e-03 elapsed=772.0s
+step= 4300/15000 loss=3.9031 lr=1.85e-03 elapsed=788.4s
+step= 4400/15000 loss=3.6485 lr=1.83e-03 elapsed=804.7s
+step= 4500/15000 loss=3.7454 lr=1.82e-03 elapsed=820.9s
+step= 4600/15000 loss=3.7514 lr=1.80e-03 elapsed=837.3s
+step= 4700/15000 loss=3.8290 lr=1.78e-03 elapsed=853.6s
+step= 4800/15000 loss=3.3732 lr=1.76e-03 elapsed=869.9s
+step= 4900/15000 loss=3.6496 lr=1.74e-03 elapsed=886.1s
+step= 5000/15000 loss=3.6095 lr=1.72e-03 elapsed=902.5s
+[VAL step=5000] CER=153.77% | Exact=0.00%
+step= 5100/15000 loss=3.5360 lr=1.70e-03 elapsed=940.8s
+step= 5200/15000 loss=3.5687 lr=1.68e-03 elapsed=957.0s
+step= 5300/15000 loss=4.1436 lr=1.66e-03 elapsed=973.3s
+step= 5400/15000 loss=3.6596 lr=1.64e-03 elapsed=989.5s
+step= 5500/15000 loss=3.5599 lr=1.62e-03 elapsed=1005.7s
+step= 5600/15000 loss=3.5734 lr=1.60e-03 elapsed=1022.0s
+step= 5700/15000 loss=4.0024 lr=1.58e-03 elapsed=1038.3s
+step= 5800/15000 loss=3.3252 lr=1.56e-03 elapsed=1054.6s
+step= 5900/15000 loss=3.3264 lr=1.54e-03 elapsed=1070.8s
+step= 6000/15000 loss=3.6701 lr=1.51e-03 elapsed=1087.3s
+[VAL step=6000] CER=108.10% | Exact=0.00%
+step= 6100/15000 loss=3.5991 lr=1.49e-03 elapsed=1117.6s
+step= 6200/15000 loss=3.5108 lr=1.47e-03 elapsed=1133.9s
+step= 6300/15000 loss=3.4517 lr=1.45e-03 elapsed=1150.2s
+step= 6400/15000 loss=3.2129 lr=1.43e-03 elapsed=1166.4s
+step= 6500/15000 loss=3.1662 lr=1.40e-03 elapsed=1182.6s
+step= 6600/15000 loss=3.1180 lr=1.38e-03 elapsed=1199.0s
+step= 6700/15000 loss=3.1816 lr=1.36e-03 elapsed=1215.3s
+step= 6800/15000 loss=3.0178 lr=1.33e-03 elapsed=1231.6s
+step= 6900/15000 loss=3.4889 lr=1.31e-03 elapsed=1247.9s
+step= 7000/15000 loss=3.5693 lr=1.29e-03 elapsed=1264.2s
+[VAL step=7000] CER=79.61% | Exact=0.00%
+step= 7100/15000 loss=3.0326 lr=1.26e-03 elapsed=1298.9s
+step= 7200/15000 loss=2.9924 lr=1.24e-03 elapsed=1315.2s
+step= 7300/15000 loss=3.4854 lr=1.22e-03 elapsed=1331.4s
+step= 7400/15000 loss=3.1693 lr=1.19e-03 elapsed=1347.7s
+step= 7500/15000 loss=3.0603 lr=1.17e-03 elapsed=1363.9s
+step= 7600/15000 loss=3.1213 lr=1.15e-03 elapsed=1380.2s
+step= 7700/15000 loss=3.0090 lr=1.12e-03 elapsed=1396.4s
+step= 7800/15000 loss=2.8758 lr=1.10e-03 elapsed=1412.6s
+step= 7900/15000 loss=3.0544 lr=1.08e-03 elapsed=1428.8s
+step= 8000/15000 loss=2.8495 lr=1.05e-03 elapsed=1445.0s
+[VAL step=8000] CER=65.07% | Exact=0.00%
+W1201 15:33:34.791000 55065 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `ChartMathEncoder([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `ChartMathEncoder([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+/home/ubuntu/nebula-ocr/training/train_nebula_math_looped_v3.py:248: UserWarning: # 'dynamic_axes' is not recommended when dynamo=True, and may lead to 'torch._dynamo.exc.UserError: Constraints violated.' Supply the 'dynamic_shapes' argument instead if export is unsuccessful.
+  torch.onnx.export(
+W1201 15:33:36.835000 55065 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `LoopedMTPDecoder([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `LoopedMTPDecoder([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[EXPORT] encoder=0.24 MB | looped_decoder=0.27 MB | TOTAL=0.51 MB
+step= 8100/15000 loss=2.7654 lr=1.03e-03 elapsed=1482.2s
+step= 8200/15000 loss=2.9935 lr=1.00e-03 elapsed=1498.5s
+step= 8300/15000 loss=2.7228 lr=9.82e-04 elapsed=1514.8s
+step= 8400/15000 loss=2.7719 lr=9.58e-04 elapsed=1531.1s
+step= 8500/15000 loss=2.9902 lr=9.35e-04 elapsed=1547.3s
+step= 8600/15000 loss=2.7337 lr=9.12e-04 elapsed=1563.5s
+step= 8700/15000 loss=2.7814 lr=8.88e-04 elapsed=1579.8s
+step= 8800/15000 loss=2.6876 lr=8.65e-04 elapsed=1596.0s
+step= 8900/15000 loss=2.6125 lr=8.42e-04 elapsed=1612.3s
+step= 9000/15000 loss=2.8252 lr=8.20e-04 elapsed=1628.6s
+[VAL step=9000] CER=68.47% | Exact=0.00%
+step= 9100/15000 loss=3.0876 lr=7.97e-04 elapsed=1662.8s
+step= 9200/15000 loss=2.5717 lr=7.74e-04 elapsed=1678.9s
+step= 9300/15000 loss=2.9188 lr=7.52e-04 elapsed=1695.2s
+step= 9400/15000 loss=2.7838 lr=7.30e-04 elapsed=1711.6s
+step= 9500/15000 loss=2.7487 lr=7.08e-04 elapsed=1727.7s
+step= 9600/15000 loss=2.7010 lr=6.86e-04 elapsed=1743.9s
+step= 9700/15000 loss=2.4460 lr=6.64e-04 elapsed=1760.0s
+step= 9800/15000 loss=2.8515 lr=6.43e-04 elapsed=1776.2s
+step= 9900/15000 loss=2.9349 lr=6.22e-04 elapsed=1792.5s
+step=10000/15000 loss=2.6872 lr=6.01e-04 elapsed=1808.8s
+[VAL step=10000] CER=62.80% | Exact=0.00%
+W1201 15:39:40.593000 55065 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `ChartMathEncoder([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `ChartMathEncoder([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+/home/ubuntu/nebula-ocr/training/train_nebula_math_looped_v3.py:248: UserWarning: # 'dynamic_axes' is not recommended when dynamo=True, and may lead to 'torch._dynamo.exc.UserError: Constraints violated.' Supply the 'dynamic_shapes' argument instead if export is unsuccessful.
+  torch.onnx.export(
+W1201 15:39:42.602000 55065 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `LoopedMTPDecoder([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `LoopedMTPDecoder([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[EXPORT] encoder=0.24 MB | looped_decoder=0.27 MB | TOTAL=0.51 MB
+step=10100/15000 loss=2.5039 lr=5.80e-04 elapsed=1848.1s
+step=10200/15000 loss=2.2129 lr=5.60e-04 elapsed=1864.1s
+step=10300/15000 loss=2.3294 lr=5.39e-04 elapsed=1880.3s
+step=10400/15000 loss=2.7899 lr=5.20e-04 elapsed=1896.6s
+step=10500/15000 loss=2.7772 lr=5.00e-04 elapsed=1913.0s
+step=10600/15000 loss=2.9056 lr=4.80e-04 elapsed=1929.2s
+step=10700/15000 loss=2.3773 lr=4.61e-04 elapsed=1945.5s
+step=10800/15000 loss=2.4184 lr=4.43e-04 elapsed=1961.9s
+step=10900/15000 loss=2.6023 lr=4.24e-04 elapsed=1978.2s
+step=11000/15000 loss=2.4860 lr=4.06e-04 elapsed=1994.5s
+[VAL step=11000] CER=71.93% | Exact=0.00%
+step=11100/15000 loss=2.3589 lr=3.88e-04 elapsed=2027.3s
+step=11200/15000 loss=2.1764 lr=3.71e-04 elapsed=2043.5s
+step=11300/15000 loss=2.4056 lr=3.54e-04 elapsed=2059.8s
+step=11400/15000 loss=2.2393 lr=3.37e-04 elapsed=2076.1s
+step=11500/15000 loss=2.2544 lr=3.20e-04 elapsed=2092.3s
+step=11600/15000 loss=2.4063 lr=3.04e-04 elapsed=2108.4s
+step=11700/15000 loss=2.4725 lr=2.89e-04 elapsed=2124.7s
+step=11800/15000 loss=2.2559 lr=2.73e-04 elapsed=2140.9s
+step=11900/15000 loss=2.4157 lr=2.59e-04 elapsed=2157.1s
+step=12000/15000 loss=2.4961 lr=2.44e-04 elapsed=2173.4s
+[VAL step=12000] CER=107.22% | Exact=0.00%
+step=12100/15000 loss=2.6843 lr=2.30e-04 elapsed=2209.6s
+step=12200/15000 loss=2.4553 lr=2.16e-04 elapsed=2225.7s
+step=12300/15000 loss=2.5328 lr=2.03e-04 elapsed=2242.0s
+step=12400/15000 loss=2.3472 lr=1.90e-04 elapsed=2258.0s
+step=12500/15000 loss=2.4726 lr=1.78e-04 elapsed=2274.3s
+step=12600/15000 loss=2.0933 lr=1.66e-04 elapsed=2290.6s
+step=12700/15000 loss=2.4837 lr=1.54e-04 elapsed=2306.9s
+step=12800/15000 loss=1.9921 lr=1.43e-04 elapsed=2323.2s
+step=12900/15000 loss=2.6290 lr=1.33e-04 elapsed=2339.6s
+step=13000/15000 loss=2.6478 lr=1.23e-04 elapsed=2355.9s
+[VAL step=13000] CER=55.13% | Exact=0.00%
+W1201 15:48:45.972000 55065 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `ChartMathEncoder([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `ChartMathEncoder([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+/home/ubuntu/nebula-ocr/training/train_nebula_math_looped_v3.py:248: UserWarning: # 'dynamic_axes' is not recommended when dynamo=True, and may lead to 'torch._dynamo.exc.UserError: Constraints violated.' Supply the 'dynamic_shapes' argument instead if export is unsuccessful.
+  torch.onnx.export(
+W1201 15:48:48.014000 55065 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `LoopedMTPDecoder([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `LoopedMTPDecoder([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[EXPORT] encoder=0.24 MB | looped_decoder=0.27 MB | TOTAL=0.51 MB
+step=13100/15000 loss=2.3611 lr=1.13e-04 elapsed=2393.5s
+step=13200/15000 loss=2.2901 lr=1.04e-04 elapsed=2409.6s
+step=13300/15000 loss=1.9797 lr=9.50e-05 elapsed=2425.7s
+step=13400/15000 loss=2.1394 lr=8.68e-05 elapsed=2442.0s
+step=13500/15000 loss=2.3077 lr=7.90e-05 elapsed=2458.4s
+step=13600/15000 loss=2.1383 lr=7.17e-05 elapsed=2474.6s
+step=13700/15000 loss=2.6515 lr=6.49e-05 elapsed=2490.7s
+step=13800/15000 loss=2.1559 lr=5.86e-05 elapsed=2506.7s
+step=13900/15000 loss=2.4777 lr=5.28e-05 elapsed=2522.8s
+step=14000/15000 loss=2.5935 lr=4.75e-05 elapsed=2538.9s
+[VAL step=14000] CER=52.57% | Exact=0.78%
+W1201 15:51:49.296000 55065 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `ChartMathEncoder([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `ChartMathEncoder([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+/home/ubuntu/nebula-ocr/training/train_nebula_math_looped_v3.py:248: UserWarning: # 'dynamic_axes' is not recommended when dynamo=True, and may lead to 'torch._dynamo.exc.UserError: Constraints violated.' Supply the 'dynamic_shapes' argument instead if export is unsuccessful.
+  torch.onnx.export(
+W1201 15:51:51.632000 55065 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `LoopedMTPDecoder([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `LoopedMTPDecoder([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[EXPORT] encoder=0.24 MB | looped_decoder=0.27 MB | TOTAL=0.51 MB
+step=14100/15000 loss=2.1911 lr=4.26e-05 elapsed=2576.7s
+step=14200/15000 loss=2.1316 lr=3.83e-05 elapsed=2592.8s
+step=14300/15000 loss=2.3708 lr=3.45e-05 elapsed=2609.1s
+step=14400/15000 loss=2.0722 lr=3.12e-05 elapsed=2625.4s
+step=14500/15000 loss=2.1906 lr=2.84e-05 elapsed=2641.6s
+step=14600/15000 loss=2.3863 lr=2.61e-05 elapsed=2657.9s
+step=14700/15000 loss=2.5391 lr=2.43e-05 elapsed=2674.2s
+step=14800/15000 loss=2.0944 lr=2.30e-05 elapsed=2690.4s
+step=14900/15000 loss=2.3092 lr=2.23e-05 elapsed=2706.7s
+step=15000/15000 loss=2.0124 lr=2.20e-05 elapsed=2722.9s
+[VAL step=15000] CER=51.36% | Exact=0.00%
+W1201 15:54:52.716000 55065 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `ChartMathEncoder([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `ChartMathEncoder([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+/home/ubuntu/nebula-ocr/training/train_nebula_math_looped_v3.py:248: UserWarning: # 'dynamic_axes' is not recommended when dynamo=True, and may lead to 'torch._dynamo.exc.UserError: Constraints violated.' Supply the 'dynamic_shapes' argument instead if export is unsuccessful.
+  torch.onnx.export(
+W1201 15:54:55.100000 55065 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+[torch.onnx] Obtain model graph for `LoopedMTPDecoder([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `LoopedMTPDecoder([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+Failed to convert the model to the target version 17 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+        func=_partial_convert_version, model=model
+    )
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+  File "/opt/pytorch/lib/python3.13/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        proto, target_version=self.target_version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/pytorch/lib/python3.13/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+RuntimeError: /project/onnx/version_converter/adapters/axes_input_to_attribute.h:55: adapt: Assertion `node->hasAttribute(kaxes)` failed: No initializer or constant input to node found
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[EXPORT] encoder=0.24 MB | looped_decoder=0.27 MB | TOTAL=0.51 MB
+[DONE] NebulaMath-Looped-v3 best_cer=51.36%

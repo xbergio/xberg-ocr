@@ -1,0 +1,14 @@
+{
+  "architectures": [
+    "NebulaOCRModel"
+  ],
+  "auto_map": {
+    "AutoConfig": "configuration_nebula_ocr.NebulaOCRConfig",
+    "AutoModel": "modeling_nebula_ocr.NebulaOCRModel"
+  },
+  "model_type": "nebula_ocr",
+  "version": "prod_v1",
+  "intra_op_num_threads": 1,
+  "inter_op_num_threads": 1,
+  "fast_en": false
+}

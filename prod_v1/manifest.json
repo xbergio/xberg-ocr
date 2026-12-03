@@ -1,0 +1,58 @@
+{
+  "name": "nebula-ocr-1c",
+  "version": "prod_v1",
+  "license": "Apache-2.0",
+  "target_hardware": "Strict 1-Core / 1-Thread CPU (0 MiB VRAM)",
+  "total_weights_mb": 21.79,
+  "core_weights_mb": 20.04,
+  "models": {
+    "page": {
+      "file": "weights/page_int8.onnx",
+      "size_mb": 3.84,
+      "source": "NebulaPage-1C v2 (exp27b)",
+      "tasks": ["layout_25", "reading_order", "dbnet_text_detection"],
+      "input_size": [640, 640],
+      "norm": "rgb_0_1"
+    },
+    "read": {
+      "file": "weights/read_int8.onnx",
+      "size_mb": 3.00,
+      "source": "NebulaRead-1C v2 (exp28b)",
+      "tasks": ["printed_en", "scan_skew", "handwriting", "ultra_tiny", "latin_ext", "5_script_multilingual"],
+      "height": 48,
+      "buckets": [320, 480, 640, 960, 1280],
+      "vocab": "vocabs/nebula_read_dict.txt",
+      "en_slice_classes": 332
+    },
+    "read_en": {
+      "file": "weights/read_en_int8.onnx",
+      "size_mb": 1.75,
+      "source": "NebulaRead-1C v2 Zero-Copy EN Slice (exp28b)",
+      "tasks": ["printed_en", "scan_skew", "handwriting", "ultra_tiny", "latin_ext"],
+      "height": 48,
+      "buckets": [320, 480, 640, 960, 1280],
+      "vocab": "vocabs/nebula_read_en_dict.txt"
+    },
+    "struct": {
+      "encoder_file": "weights/struct_enc_int8.onnx",
+      "decoder_file": "weights/struct_dec_int8.onnx",
+      "size_mb": 5.63,
+      "source": "NebulaStruct-1C v2 (exp29b)",
+      "tasks": ["table_html_and_quads", "chart_to_markdown"],
+      "input_size": [488, 488],
+      "mtp_k": 4,
+      "vocab": "vocabs/nebula_struct_vocab.json",
+      "cm_vocab": "vocabs/chartmath_vocab.json"
+    },
+    "math": {
+      "encoder_file": "weights/math_enc_int8.onnx",
+      "decoder_file": "weights/math_dec_int8.onnx",
+      "size_mb": 7.57,
+      "source": "NebulaMath-v2.3 Archival+Im2LaTeX (exp18 + INT8 enc)",
+      "tasks": ["printed_latex", "archival_calculus_latex"],
+      "input_size": [192, 384],
+      "mtp_k": 4,
+      "vocab": "vocabs/chartmath_vocab.json"
+    }
+  }
+}

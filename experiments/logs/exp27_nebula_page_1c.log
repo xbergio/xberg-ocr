@@ -1,0 +1,84 @@
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:68: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[nebula-page-1c] Warm-started 426/426 tensors from /home/ubuntu/nebula-ocr/models/nebula-layout-1c-v3/best_ema.pt (img_size=640)
+[nebula-page-1c] Trainable params=1.765M | img_size=640
+[nebula-page-1c] Data: Layout(train=11428, val=690) | Det(train=13716, val=365)
+  [STEP-0 WARMSTART Layout@640] score=70.83% | AllF1=60.1% TblF1=59.9% ChtF1=96.3% FrmF1=95.7% mIoU=0.862
+step     1/6000 | lay=4.367 det=8.826 | lr=8.00e-06 | 0.01 steps/s | 68.1s
+step   100/6000 | lay=4.649 det=6.825 | lr=4.04e-04 | 0.95 steps/s | 105.3s
+step   200/6000 | lay=4.613 det=5.382 | lr=8.04e-04 | 1.40 steps/s | 143.0s
+step   300/6000 | lay=4.479 det=4.382 | lr=1.20e-03 | 1.66 steps/s | 181.0s
+step   400/6000 | lay=4.676 det=3.710 | lr=1.20e-03 | 1.83 steps/s | 219.1s
+step   500/6000 | lay=4.531 det=3.162 | lr=1.20e-03 | 1.95 steps/s | 257.0s
+step   600/6000 | lay=4.542 det=3.127 | lr=1.19e-03 | 2.04 steps/s | 294.6s
+step   700/6000 | lay=4.523 det=3.047 | lr=1.19e-03 | 2.11 steps/s | 332.3s
+step   800/6000 | lay=4.514 det=2.868 | lr=1.18e-03 | 2.16 steps/s | 371.0s
+step   900/6000 | lay=4.474 det=2.878 | lr=1.17e-03 | 2.20 steps/s | 409.0s
+step  1000/6000 | lay=4.516 det=2.857 | lr=1.16e-03 | 2.24 steps/s | 447.1s
+  [EVAL step=1000] JOINT=70.97% || LAYOUT score=69.94% (F1=58.2% Tbl=61.1% Cht=94.9% Frm=93.9% mIoU=0.869) || DET comp=72.00% (Clean pix=81.89% box=72.31% | Deg pix=77.36% box=56.45%)
+/home/ubuntu/nebula-ocr/training/train_nebula_page_1c.py:385: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(
+/home/ubuntu/nebula-ocr/training/train_nebula_page_1c.py:367: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  layout_count = torch.tensor([self.topk], dtype=torch.int32)
+  [EXPORT] New BEST JOINT=70.97% -> /home/ubuntu/nebula-ocr/models/nebula-page-1c/nebula_page_1c.onnx (7.42 MB FP32 | Strict 1C/1T CPU=56.79 ms/page for BOTH Layout+Det!)
+step  1100/6000 | lay=4.449 det=2.811 | lr=1.14e-03 | 2.20 steps/s | 499.4s
+step  1200/6000 | lay=4.505 det=2.787 | lr=1.13e-03 | 2.23 steps/s | 537.4s
+step  1300/6000 | lay=4.464 det=2.801 | lr=1.11e-03 | 2.26 steps/s | 575.4s
+step  1400/6000 | lay=4.480 det=2.747 | lr=1.09e-03 | 2.28 steps/s | 613.6s
+step  1500/6000 | lay=4.435 det=2.677 | lr=1.07e-03 | 2.30 steps/s | 652.7s
+step  1600/6000 | lay=4.436 det=2.695 | lr=1.05e-03 | 2.32 steps/s | 690.9s
+step  1700/6000 | lay=4.427 det=2.793 | lr=1.03e-03 | 2.33 steps/s | 729.0s
+step  1800/6000 | lay=4.410 det=2.705 | lr=1.01e-03 | 2.35 steps/s | 767.1s
+step  1900/6000 | lay=4.390 det=2.723 | lr=9.84e-04 | 2.36 steps/s | 805.7s
+step  2000/6000 | lay=4.408 det=2.722 | lr=9.58e-04 | 2.37 steps/s | 844.0s
+  [EVAL step=2000] JOINT=68.12% || LAYOUT score=64.37% (F1=58.0% Tbl=49.0% Cht=87.0% Frm=89.6% mIoU=0.868) || DET comp=71.86% (Clean pix=81.70% box=71.93% | Deg pix=77.16% box=56.66%)
+step  2100/6000 | lay=4.411 det=2.630 | lr=9.31e-04 | 2.36 steps/s | 888.5s
+step  2200/6000 | lay=4.406 det=2.675 | lr=9.03e-04 | 2.37 steps/s | 927.2s
+step  2300/6000 | lay=4.327 det=2.615 | lr=8.74e-04 | 2.38 steps/s | 965.4s
+step  2400/6000 | lay=4.397 det=2.527 | lr=8.45e-04 | 2.39 steps/s | 1003.9s
+step  2500/6000 | lay=4.362 det=2.702 | lr=8.14e-04 | 2.40 steps/s | 1042.4s
+step  2600/6000 | lay=4.321 det=2.546 | lr=7.83e-04 | 2.41 steps/s | 1080.6s
+step  2700/6000 | lay=4.441 det=2.598 | lr=7.52e-04 | 2.41 steps/s | 1119.1s
+step  2800/6000 | lay=4.441 det=2.613 | lr=7.20e-04 | 2.42 steps/s | 1157.3s
+step  2900/6000 | lay=4.373 det=2.529 | lr=6.88e-04 | 2.42 steps/s | 1196.0s
+step  3000/6000 | lay=4.422 det=2.487 | lr=6.55e-04 | 2.43 steps/s | 1234.7s
+  [EVAL step=3000] JOINT=73.15% || LAYOUT score=68.73% (F1=59.8% Tbl=57.6% Cht=92.7% Frm=90.8% mIoU=0.873) || DET comp=77.56% (Clean pix=84.35% box=77.47% | Deg pix=80.83% box=67.60%)
+  [EXPORT] New BEST JOINT=73.15% -> /home/ubuntu/nebula-ocr/models/nebula-page-1c/nebula_page_1c.onnx (7.42 MB FP32 | Strict 1C/1T CPU=56.74 ms/page for BOTH Layout+Det!)
+step  3100/6000 | lay=4.343 det=2.510 | lr=6.22e-04 | 2.42 steps/s | 1280.9s
+step  3200/6000 | lay=4.355 det=2.640 | lr=5.90e-04 | 2.43 steps/s | 1319.4s
+step  3300/6000 | lay=4.309 det=2.485 | lr=5.57e-04 | 2.43 steps/s | 1357.8s
+step  3400/6000 | lay=4.341 det=2.437 | lr=5.24e-04 | 2.44 steps/s | 1396.2s
+step  3500/6000 | lay=4.321 det=2.547 | lr=4.92e-04 | 2.44 steps/s | 1434.5s
+step  3600/6000 | lay=4.322 det=2.507 | lr=4.60e-04 | 2.44 steps/s | 1473.4s
+step  3700/6000 | lay=4.340 det=2.492 | lr=4.29e-04 | 2.45 steps/s | 1511.5s
+step  3800/6000 | lay=4.318 det=2.473 | lr=3.98e-04 | 2.45 steps/s | 1550.0s
+step  3900/6000 | lay=4.294 det=2.529 | lr=3.67e-04 | 2.46 steps/s | 1588.2s
+step  4000/6000 | lay=4.280 det=2.480 | lr=3.38e-04 | 2.46 steps/s | 1626.5s
+  [EVAL step=4000] JOINT=74.26% || LAYOUT score=72.43% (F1=61.7% Tbl=64.1% Cht=95.7% Frm=94.5% mIoU=0.880) || DET comp=76.09% (Clean pix=83.55% box=76.05% | Deg pix=79.95% box=64.80%)
+  [EXPORT] New BEST JOINT=74.26% -> /home/ubuntu/nebula-ocr/models/nebula-page-1c/nebula_page_1c.onnx (7.42 MB FP32 | Strict 1C/1T CPU=57.38 ms/page for BOTH Layout+Det!)
+step  4100/6000 | lay=4.317 det=2.449 | lr=3.09e-04 | 2.45 steps/s | 1672.6s
+step  4200/6000 | lay=4.252 det=2.486 | lr=2.81e-04 | 2.45 steps/s | 1710.9s
+step  4300/6000 | lay=4.209 det=2.603 | lr=2.54e-04 | 2.46 steps/s | 1749.6s
+step  4400/6000 | lay=4.276 det=2.564 | lr=2.28e-04 | 2.46 steps/s | 1787.7s
+step  4500/6000 | lay=4.318 det=2.572 | lr=2.04e-04 | 2.46 steps/s | 1825.9s
+step  4600/6000 | lay=4.278 det=2.382 | lr=1.80e-04 | 2.47 steps/s | 1864.0s
+step  4700/6000 | lay=4.313 det=2.480 | lr=1.58e-04 | 2.47 steps/s | 1902.1s
+step  4800/6000 | lay=4.321 det=2.457 | lr=1.37e-04 | 2.47 steps/s | 1940.3s
+step  4900/6000 | lay=4.204 det=2.398 | lr=1.18e-04 | 2.48 steps/s | 1978.4s
+step  5000/6000 | lay=4.278 det=2.415 | lr=1.00e-04 | 2.48 steps/s | 2017.5s
+  [EVAL step=5000] JOINT=75.71% || LAYOUT score=73.13% (F1=62.1% Tbl=65.6% Cht=95.3% Frm=95.4% mIoU=0.879) || DET comp=78.29% (Clean pix=84.77% box=77.36% | Deg pix=81.39% box=69.64%)
+  [EXPORT] New BEST JOINT=75.71% -> /home/ubuntu/nebula-ocr/models/nebula-page-1c/nebula_page_1c.onnx (7.42 MB FP32 | Strict 1C/1T CPU=57.34 ms/page for BOTH Layout+Det!)
+step  5100/6000 | lay=4.230 det=2.466 | lr=8.36e-05 | 2.47 steps/s | 2063.4s
+step  5200/6000 | lay=4.265 det=2.402 | lr=6.88e-05 | 2.47 steps/s | 2101.9s
+step  5300/6000 | lay=4.240 det=2.515 | lr=5.57e-05 | 2.48 steps/s | 2140.3s
+step  5400/6000 | lay=4.184 det=2.545 | lr=4.42e-05 | 2.48 steps/s | 2178.1s
+step  5500/6000 | lay=4.313 det=2.377 | lr=3.44e-05 | 2.48 steps/s | 2216.5s
+step  5600/6000 | lay=4.240 det=2.485 | lr=2.64e-05 | 2.48 steps/s | 2254.8s
+step  5700/6000 | lay=4.256 det=2.442 | lr=2.01e-05 | 2.49 steps/s | 2293.3s
+step  5800/6000 | lay=4.287 det=2.640 | lr=1.56e-05 | 2.49 steps/s | 2332.3s
+step  5900/6000 | lay=4.243 det=2.540 | lr=1.29e-05 | 2.49 steps/s | 2370.7s
+step  6000/6000 | lay=4.234 det=2.418 | lr=1.20e-05 | 2.49 steps/s | 2409.2s
+  [EVAL step=6000] JOINT=76.20% || LAYOUT score=73.71% (F1=62.4% Tbl=66.5% Cht=96.1% Frm=96.0% mIoU=0.880) || DET comp=78.70% (Clean pix=84.93% box=78.26% | Deg pix=81.55% box=70.05%)
+  [EXPORT] New BEST JOINT=76.20% -> /home/ubuntu/nebula-ocr/models/nebula-page-1c/nebula_page_1c.onnx (7.42 MB FP32 | Strict 1C/1T CPU=57.08 ms/page for BOTH Layout+Det!)
+[nebula-page-1c] INT8 Export -> /home/ubuntu/nebula-ocr/models/nebula-page-1c/nebula_page_1c_int8.onnx (3.84 MB | Strict 1C/1T CPU=55.46 ms/page)
+[nebula-page-1c] DONE in 2417.9s | best_joint=76.20%

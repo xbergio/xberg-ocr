@@ -1,0 +1,221 @@
+Installed 15 packages in 81ms
+[DL] data/Latn/synthdog-Latn-00002.tar
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[DL] data/Latn/synthdog-Latn-00003.tar
+[DL] data/Hans/synthdog-Hans-00002.tar
+[DL] data/Hans/synthdog-Hans-00003.tar
+[DL] data/Deva/synthdog-Deva-00002.tar
+[DL] data/Deva/synthdog-Deva-00003.tar
+[DL] data/Arab/synthdog-Arab-00002.tar
+[DL] data/Arab/synthdog-Arab-00003.tar
+[DL] data/Jpan/synthdog-Jpan-00002.tar
+[DL] data/Jpan/synthdog-Jpan-00003.tar
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:68: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[NebulaWorld-1C] script=Latn: train=19887, val=200
+[NebulaWorld-1C] script=Hans: train=26632, val=200
+[NebulaWorld-1C] script=Deva: train=20277, val=200
+[NebulaWorld-1C] script=Arab: train=18073, val=200
+[NebulaWorld-1C] script=Jpan: train=27111, val=200
+[NebulaWorld-1C-v3] total train=111980 | val=1000 | vocab=4001
+[NebulaWorld-1C-v3] params=1.75M (~7.00 MB FP32) | loops=3 FullKV | device=cuda
+step=    1/32000 loss=48.6053 lr=7.33e-06 elapsed=4.3s
+step=  200/32000 loss=5.7223 lr=7.37e-04 elapsed=17.9s
+step=  400/32000 loss=4.7882 lr=1.47e-03 elapsed=31.7s
+step=  600/32000 loss=3.5290 lr=2.20e-03 elapsed=45.5s
+step=  800/32000 loss=3.1111 lr=2.20e-03 elapsed=60.0s
+step= 1000/32000 loss=2.5321 lr=2.20e-03 elapsed=73.7s
+step= 1200/32000 loss=2.2039 lr=2.20e-03 elapsed=87.6s
+step= 1400/32000 loss=1.6310 lr=2.20e-03 elapsed=102.2s
+step= 1600/32000 loss=1.5447 lr=2.19e-03 elapsed=116.1s
+step= 1800/32000 loss=1.5626 lr=2.19e-03 elapsed=130.0s
+step= 2000/32000 loss=1.4767 lr=2.19e-03 elapsed=143.9s
+[VAL step=2000] CER=60.32% | Exact=0.40% | Latn:46.0% | Hans:78.7% | Deva:47.9% | Arab:68.8% | Jpan:64.1%
+/home/ubuntu/nebula-ocr/training/train_nebula_world_1c_v3.py:152: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] fp32=7.04 MB | int8=3.96 MB | vocab=4001
+step= 2200/32000 loss=1.2677 lr=2.19e-03 elapsed=160.9s
+step= 2400/32000 loss=1.1666 lr=2.18e-03 elapsed=174.8s
+step= 2600/32000 loss=1.5015 lr=2.18e-03 elapsed=188.8s
+step= 2800/32000 loss=1.2097 lr=2.17e-03 elapsed=203.6s
+step= 3000/32000 loss=1.2568 lr=2.17e-03 elapsed=217.6s
+step= 3200/32000 loss=1.1032 lr=2.16e-03 elapsed=231.6s
+step= 3400/32000 loss=1.2107 lr=2.16e-03 elapsed=245.6s
+step= 3600/32000 loss=0.9433 lr=2.15e-03 elapsed=260.4s
+step= 3800/32000 loss=0.9830 lr=2.14e-03 elapsed=274.5s
+step= 4000/32000 loss=0.8666 lr=2.14e-03 elapsed=288.6s
+[VAL step=4000] CER=29.86% | Exact=2.20% | Latn:20.6% | Hans:43.2% | Deva:19.3% | Arab:40.2% | Jpan:27.3%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] fp32=7.04 MB | int8=3.96 MB | vocab=4001
+step= 4200/32000 loss=0.9134 lr=2.13e-03 elapsed=304.6s
+step= 4400/32000 loss=1.0188 lr=2.12e-03 elapsed=318.7s
+step= 4600/32000 loss=1.2223 lr=2.11e-03 elapsed=332.8s
+step= 4800/32000 loss=1.0613 lr=2.11e-03 elapsed=346.9s
+step= 5000/32000 loss=0.8236 lr=2.10e-03 elapsed=361.9s
+step= 5200/32000 loss=0.8451 lr=2.09e-03 elapsed=376.0s
+step= 5400/32000 loss=0.8866 lr=2.08e-03 elapsed=390.1s
+step= 5600/32000 loss=0.8053 lr=2.07e-03 elapsed=404.9s
+step= 5800/32000 loss=0.9133 lr=2.06e-03 elapsed=419.0s
+step= 6000/32000 loss=0.9057 lr=2.04e-03 elapsed=433.1s
+[VAL step=6000] CER=19.62% | Exact=18.30% | Latn:12.5% | Hans:28.2% | Deva:11.2% | Arab:30.2% | Jpan:16.4%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] fp32=7.04 MB | int8=3.96 MB | vocab=4001
+step= 6200/32000 loss=0.8888 lr=2.03e-03 elapsed=448.2s
+step= 6400/32000 loss=1.0024 lr=2.02e-03 elapsed=463.2s
+step= 6600/32000 loss=0.8053 lr=2.01e-03 elapsed=477.3s
+step= 6800/32000 loss=0.7442 lr=2.00e-03 elapsed=491.4s
+step= 7000/32000 loss=0.9510 lr=1.98e-03 elapsed=506.4s
+step= 7200/32000 loss=0.7422 lr=1.97e-03 elapsed=520.5s
+step= 7400/32000 loss=0.7855 lr=1.96e-03 elapsed=534.6s
+step= 7600/32000 loss=0.8133 lr=1.94e-03 elapsed=548.7s
+step= 7800/32000 loss=0.8233 lr=1.93e-03 elapsed=563.7s
+step= 8000/32000 loss=0.7610 lr=1.91e-03 elapsed=577.7s
+[VAL step=8000] CER=17.06% | Exact=24.80% | Latn:10.3% | Hans:24.1% | Deva:9.4% | Arab:27.6% | Jpan:14.3%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] fp32=7.04 MB | int8=3.96 MB | vocab=4001
+step= 8200/32000 loss=0.7601 lr=1.90e-03 elapsed=592.8s
+step= 8400/32000 loss=0.7929 lr=1.88e-03 elapsed=607.8s
+step= 8600/32000 loss=0.5951 lr=1.87e-03 elapsed=621.9s
+step= 8800/32000 loss=0.6444 lr=1.85e-03 elapsed=636.0s
+step= 9000/32000 loss=0.7672 lr=1.84e-03 elapsed=650.1s
+step= 9200/32000 loss=0.6973 lr=1.82e-03 elapsed=665.1s
+step= 9400/32000 loss=0.6390 lr=1.80e-03 elapsed=679.2s
+step= 9600/32000 loss=0.6829 lr=1.79e-03 elapsed=693.3s
+step= 9800/32000 loss=0.6379 lr=1.77e-03 elapsed=708.2s
+step=10000/32000 loss=0.6667 lr=1.75e-03 elapsed=722.3s
+[VAL step=10000] CER=16.56% | Exact=18.70% | Latn:10.4% | Hans:22.1% | Deva:9.5% | Arab:26.8% | Jpan:14.2%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] fp32=7.04 MB | int8=3.96 MB | vocab=4001
+step=10200/32000 loss=0.7966 lr=1.74e-03 elapsed=737.4s
+step=10400/32000 loss=0.6161 lr=1.72e-03 elapsed=751.5s
+step=10600/32000 loss=0.6881 lr=1.70e-03 elapsed=766.4s
+step=10800/32000 loss=0.7051 lr=1.68e-03 elapsed=780.4s
+step=11000/32000 loss=0.5909 lr=1.66e-03 elapsed=794.5s
+step=11200/32000 loss=0.6332 lr=1.64e-03 elapsed=809.5s
+step=11400/32000 loss=0.5890 lr=1.62e-03 elapsed=823.7s
+step=11600/32000 loss=0.6349 lr=1.60e-03 elapsed=837.8s
+step=11800/32000 loss=0.6350 lr=1.58e-03 elapsed=851.8s
+step=12000/32000 loss=0.5191 lr=1.57e-03 elapsed=866.7s
+[VAL step=12000] CER=15.14% | Exact=27.40% | Latn:9.3% | Hans:20.0% | Deva:8.9% | Arab:25.7% | Jpan:11.8%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] fp32=7.04 MB | int8=3.96 MB | vocab=4001
+step=12200/32000 loss=0.5463 lr=1.55e-03 elapsed=881.9s
+step=12400/32000 loss=0.7035 lr=1.53e-03 elapsed=895.9s
+step=12600/32000 loss=0.4931 lr=1.50e-03 elapsed=911.0s
+step=12800/32000 loss=0.4871 lr=1.48e-03 elapsed=925.1s
+step=13000/32000 loss=0.5387 lr=1.46e-03 elapsed=939.1s
+step=13200/32000 loss=0.7976 lr=1.44e-03 elapsed=953.2s
+step=13400/32000 loss=0.6187 lr=1.42e-03 elapsed=968.1s
+step=13600/32000 loss=0.6427 lr=1.40e-03 elapsed=982.2s
+step=13800/32000 loss=0.6230 lr=1.38e-03 elapsed=996.2s
+step=14000/32000 loss=0.5545 lr=1.36e-03 elapsed=1011.1s
+[VAL step=14000] CER=16.30% | Exact=23.70% | Latn:10.0% | Hans:20.3% | Deva:9.7% | Arab:28.8% | Jpan:12.4%
+step=14200/32000 loss=0.5982 lr=1.34e-03 elapsed=1026.0s
+step=14400/32000 loss=0.6501 lr=1.32e-03 elapsed=1040.1s
+step=14600/32000 loss=0.5140 lr=1.30e-03 elapsed=1054.2s
+step=14800/32000 loss=0.4716 lr=1.27e-03 elapsed=1069.2s
+step=15000/32000 loss=0.5504 lr=1.25e-03 elapsed=1083.2s
+step=15200/32000 loss=0.5775 lr=1.23e-03 elapsed=1097.3s
+step=15400/32000 loss=0.6802 lr=1.21e-03 elapsed=1112.3s
+step=15600/32000 loss=0.5475 lr=1.19e-03 elapsed=1126.4s
+step=15800/32000 loss=0.3862 lr=1.17e-03 elapsed=1140.4s
+step=16000/32000 loss=0.5732 lr=1.14e-03 elapsed=1154.5s
+[VAL step=16000] CER=14.76% | Exact=29.70% | Latn:9.1% | Hans:20.1% | Deva:8.3% | Arab:25.4% | Jpan:10.6%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] fp32=7.04 MB | int8=3.96 MB | vocab=4001
+step=16200/32000 loss=0.6308 lr=1.12e-03 elapsed=1170.4s
+step=16400/32000 loss=0.6236 lr=1.10e-03 elapsed=1184.5s
+step=16600/32000 loss=0.5328 lr=1.08e-03 elapsed=1198.6s
+step=16800/32000 loss=0.5585 lr=1.06e-03 elapsed=1213.6s
+step=17000/32000 loss=0.7129 lr=1.03e-03 elapsed=1227.6s
+step=17200/32000 loss=0.5136 lr=1.01e-03 elapsed=1241.7s
+step=17400/32000 loss=0.5495 lr=9.91e-04 elapsed=1255.7s
+step=17600/32000 loss=0.6603 lr=9.70e-04 elapsed=1270.7s
+step=17800/32000 loss=0.5035 lr=9.48e-04 elapsed=1284.8s
+step=18000/32000 loss=0.5302 lr=9.27e-04 elapsed=1298.9s
+[VAL step=18000] CER=14.83% | Exact=26.60% | Latn:9.4% | Hans:19.0% | Deva:9.4% | Arab:25.1% | Jpan:10.9%
+step=18200/32000 loss=0.5357 lr=9.05e-04 elapsed=1314.7s
+step=18400/32000 loss=0.5858 lr=8.84e-04 elapsed=1328.9s
+step=18600/32000 loss=0.5622 lr=8.63e-04 elapsed=1343.0s
+step=18800/32000 loss=0.4466 lr=8.41e-04 elapsed=1357.1s
+step=19000/32000 loss=0.4565 lr=8.20e-04 elapsed=1372.0s
+step=19200/32000 loss=0.4609 lr=7.99e-04 elapsed=1386.1s
+step=19400/32000 loss=0.5136 lr=7.79e-04 elapsed=1400.2s
+step=19600/32000 loss=0.3983 lr=7.58e-04 elapsed=1415.2s
+step=19800/32000 loss=0.4366 lr=7.37e-04 elapsed=1429.3s
+step=20000/32000 loss=0.5225 lr=7.17e-04 elapsed=1443.4s
+[VAL step=20000] CER=13.93% | Exact=25.40% | Latn:8.5% | Hans:17.4% | Deva:8.2% | Arab:24.5% | Jpan:10.7%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] fp32=7.04 MB | int8=3.96 MB | vocab=4001
+step=20200/32000 loss=0.5395 lr=6.97e-04 elapsed=1458.6s
+step=20400/32000 loss=0.4615 lr=6.77e-04 elapsed=1473.5s
+step=20600/32000 loss=0.4874 lr=6.57e-04 elapsed=1487.6s
+step=20800/32000 loss=0.4890 lr=6.37e-04 elapsed=1501.7s
+step=21000/32000 loss=0.4213 lr=6.18e-04 elapsed=1516.7s
+step=21200/32000 loss=0.4264 lr=5.98e-04 elapsed=1530.7s
+step=21400/32000 loss=0.4364 lr=5.79e-04 elapsed=1544.8s
+step=21600/32000 loss=0.5051 lr=5.60e-04 elapsed=1558.9s
+step=21800/32000 loss=0.4307 lr=5.42e-04 elapsed=1573.9s
+step=22000/32000 loss=0.4239 lr=5.23e-04 elapsed=1588.0s
+[VAL step=22000] CER=15.48% | Exact=11.40% | Latn:10.4% | Hans:18.2% | Deva:10.0% | Arab:26.2% | Jpan:12.3%
+step=22200/32000 loss=0.4379 lr=5.05e-04 elapsed=1602.9s
+step=22400/32000 loss=0.4100 lr=4.87e-04 elapsed=1617.9s
+step=22600/32000 loss=0.4610 lr=4.69e-04 elapsed=1632.0s
+step=22800/32000 loss=0.4376 lr=4.52e-04 elapsed=1646.1s
+step=23000/32000 loss=0.5233 lr=4.34e-04 elapsed=1660.1s
+step=23200/32000 loss=0.4118 lr=4.18e-04 elapsed=1675.0s
+step=23400/32000 loss=0.3622 lr=4.01e-04 elapsed=1689.2s
+step=23600/32000 loss=0.4554 lr=3.84e-04 elapsed=1703.3s
+step=23800/32000 loss=0.4326 lr=3.68e-04 elapsed=1718.2s
+step=24000/32000 loss=0.4548 lr=3.53e-04 elapsed=1732.3s
+[VAL step=24000] CER=12.72% | Exact=33.30% | Latn:7.8% | Hans:16.6% | Deva:7.0% | Arab:22.4% | Jpan:9.6%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] fp32=7.04 MB | int8=3.96 MB | vocab=4001
+step=24200/32000 loss=0.4029 lr=3.37e-04 elapsed=1747.4s
+step=24400/32000 loss=0.4628 lr=3.22e-04 elapsed=1761.5s
+step=24600/32000 loss=0.4645 lr=3.07e-04 elapsed=1776.4s
+step=24800/32000 loss=0.4618 lr=2.93e-04 elapsed=1790.5s
+step=25000/32000 loss=0.4047 lr=2.78e-04 elapsed=1804.5s
+step=25200/32000 loss=0.4100 lr=2.64e-04 elapsed=1819.5s
+step=25400/32000 loss=0.4578 lr=2.51e-04 elapsed=1833.5s
+step=25600/32000 loss=0.3643 lr=2.38e-04 elapsed=1847.6s
+step=25800/32000 loss=0.5737 lr=2.25e-04 elapsed=1861.7s
+step=26000/32000 loss=0.4736 lr=2.12e-04 elapsed=1876.7s
+[VAL step=26000] CER=15.59% | Exact=12.30% | Latn:11.0% | Hans:18.2% | Deva:10.5% | Arab:25.9% | Jpan:12.0%
+step=26200/32000 loss=0.4113 lr=2.00e-04 elapsed=1891.6s
+step=26400/32000 loss=0.3661 lr=1.89e-04 elapsed=1905.7s
+step=26600/32000 loss=0.4411 lr=1.77e-04 elapsed=1920.6s
+step=26800/32000 loss=0.4311 lr=1.66e-04 elapsed=1934.7s
+step=27000/32000 loss=0.4323 lr=1.55e-04 elapsed=1948.7s
+step=27200/32000 loss=0.3993 lr=1.45e-04 elapsed=1962.8s
+step=27400/32000 loss=0.5176 lr=1.35e-04 elapsed=1977.7s
+step=27600/32000 loss=0.3328 lr=1.26e-04 elapsed=1991.8s
+step=27800/32000 loss=0.4817 lr=1.17e-04 elapsed=2005.8s
+step=28000/32000 loss=0.3297 lr=1.08e-04 elapsed=2020.7s
+[VAL step=28000] CER=14.20% | Exact=22.50% | Latn:9.2% | Hans:17.2% | Deva:8.6% | Arab:24.5% | Jpan:11.3%
+step=28200/32000 loss=0.4114 lr=9.98e-05 elapsed=2035.6s
+step=28400/32000 loss=0.3937 lr=9.19e-05 elapsed=2049.7s
+step=28600/32000 loss=0.3079 lr=8.44e-05 elapsed=2063.8s
+step=28800/32000 loss=0.4174 lr=7.73e-05 elapsed=2078.7s
+step=29000/32000 loss=0.3582 lr=7.07e-05 elapsed=2092.8s
+step=29200/32000 loss=0.4280 lr=6.45e-05 elapsed=2106.9s
+step=29400/32000 loss=0.3514 lr=5.86e-05 elapsed=2121.9s
+step=29600/32000 loss=0.3334 lr=5.32e-05 elapsed=2136.0s
+step=29800/32000 loss=0.4474 lr=4.83e-05 elapsed=2150.1s
+step=30000/32000 loss=0.3517 lr=4.37e-05 elapsed=2164.1s
+[VAL step=30000] CER=12.70% | Exact=33.90% | Latn:7.8% | Hans:16.3% | Deva:7.1% | Arab:22.6% | Jpan:9.5%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] fp32=7.04 MB | int8=3.96 MB | vocab=4001
+step=30200/32000 loss=0.3181 lr=3.96e-05 elapsed=2180.2s
+step=30400/32000 loss=0.4007 lr=3.59e-05 elapsed=2194.3s
+step=30600/32000 loss=0.4144 lr=3.27e-05 elapsed=2208.3s
+step=30800/32000 loss=0.3858 lr=2.98e-05 elapsed=2223.3s
+step=31000/32000 loss=0.3467 lr=2.74e-05 elapsed=2237.4s
+step=31200/32000 loss=0.4631 lr=2.55e-05 elapsed=2251.5s
+step=31400/32000 loss=0.4312 lr=2.40e-05 elapsed=2265.6s
+step=31600/32000 loss=0.3865 lr=2.29e-05 elapsed=2280.6s
+step=31800/32000 loss=0.3933 lr=2.22e-05 elapsed=2294.7s
+step=32000/32000 loss=0.3327 lr=2.20e-05 elapsed=2308.8s
+[VAL step=32000] CER=13.39% | Exact=28.70% | Latn:8.3% | Hans:16.6% | Deva:7.9% | Arab:23.6% | Jpan:10.3%
+[DONE] NebulaWorld-1C-v3 best_cer=12.70%

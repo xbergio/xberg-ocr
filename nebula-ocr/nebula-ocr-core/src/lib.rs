@@ -23,6 +23,7 @@ use thiserror::Error;
 
 pub mod chart_math;
 pub mod table_layout;
+pub mod world_rec;
 pub use chart_math::{
     ChartMathMode, NebulaChartMathConfig, NebulaChartMathEngine, ParsedChartOutput,
     parse_chart_output,
@@ -30,6 +31,10 @@ pub use chart_math::{
 pub use table_layout::{
     DetectedLayoutBlock, DetectedTable, DetectedTableCell, NebulaTableLayoutConfig,
     NebulaTableLayoutEngine, PageLayoutResult, TableMode, TextSpan, WordSubSpan,
+};
+pub use world_rec::{
+    NebulaWorldRecognizer, default_world_model_paths, is_arabic_char, lang_requests_arabic,
+    lang_requests_non_cjk_world,
 };
 
 /// Fixed recognition height used by PP-OCRv6 models.
@@ -107,6 +112,8 @@ pub enum ModelVariant {
     Tiny,
     /// Ultra-tiny CPU-first pure-Rust-trained recognizer (`pp-ocrv6_tiny_det.onnx` 1.7 MB + `nebula_nano_rec.onnx` 2.7 MB).
     Nano,
+    /// Ultra-compact 5-script multilingual engine (`pp-ocrv6_tiny_det.onnx` 1.7 MB + `NebulaWorld-1C v3` 2.3 MB INT8).
+    World,
 }
 
 impl Default for ModelVariant {
@@ -123,8 +130,9 @@ impl std::str::FromStr for ModelVariant {
             "small" | "v0-small" | "nebula-ocr-v0-small" => Ok(Self::Small),
             "tiny" | "v0-tiny" | "nebula-ocr-v0-tiny" => Ok(Self::Tiny),
             "nano" | "v1-nano" | "nebula-ocr-nano" => Ok(Self::Nano),
+            "world" | "multi" | "multilingual" | "nebula-world" => Ok(Self::World),
             other => Err(format!(
-                "unknown nebula-ocr variant '{other}', expected 'small', 'tiny', or 'nano'"
+                "unknown nebula-ocr variant '{other}', expected 'small', 'tiny', 'nano', or 'world'"
             )),
         }
     }
@@ -440,6 +448,15 @@ pub struct NebulaOcrConfig {
     /// Optional document orientation classifier ONNX (`pp-lcnet_x1_0_doc_ori.onnx`, Apache-2.0, ~4ms on 1C CPU).
     #[serde(default)]
     pub doc_ori_model_path: Option<PathBuf>,
+    /// Optional on-demand 5-script multilingual recognizer (`NebulaWorld-1C v3`, 2.3 MB INT8).
+    #[serde(default)]
+    pub world_model_path: Option<PathBuf>,
+    /// Character dictionary paired with `world_model_path` (`nebula_world_dict.txt`).
+    #[serde(default)]
+    pub world_dict_path: Option<PathBuf>,
+    /// When `true` (`ModelVariant::World`), always route recognition through `NebulaWorld-1C v3`.
+    #[serde(default)]
+    pub always_use_world: bool,
 }
 
 impl NebulaOcrConfig {
@@ -463,6 +480,9 @@ impl NebulaOcrConfig {
             script_filter: ScriptFilterMode::Adaptive,
             det_limit_side_len: None,
             doc_ori_model_path: None,
+            world_model_path: None,
+            world_dict_path: None,
+            always_use_world: false,
         }
     }
 
@@ -486,6 +506,9 @@ impl NebulaOcrConfig {
             script_filter: ScriptFilterMode::Adaptive,
             det_limit_side_len: None,
             doc_ori_model_path: None,
+            world_model_path: None,
+            world_dict_path: None,
+            always_use_world: false,
         }
     }
 
@@ -510,6 +533,43 @@ impl NebulaOcrConfig {
             script_filter: ScriptFilterMode::Adaptive,
             det_limit_side_len: None,
             doc_ori_model_path: None,
+            world_model_path: None,
+            world_dict_path: None,
+            always_use_world: false,
+        }
+    }
+
+    /// Construct a configuration for `nebula-ocr-world` (`pp-ocrv6_tiny_det` 1.7 MB +
+    /// `NebulaWorld-1C v3` 2.3 MB INT8 = 4.0 MB 5-script multilingual OCR engine).
+    pub fn nebula_world(model_dir: impl AsRef<Path>) -> Self {
+        let dir = model_dir.as_ref();
+        let (world_model_path, world_dict_path) = match default_world_model_paths() {
+            Some((m, d)) => (Some(m), Some(d)),
+            None => (
+                Some(dir.join("nebula_world_1c_v3_int8.onnx")),
+                Some(dir.join("nebula_world_dict.txt")),
+            ),
+        };
+        Self {
+            det_model_path: dir.join("pp-ocrv6_tiny_det.onnx"),
+            rec_model_path: dir.join("nebula_nano_rec.onnx"),
+            dict_path: dir.join("nebula_nano_dict.txt"),
+            score_threshold: 0.2,
+            box_threshold: 0.40,
+            unclip_ratio: DEFAULT_UNCLIP_RATIO,
+            max_candidates: 3000,
+            rec_score_threshold: 0.0,
+            rec_batch_size: 32,
+            rec_width_buckets: DEFAULT_REC_WIDTH_BUCKETS.to_vec(),
+            device: Device::Auto,
+            intra_threads: None,
+            inter_threads: None,
+            script_filter: ScriptFilterMode::Off,
+            det_limit_side_len: None,
+            doc_ori_model_path: None,
+            world_model_path,
+            world_dict_path,
+            always_use_world: true,
         }
     }
 
@@ -519,6 +579,7 @@ impl NebulaOcrConfig {
             ModelVariant::Small => Self::pp_ocrv6_small(model_dir),
             ModelVariant::Tiny => Self::pp_ocrv6_tiny(model_dir),
             ModelVariant::Nano => Self::nebula_nano(model_dir),
+            ModelVariant::World => Self::nebula_world(model_dir),
         }
     }
 
@@ -629,6 +690,14 @@ impl NebulaOcrConfig {
                 }
             }
         }
+        // Optional on-demand 5-script multilingual specialist (`NebulaWorld-1C v3`, 2.3 MB INT8).
+        // Zero RAM / zero latency on English & Latin pages; lazily loaded on first non-Latin call.
+        if cfg.world_model_path.is_none()
+            && let Some((w_model, w_dict)) = default_world_model_paths()
+        {
+            cfg.world_model_path = Some(w_model);
+            cfg.world_dict_path = Some(w_dict);
+        }
         Ok(cfg)
     }
 
@@ -710,7 +779,8 @@ pub enum ImageInput<'a> {
 pub struct NebulaOcrEngine {
     doc_ori: Option<Mutex<DocumentOrientationPredictor>>,
     detector: Mutex<TextDetectionPredictor>,
-    recognizer: Mutex<CRNNModel>,
+    recognizer: Option<Mutex<CRNNModel>>,
+    world_recognizer: OnceLock<Result<Mutex<NebulaWorldRecognizer>, String>>,
     token_table: TokenScriptTable,
     config: NebulaOcrConfig,
 }
@@ -724,17 +794,38 @@ impl NebulaOcrEngine {
                 config.det_model_path.display()
             )));
         }
-        if !config.rec_model_path.exists() {
-            return Err(NebulaError::Config(format!(
-                "recognition model not found: {}",
-                config.rec_model_path.display()
-            )));
-        }
-        if !config.dict_path.exists() {
-            return Err(NebulaError::Config(format!(
-                "character dictionary not found: {}",
-                config.dict_path.display()
-            )));
+        if config.always_use_world {
+            let wm = config.world_model_path.as_ref().ok_or_else(|| {
+                NebulaError::Config("world variant requires world_model_path".into())
+            })?;
+            let wd = config.world_dict_path.as_ref().ok_or_else(|| {
+                NebulaError::Config("world variant requires world_dict_path".into())
+            })?;
+            if !wm.exists() {
+                return Err(NebulaError::Config(format!(
+                    "world recognition model not found: {}",
+                    wm.display()
+                )));
+            }
+            if !wd.exists() {
+                return Err(NebulaError::Config(format!(
+                    "world character dictionary not found: {}",
+                    wd.display()
+                )));
+            }
+        } else {
+            if !config.rec_model_path.exists() {
+                return Err(NebulaError::Config(format!(
+                    "recognition model not found: {}",
+                    config.rec_model_path.display()
+                )));
+            }
+            if !config.dict_path.exists() {
+                return Err(NebulaError::Config(format!(
+                    "character dictionary not found: {}",
+                    config.dict_path.display()
+                )));
+            }
         }
         if config.rec_width_buckets.is_empty() {
             config.rec_width_buckets = DEFAULT_REC_WIDTH_BUCKETS.to_vec();
@@ -771,33 +862,81 @@ impl NebulaOcrEngine {
         }
         let detector = det_builder.build(&config.det_model_path)?;
 
-        let char_dict: Vec<String> = std::fs::read_to_string(&config.dict_path)?
-            .lines()
-            .map(str::to_owned)
-            .collect();
-        if char_dict.is_empty() {
-            return Err(NebulaError::Config(format!(
-                "character dictionary is empty: {}",
-                config.dict_path.display()
-            )));
-        }
-
-        let token_table = TokenScriptTable::from_dict(&char_dict);
-        let max_bucket_w = *config.rec_width_buckets.last().unwrap_or(&1280);
-        let recognizer = CRNNModelBuilder::new()
-            .character_dict(char_dict)
-            .model_input_shape([3, REC_HEIGHT, config.rec_width_buckets[0]])
-            .max_img_w(max_bucket_w)
-            .with_ort_config(ort_cfg)
-            .build(&config.rec_model_path)?;
+        let (recognizer, token_table) = if config.always_use_world {
+            (None, TokenScriptTable::from_dict(&[]))
+        } else {
+            let char_dict: Vec<String> = std::fs::read_to_string(&config.dict_path)?
+                .lines()
+                .map(str::to_owned)
+                .collect();
+            if char_dict.is_empty() {
+                return Err(NebulaError::Config(format!(
+                    "character dictionary is empty: {}",
+                    config.dict_path.display()
+                )));
+            }
+            let token_table = TokenScriptTable::from_dict(&char_dict);
+            let max_bucket_w = *config.rec_width_buckets.last().unwrap_or(&1280);
+            let recognizer = CRNNModelBuilder::new()
+                .character_dict(char_dict)
+                .model_input_shape([3, REC_HEIGHT, config.rec_width_buckets[0]])
+                .max_img_w(max_bucket_w)
+                .with_ort_config(ort_cfg)
+                .build(&config.rec_model_path)?;
+            (Some(Mutex::new(recognizer)), token_table)
+        };
 
         Ok(Self {
             doc_ori,
             detector: Mutex::new(detector),
-            recognizer: Mutex::new(recognizer),
+            recognizer,
+            world_recognizer: OnceLock::new(),
             token_table,
             config,
         })
+    }
+
+    /// Returns `true` when this page should route through `NebulaWorld-1C v3`
+    /// (`ModelVariant::World`, Hindi/Arabic/`world` requests, or CJK requests on a Latin-only model).
+    fn should_use_world_recognizer(&self, lang: &str) -> bool {
+        if self.config.always_use_world {
+            return true;
+        }
+        let has_world = self
+            .config
+            .world_model_path
+            .as_ref()
+            .is_some_and(|p| p.exists())
+            && self
+                .config
+                .world_dict_path
+                .as_ref()
+                .is_some_and(|p| p.exists());
+        if !has_world {
+            return false;
+        }
+        lang_requests_non_cjk_world(lang)
+            || (lang_requests_cjk(lang) && self.token_table.cjk_indices.is_empty())
+    }
+
+    fn get_or_init_world_recognizer(&self) -> Result<&Mutex<NebulaWorldRecognizer>, NebulaError> {
+        let res = self.world_recognizer.get_or_init(|| {
+            let wm = self
+                .config
+                .world_model_path
+                .as_ref()
+                .ok_or_else(|| "world_model_path not configured".to_string())?;
+            let wd = self
+                .config
+                .world_dict_path
+                .as_ref()
+                .ok_or_else(|| "world_dict_path not configured".to_string())?;
+            let ort_cfg = self.config.build_ort_config().map_err(|e| e.to_string())?;
+            NebulaWorldRecognizer::new(wm, wd, ort_cfg)
+                .map(Mutex::new)
+                .map_err(|e| e.to_string())
+        });
+        res.as_ref().map_err(|e| NebulaError::Config(e.clone()))
     }
 
     /// Return the active configuration.
@@ -1001,81 +1140,96 @@ impl NebulaOcrEngine {
                 .then_with(|| a.bbox[1].total_cmp(&b.bbox[1]))
         });
 
-        // 3. Group item indices into fixed-width buckets (48x160, 48x320, 48x640, 48x1280)
-        let mut bucket_groups: Vec<Vec<usize>> = vec![Vec::new(); buckets.len()];
-        for (idx, item) in items.iter().enumerate() {
-            bucket_groups[item.bucket_idx].push(idx);
-        }
-
-        // 4. Run batched recognition per fixed-width bucket
+        // 3. & 4. Run batched recognition (route through NebulaWorld-1C v3 when requested;
+        //    otherwise run primary bucketed CRNN recognizer with 0 B / 0 ms overhead).
         let mut recognized: Vec<Option<(String, f32)>> = vec![None; items.len()];
         let batch_limit = self.config.rec_batch_size;
 
-        for (b_idx, indices) in bucket_groups.into_iter().enumerate() {
-            if indices.is_empty() {
-                continue;
+        if self.should_use_world_recognizer(lang) {
+            let world_mtx = self.get_or_init_world_recognizer()?;
+            let world = world_mtx.lock().map_err(|_| {
+                NebulaError::Config("nebula-ocr world recognizer mutex poisoned".to_string())
+            })?;
+            let crop_refs: Vec<&RgbImage> = items.iter().map(|it| &it.crop).collect();
+            let world_out = world.recognize_crops(&crop_refs, lang, batch_limit)?;
+            for (idx, pair) in world_out.into_iter().enumerate() {
+                recognized[idx] = Some(pair);
             }
-            let bucket_w = buckets[b_idx];
-            let plane = REC_HEIGHT * bucket_w;
-            let image_len = 3 * plane;
+        } else {
+            let rec_mtx = self.recognizer.as_ref().ok_or_else(|| {
+                NebulaError::Config("primary recognizer not initialized".to_string())
+            })?;
+            let mut bucket_groups: Vec<Vec<usize>> = vec![Vec::new(); buckets.len()];
+            for (idx, item) in items.iter().enumerate() {
+                bucket_groups[item.bucket_idx].push(idx);
+            }
 
-            for chunk in indices.chunks(batch_limit) {
-                let batch_size = chunk.len();
-                let mut tensor_data = vec![0.0f32; batch_size * image_len];
-
-                // Resize + SIMD BGR normalize directly into the fixed-width [B, 3, 48, bucket_w] buffer
-                let fill_one = |(dst, &item_idx): (&mut [f32], &usize)| {
-                    let item = &items[item_idx];
-                    let resized = image::imageops::resize(
-                        &item.crop,
-                        item.resized_w as u32,
-                        REC_HEIGHT as u32,
-                        image::imageops::FilterType::Triangle,
-                    );
-                    normalize_crnn_chw_into(
-                        resized.as_raw(),
-                        item.resized_w,
-                        REC_HEIGHT,
-                        bucket_w,
-                        dst,
-                    );
-                };
-                if self.config.intra_threads == Some(1) {
-                    tensor_data
-                        .chunks_exact_mut(image_len)
-                        .zip(chunk.iter())
-                        .for_each(fill_one);
-                } else {
-                    tensor_data
-                        .par_chunks_mut(image_len)
-                        .zip(chunk.par_iter())
-                        .for_each(fill_one);
+            for (b_idx, indices) in bucket_groups.into_iter().enumerate() {
+                if indices.is_empty() {
+                    continue;
                 }
+                let bucket_w = buckets[b_idx];
+                let plane = REC_HEIGHT * bucket_w;
+                let image_len = 3 * plane;
 
-                let batch_tensor =
-                    Array4::from_shape_vec((batch_size, 3, REC_HEIGHT, bucket_w), tensor_data)
-                        .map_err(|e| {
-                            NebulaError::Image(format!(
-                                "failed to build recognition tensor [{batch_size}, 3, {REC_HEIGHT}, {bucket_w}]: {e}"
-                            ))
+                for chunk in indices.chunks(batch_limit) {
+                    let batch_size = chunk.len();
+                    let mut tensor_data = vec![0.0f32; batch_size * image_len];
+
+                    // Resize + SIMD BGR normalize directly into the fixed-width [B, 3, 48, bucket_w] buffer
+                    let fill_one = |(dst, &item_idx): (&mut [f32], &usize)| {
+                        let item = &items[item_idx];
+                        let resized = image::imageops::resize(
+                            &item.crop,
+                            item.resized_w as u32,
+                            REC_HEIGHT as u32,
+                            image::imageops::FilterType::Triangle,
+                        );
+                        normalize_crnn_chw_into(
+                            resized.as_raw(),
+                            item.resized_w,
+                            REC_HEIGHT,
+                            bucket_w,
+                            dst,
+                        );
+                    };
+                    if self.config.intra_threads == Some(1) {
+                        tensor_data
+                            .chunks_exact_mut(image_len)
+                            .zip(chunk.iter())
+                            .for_each(fill_one);
+                    } else {
+                        tensor_data
+                            .par_chunks_mut(image_len)
+                            .zip(chunk.par_iter())
+                            .for_each(fill_one);
+                    }
+
+                    let batch_tensor =
+                        Array4::from_shape_vec((batch_size, 3, REC_HEIGHT, bucket_w), tensor_data)
+                            .map_err(|e| {
+                                NebulaError::Image(format!(
+                                    "failed to build recognition tensor [{batch_size}, 3, {REC_HEIGHT}, {bucket_w}]: {e}"
+                                ))
+                            })?;
+
+                    let output = {
+                        let rec = rec_mtx.lock().map_err(|_| {
+                            NebulaError::Config("nebula-ocr recognizer mutex poisoned".to_string())
                         })?;
+                        let mut preds = rec.infer(&batch_tensor)?;
+                        self.token_table
+                            .apply_script_filter(&mut preds, self.config.script_filter, lang);
+                        rec.postprocess(&preds, false)
+                    };
 
-                let output = {
-                    let rec = self.recognizer.lock().map_err(|_| {
-                        NebulaError::Config("nebula-ocr recognizer mutex poisoned".to_string())
-                    })?;
-                    let mut preds = rec.infer(&batch_tensor)?;
-                    self.token_table
-                        .apply_script_filter(&mut preds, self.config.script_filter, lang);
-                    rec.postprocess(&preds, false)
-                };
-
-                for ((&item_idx, text), score) in chunk
-                    .iter()
-                    .zip(output.texts.into_iter())
-                    .zip(output.scores.into_iter())
-                {
-                    recognized[item_idx] = Some((text, score));
+                    for ((&item_idx, text), score) in chunk
+                        .iter()
+                        .zip(output.texts.into_iter())
+                        .zip(output.scores.into_iter())
+                    {
+                        recognized[item_idx] = Some((text, score));
+                    }
                 }
             }
         }

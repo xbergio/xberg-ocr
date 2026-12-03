@@ -1,0 +1,65 @@
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:68: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[nebula-det-1c] Loaded manifest: train=13716, val=365
+[nebula-det-1c] Built standalone val cache: 120 clean + 120 archival/skew pages
+  [BASELINE pp-ocrv6_tiny_det (1.78 MB, 50.4ms)] CLEAN pixF1=89.09% boxF1=83.79% (P=81.2% R=86.5%) | DEGRADED pixF1=63.17% boxF1=45.74% (P=45.9% R=45.6%)
+[nebula-det-1c] Warm-started from /home/ubuntu/nebula-ocr/models/nebula-det-1c-v1/best_ema.pt
+[nebula-det-1c] Trainable params=255.8K (RepConv+RepDWSep+SE+FPN+DB++)
+step     1/8000 | loss=2.6527 (ema=2.6527 bce=0.821 dice=0.323) | lr=1.67e-06 | 0.03 steps/s | 31.9s
+step   200/8000 | loss=2.4178 (ema=2.5749 bce=0.851 dice=0.205) | lr=3.33e-04 | 2.39 steps/s | 83.6s
+step   400/8000 | loss=2.4633 (ema=2.5538 bce=0.799 dice=0.269) | lr=5.00e-04 | 2.94 steps/s | 136.1s
+step   600/8000 | loss=2.6407 (ema=2.5124 bce=0.941 dice=0.221) | lr=4.98e-04 | 3.17 steps/s | 189.0s
+step   800/8000 | loss=2.4136 (ema=2.5609 bce=0.847 dice=0.231) | lr=4.95e-04 | 3.30 steps/s | 242.1s
+step  1000/8000 | loss=2.9083 (ema=2.6830 bce=1.027 dice=0.272) | lr=4.90e-04 | 3.38 steps/s | 295.5s
+  [EVAL step=1000] CLEAN pixF1=84.53% boxF1=75.55% (P=75.6% R=75.5%) | DEGRADED pixF1=82.38% boxF1=72.02% (P=73.0% R=71.1%) | score=78.48%
+/home/ubuntu/nebula-ocr/training/train_nebula_det_1c.py:624: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(
+  [EXPORT] New best (score=78.48%)! Saved /home/ubuntu/nebula-ocr/models/nebula-det-1c-v2/nebula_det_1c.onnx (0.95 MB FP32 | 1C/1T CPU @ 736x576 = 37.31 ms/page)
+step  1200/8000 | loss=3.2188 (ema=2.7091 bce=1.161 dice=0.291) | lr=4.84e-04 | 3.30 steps/s | 363.2s
+step  1400/8000 | loss=2.6833 (ema=2.7078 bce=0.939 dice=0.265) | lr=4.76e-04 | 3.36 steps/s | 416.7s
+step  1600/8000 | loss=2.7778 (ema=2.6384 bce=0.863 dice=0.354) | lr=4.66e-04 | 3.40 steps/s | 470.1s
+step  1800/8000 | loss=3.6304 (ema=2.5916 bce=1.275 dice=0.348) | lr=4.55e-04 | 3.44 steps/s | 523.8s
+step  2000/8000 | loss=2.5939 (ema=2.7656 bce=0.963 dice=0.204) | lr=4.43e-04 | 3.46 steps/s | 577.2s
+  [EVAL step=2000] CLEAN pixF1=85.76% boxF1=77.72% (P=78.4% R=77.0%) | DEGRADED pixF1=83.06% boxF1=72.70% (P=72.6% R=72.8%) | score=79.62%
+  [EXPORT] New best (score=79.62%)! Saved /home/ubuntu/nebula-ocr/models/nebula-det-1c-v2/nebula_det_1c.onnx (0.95 MB FP32 | 1C/1T CPU @ 736x576 = 37.44 ms/page)
+step  2200/8000 | loss=2.6261 (ema=2.6773 bce=0.950 dice=0.231) | lr=4.29e-04 | 3.47 steps/s | 633.9s
+step  2400/8000 | loss=2.9258 (ema=2.6093 bce=1.053 dice=0.233) | lr=4.15e-04 | 3.49 steps/s | 687.5s
+step  2600/8000 | loss=2.3435 (ema=2.6018 bce=0.840 dice=0.192) | lr=3.99e-04 | 3.51 steps/s | 741.2s
+step  2800/8000 | loss=3.1107 (ema=2.7430 bce=1.038 dice=0.315) | lr=3.82e-04 | 3.52 steps/s | 794.6s
+step  3000/8000 | loss=2.6281 (ema=2.4757 bce=0.917 dice=0.202) | lr=3.65e-04 | 3.54 steps/s | 848.1s
+  [EVAL step=3000] CLEAN pixF1=85.22% boxF1=77.60% (P=78.9% R=76.3%) | DEGRADED pixF1=82.14% boxF1=72.53% (P=73.7% R=71.4%) | score=79.17%
+step  3200/8000 | loss=3.0202 (ema=2.5391 bce=1.114 dice=0.275) | lr=3.46e-04 | 3.54 steps/s | 904.1s
+step  3400/8000 | loss=3.4064 (ema=2.5563 bce=1.224 dice=0.313) | lr=3.27e-04 | 3.55 steps/s | 957.8s
+step  3600/8000 | loss=2.4096 (ema=2.4130 bce=0.867 dice=0.194) | lr=3.08e-04 | 3.56 steps/s | 1011.1s
+step  3800/8000 | loss=2.1338 (ema=2.3339 bce=0.691 dice=0.250) | lr=2.88e-04 | 3.57 steps/s | 1064.9s
+step  4000/8000 | loss=1.9808 (ema=2.5046 bce=0.684 dice=0.174) | lr=2.68e-04 | 3.58 steps/s | 1118.4s
+  [EVAL step=4000] CLEAN pixF1=86.36% boxF1=77.88% (P=78.1% R=77.7%) | DEGRADED pixF1=84.23% boxF1=73.83% (P=73.6% R=74.1%) | score=80.42%
+  [EXPORT] New best (score=80.42%)! Saved /home/ubuntu/nebula-ocr/models/nebula-det-1c-v2/nebula_det_1c.onnx (0.95 MB FP32 | 1C/1T CPU @ 736x576 = 37.76 ms/page)
+step  4200/8000 | loss=2.1432 (ema=2.5199 bce=0.657 dice=0.232) | lr=2.48e-04 | 3.57 steps/s | 1175.1s
+step  4400/8000 | loss=3.0072 (ema=2.6780 bce=1.059 dice=0.268) | lr=2.27e-04 | 3.58 steps/s | 1228.6s
+step  4600/8000 | loss=2.2553 (ema=2.3856 bce=0.773 dice=0.197) | lr=2.07e-04 | 3.59 steps/s | 1282.0s
+step  4800/8000 | loss=3.2645 (ema=2.5238 bce=1.199 dice=0.279) | lr=1.88e-04 | 3.59 steps/s | 1335.5s
+step  5000/8000 | loss=1.9479 (ema=2.4044 bce=0.668 dice=0.184) | lr=1.68e-04 | 3.60 steps/s | 1389.0s
+  [EVAL step=5000] CLEAN pixF1=86.02% boxF1=78.08% (P=78.6% R=77.6%) | DEGRADED pixF1=83.67% boxF1=74.03% (P=74.1% R=73.9%) | score=80.29%
+step  5200/8000 | loss=2.9028 (ema=2.6091 bce=0.984 dice=0.296) | lr=1.50e-04 | 3.60 steps/s | 1445.1s
+step  5400/8000 | loss=2.3412 (ema=2.4248 bce=0.822 dice=0.210) | lr=1.32e-04 | 3.60 steps/s | 1498.7s
+step  5600/8000 | loss=2.6344 (ema=2.3680 bce=0.890 dice=0.262) | lr=1.15e-04 | 3.61 steps/s | 1552.3s
+step  5800/8000 | loss=2.9123 (ema=2.4521 bce=0.945 dice=0.306) | lr=9.83e-05 | 3.61 steps/s | 1605.8s
+step  6000/8000 | loss=2.3126 (ema=2.5443 bce=0.674 dice=0.334) | lr=8.30e-05 | 3.62 steps/s | 1659.3s
+  [EVAL step=6000] CLEAN pixF1=86.10% boxF1=78.63% (P=79.2% R=78.0%) | DEGRADED pixF1=84.23% boxF1=74.38% (P=74.3% R=74.5%) | score=80.68%
+  [EXPORT] New best (score=80.68%)! Saved /home/ubuntu/nebula-ocr/models/nebula-det-1c-v2/nebula_det_1c.onnx (0.95 MB FP32 | 1C/1T CPU @ 736x576 = 37.44 ms/page)
+step  6200/8000 | loss=2.7305 (ema=2.4949 bce=0.962 dice=0.237) | lr=6.89e-05 | 3.61 steps/s | 1716.0s
+step  6400/8000 | loss=2.4700 (ema=2.6155 bce=0.915 dice=0.190) | lr=5.60e-05 | 3.62 steps/s | 1769.6s
+step  6600/8000 | loss=2.1183 (ema=2.3666 bce=0.744 dice=0.184) | lr=4.43e-05 | 3.62 steps/s | 1823.2s
+step  6800/8000 | loss=2.2032 (ema=2.3663 bce=0.783 dice=0.197) | lr=3.41e-05 | 3.62 steps/s | 1876.8s
+step  7000/8000 | loss=3.8788 (ema=2.5283 bce=1.393 dice=0.320) | lr=2.54e-05 | 3.63 steps/s | 1930.4s
+  [EVAL step=7000] CLEAN pixF1=86.44% boxF1=79.04% (P=78.8% R=79.3%) | DEGRADED pixF1=84.48% boxF1=74.35% (P=73.5% R=75.2%) | score=80.91%
+  [EXPORT] New best (score=80.91%)! Saved /home/ubuntu/nebula-ocr/models/nebula-det-1c-v2/nebula_det_1c.onnx (0.95 MB FP32 | 1C/1T CPU @ 736x576 = 37.30 ms/page)
+step  7200/8000 | loss=2.2184 (ema=2.5221 bce=0.773 dice=0.193) | lr=1.81e-05 | 3.62 steps/s | 1987.0s
+step  7400/8000 | loss=1.9533 (ema=2.3838 bce=0.684 dice=0.166) | lr=1.24e-05 | 3.63 steps/s | 2040.6s
+step  7600/8000 | loss=1.5050 (ema=2.3047 bce=0.468 dice=0.155) | lr=8.31e-06 | 3.63 steps/s | 2094.2s
+step  7800/8000 | loss=2.5998 (ema=2.3833 bce=0.937 dice=0.222) | lr=5.83e-06 | 3.63 steps/s | 2147.8s
+step  8000/8000 | loss=2.8277 (ema=2.6123 bce=0.967 dice=0.319) | lr=5.00e-06 | 3.63 steps/s | 2201.4s
+  [EVAL step=8000] CLEAN pixF1=86.43% boxF1=79.04% (P=78.7% R=79.3%) | DEGRADED pixF1=84.43% boxF1=74.97% (P=74.3% R=75.6%) | score=81.06%
+  [EXPORT] New best (score=81.06%)! Saved /home/ubuntu/nebula-ocr/models/nebula-det-1c-v2/nebula_det_1c.onnx (0.95 MB FP32 | 1C/1T CPU @ 736x576 = 37.41 ms/page)
+[nebula-det-1c] DONE in 2204.5s | best_score=81.06% | out=/home/ubuntu/nebula-ocr/models/nebula-det-1c-v2

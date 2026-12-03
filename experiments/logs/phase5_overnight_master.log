@@ -1,0 +1,808 @@
+=== [STAGE 1/4] exp20: NebulaMath-v2.2-LoopedKV ===
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:68: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[chartmath] Loaded im2latex-100k (CC0-1.0): train=52268, val=5770
+[chartmath] Loaded latex-ocr-styled (CC-BY-4.0) train: +80000
+[chartmath] Loaded latex-ocr-styled (CC-BY-4.0) validation: +1500
+[chartmath] Loaded ChartX (Apache-2.0, drop_prose=False): train=4217, val=300
+[NebulaMath-v2.2-LoopedKV] params=3.70M (~14.82 MB FP32) | 2x2 loops | vocab=768 | device=cuda
+step=    1/22000 loss=149.3377 lr=7.33e-06 elapsed=11.6s
+step=  100/22000 loss=9.6774 lr=3.70e-04 elapsed=35.1s
+step=  200/22000 loss=7.1200 lr=7.37e-04 elapsed=58.8s
+step=  300/22000 loss=6.1165 lr=1.10e-03 elapsed=82.6s
+step=  400/22000 loss=6.4530 lr=1.47e-03 elapsed=106.6s
+step=  500/22000 loss=6.2561 lr=1.84e-03 elapsed=130.4s
+step=  600/22000 loss=5.7112 lr=2.20e-03 elapsed=154.4s
+step=  700/22000 loss=5.3882 lr=2.20e-03 elapsed=178.5s
+step=  800/22000 loss=5.3518 lr=2.20e-03 elapsed=202.5s
+step=  900/22000 loss=4.6195 lr=2.20e-03 elapsed=226.7s
+step= 1000/22000 loss=4.8864 lr=2.20e-03 elapsed=250.7s
+[VAL step=1000] CER=96.34% | Exact=0.00%
+/home/ubuntu/nebula-ocr/training/train_nebula_math_v2_2_loopedkv.py:208: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(m.encoder, (dummy_img,), str(enc_raw), input_names=["image"], output_names=["memory"], opset_version=17, do_constant_folding=True, dynamo=False)
+/home/ubuntu/nebula-ocr/training/train_nebula_math_v2_2_loopedkv.py:216: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(m.decoder, (dummy_ids, mem), str(dec_raw), input_names=["token_ids", "memory"], output_names=["mtp_logits"], dynamic_axes={"token_ids": {1: "seq_len"}, "mtp_logits": {1: "seq_len"}}, opset_version=17, do_constant_folding=True, dynamo=False)
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] enc=3.95 MB | dec_fp32=11.75 MB | dec_int8=9.36 MB
+step= 1100/22000 loss=4.8854 lr=2.20e-03 elapsed=305.9s
+step= 1200/22000 loss=4.6532 lr=2.20e-03 elapsed=329.8s
+step= 1300/22000 loss=4.3765 lr=2.19e-03 elapsed=354.0s
+step= 1400/22000 loss=4.3220 lr=2.19e-03 elapsed=378.2s
+step= 1500/22000 loss=4.4640 lr=2.19e-03 elapsed=402.1s
+step= 1600/22000 loss=4.0007 lr=2.19e-03 elapsed=426.2s
+step= 1700/22000 loss=4.0479 lr=2.19e-03 elapsed=450.3s
+step= 1800/22000 loss=4.0087 lr=2.18e-03 elapsed=474.5s
+step= 1900/22000 loss=3.5570 lr=2.18e-03 elapsed=498.5s
+step= 2000/22000 loss=3.8542 lr=2.18e-03 elapsed=522.6s
+[VAL step=2000] CER=88.53% | Exact=0.00%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] enc=3.95 MB | dec_fp32=11.75 MB | dec_int8=9.36 MB
+step= 2100/22000 loss=4.0094 lr=2.17e-03 elapsed=555.6s
+step= 2200/22000 loss=3.4884 lr=2.17e-03 elapsed=579.6s
+step= 2300/22000 loss=3.2738 lr=2.17e-03 elapsed=603.6s
+step= 2400/22000 loss=2.9952 lr=2.16e-03 elapsed=627.7s
+step= 2500/22000 loss=2.9092 lr=2.16e-03 elapsed=651.9s
+step= 2600/22000 loss=2.8293 lr=2.15e-03 elapsed=676.0s
+step= 2700/22000 loss=2.3995 lr=2.15e-03 elapsed=700.2s
+step= 2800/22000 loss=2.6973 lr=2.14e-03 elapsed=724.3s
+step= 2900/22000 loss=2.4959 lr=2.14e-03 elapsed=748.5s
+step= 3000/22000 loss=2.3111 lr=2.13e-03 elapsed=772.5s
+[VAL step=3000] CER=94.09% | Exact=0.00%
+step= 3100/22000 loss=2.0721 lr=2.13e-03 elapsed=824.3s
+step= 3200/22000 loss=1.9411 lr=2.12e-03 elapsed=848.6s
+step= 3300/22000 loss=2.1122 lr=2.12e-03 elapsed=872.7s
+step= 3400/22000 loss=1.8640 lr=2.11e-03 elapsed=896.8s
+step= 3500/22000 loss=1.7582 lr=2.10e-03 elapsed=920.9s
+step= 3600/22000 loss=1.7323 lr=2.10e-03 elapsed=944.9s
+step= 3700/22000 loss=1.7191 lr=2.09e-03 elapsed=969.0s
+step= 3800/22000 loss=1.5348 lr=2.08e-03 elapsed=993.0s
+step= 3900/22000 loss=1.5281 lr=2.07e-03 elapsed=1017.2s
+step= 4000/22000 loss=1.5187 lr=2.07e-03 elapsed=1041.4s
+[VAL step=4000] CER=64.72% | Exact=0.00%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] enc=3.95 MB | dec_fp32=11.75 MB | dec_int8=9.36 MB
+step= 4100/22000 loss=1.3744 lr=2.06e-03 elapsed=1094.2s
+step= 4200/22000 loss=1.3617 lr=2.05e-03 elapsed=1118.3s
+step= 4300/22000 loss=1.2553 lr=2.04e-03 elapsed=1142.6s
+step= 4400/22000 loss=1.3241 lr=2.03e-03 elapsed=1166.8s
+step= 4500/22000 loss=1.1671 lr=2.03e-03 elapsed=1190.9s
+step= 4600/22000 loss=1.0888 lr=2.02e-03 elapsed=1215.2s
+step= 4700/22000 loss=1.2411 lr=2.01e-03 elapsed=1239.2s
+step= 4800/22000 loss=1.1085 lr=2.00e-03 elapsed=1263.0s
+step= 4900/22000 loss=1.2374 lr=1.99e-03 elapsed=1286.9s
+step= 5000/22000 loss=1.0506 lr=1.98e-03 elapsed=1310.7s
+[VAL step=5000] CER=54.71% | Exact=0.00%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] enc=3.95 MB | dec_fp32=11.75 MB | dec_int8=9.36 MB
+step= 5100/22000 loss=1.2847 lr=1.97e-03 elapsed=1364.0s
+step= 5200/22000 loss=1.1090 lr=1.96e-03 elapsed=1388.0s
+step= 5300/22000 loss=1.2682 lr=1.95e-03 elapsed=1412.3s
+step= 5400/22000 loss=0.9529 lr=1.94e-03 elapsed=1436.5s
+step= 5500/22000 loss=1.0987 lr=1.93e-03 elapsed=1460.6s
+step= 5600/22000 loss=0.9684 lr=1.92e-03 elapsed=1484.8s
+step= 5700/22000 loss=0.9302 lr=1.91e-03 elapsed=1509.0s
+step= 5800/22000 loss=0.8702 lr=1.90e-03 elapsed=1533.3s
+step= 5900/22000 loss=0.8133 lr=1.89e-03 elapsed=1557.4s
+step= 6000/22000 loss=0.8863 lr=1.88e-03 elapsed=1581.5s
+[VAL step=6000] CER=57.90% | Exact=0.00%
+step= 6100/22000 loss=0.8287 lr=1.86e-03 elapsed=1635.8s
+step= 6200/22000 loss=1.0293 lr=1.85e-03 elapsed=1659.9s
+step= 6300/22000 loss=0.9374 lr=1.84e-03 elapsed=1684.1s
+step= 6400/22000 loss=0.9693 lr=1.83e-03 elapsed=1708.0s
+step= 6500/22000 loss=0.8673 lr=1.82e-03 elapsed=1731.9s
+step= 6600/22000 loss=0.9287 lr=1.80e-03 elapsed=1755.8s
+step= 6700/22000 loss=0.8772 lr=1.79e-03 elapsed=1779.8s
+step= 6800/22000 loss=0.7889 lr=1.78e-03 elapsed=1803.9s
+step= 6900/22000 loss=0.7500 lr=1.77e-03 elapsed=1828.2s
+step= 7000/22000 loss=0.7233 lr=1.75e-03 elapsed=1852.6s
+[VAL step=7000] CER=50.41% | Exact=0.00%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] enc=3.95 MB | dec_fp32=11.75 MB | dec_int8=9.36 MB
+step= 7100/22000 loss=0.6481 lr=1.74e-03 elapsed=1907.2s
+step= 7200/22000 loss=0.8079 lr=1.73e-03 elapsed=1931.3s
+step= 7300/22000 loss=0.6598 lr=1.71e-03 elapsed=1955.5s
+step= 7400/22000 loss=0.7936 lr=1.70e-03 elapsed=1979.7s
+step= 7500/22000 loss=0.7302 lr=1.69e-03 elapsed=2003.8s
+step= 7600/22000 loss=0.5967 lr=1.67e-03 elapsed=2028.0s
+step= 7700/22000 loss=0.6642 lr=1.66e-03 elapsed=2052.2s
+step= 7800/22000 loss=0.6249 lr=1.65e-03 elapsed=2076.3s
+step= 7900/22000 loss=0.7848 lr=1.63e-03 elapsed=2100.4s
+step= 8000/22000 loss=0.7220 lr=1.62e-03 elapsed=2124.6s
+[VAL step=8000] CER=43.49% | Exact=0.78%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] enc=3.95 MB | dec_fp32=11.75 MB | dec_int8=9.36 MB
+step= 8100/22000 loss=0.7177 lr=1.60e-03 elapsed=2177.2s
+step= 8200/22000 loss=0.5817 lr=1.59e-03 elapsed=2201.2s
+step= 8300/22000 loss=0.6567 lr=1.58e-03 elapsed=2225.6s
+step= 8400/22000 loss=0.6186 lr=1.56e-03 elapsed=2249.7s
+step= 8500/22000 loss=0.6676 lr=1.55e-03 elapsed=2273.9s
+step= 8600/22000 loss=0.6161 lr=1.53e-03 elapsed=2298.1s
+step= 8700/22000 loss=0.5440 lr=1.52e-03 elapsed=2322.2s
+step= 8800/22000 loss=0.6371 lr=1.50e-03 elapsed=2346.5s
+step= 8900/22000 loss=0.7065 lr=1.49e-03 elapsed=2370.5s
+step= 9000/22000 loss=0.5106 lr=1.47e-03 elapsed=2394.7s
+[VAL step=9000] CER=102.08% | Exact=0.00%
+step= 9100/22000 loss=0.5991 lr=1.46e-03 elapsed=2447.3s
+step= 9200/22000 loss=0.8035 lr=1.44e-03 elapsed=2471.6s
+step= 9300/22000 loss=0.6857 lr=1.43e-03 elapsed=2495.6s
+step= 9400/22000 loss=0.5420 lr=1.41e-03 elapsed=2519.6s
+step= 9500/22000 loss=0.5846 lr=1.40e-03 elapsed=2543.7s
+step= 9600/22000 loss=0.5855 lr=1.38e-03 elapsed=2567.8s
+step= 9700/22000 loss=0.6750 lr=1.36e-03 elapsed=2591.8s
+step= 9800/22000 loss=0.5232 lr=1.35e-03 elapsed=2615.9s
+step= 9900/22000 loss=0.4738 lr=1.33e-03 elapsed=2640.0s
+step=10000/22000 loss=0.6111 lr=1.32e-03 elapsed=2664.4s
+[VAL step=10000] CER=58.10% | Exact=0.00%
+step=10100/22000 loss=0.4991 lr=1.30e-03 elapsed=2717.6s
+step=10200/22000 loss=0.3977 lr=1.29e-03 elapsed=2741.8s
+step=10300/22000 loss=0.4568 lr=1.27e-03 elapsed=2766.0s
+step=10400/22000 loss=0.4528 lr=1.25e-03 elapsed=2790.1s
+step=10500/22000 loss=0.6119 lr=1.24e-03 elapsed=2814.4s
+step=10600/22000 loss=0.5643 lr=1.22e-03 elapsed=2838.6s
+step=10700/22000 loss=0.5148 lr=1.21e-03 elapsed=2862.9s
+step=10800/22000 loss=0.5896 lr=1.19e-03 elapsed=2886.7s
+step=10900/22000 loss=0.5112 lr=1.17e-03 elapsed=2910.9s
+step=11000/22000 loss=0.5086 lr=1.16e-03 elapsed=2934.9s
+[VAL step=11000] CER=64.70% | Exact=0.78%
+step=11100/22000 loss=0.6345 lr=1.14e-03 elapsed=2987.6s
+step=11200/22000 loss=0.4896 lr=1.13e-03 elapsed=3011.6s
+step=11300/22000 loss=0.3809 lr=1.11e-03 elapsed=3035.8s
+step=11400/22000 loss=0.4428 lr=1.10e-03 elapsed=3060.0s
+step=11500/22000 loss=0.5333 lr=1.08e-03 elapsed=3084.2s
+step=11600/22000 loss=0.4904 lr=1.06e-03 elapsed=3108.2s
+step=11700/22000 loss=0.4859 lr=1.05e-03 elapsed=3132.2s
+step=11800/22000 loss=0.4860 lr=1.03e-03 elapsed=3156.3s
+step=11900/22000 loss=0.4049 lr=1.02e-03 elapsed=3180.6s
+step=12000/22000 loss=0.5942 lr=9.99e-04 elapsed=3204.9s
+[VAL step=12000] CER=22.70% | Exact=11.72%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] enc=3.95 MB | dec_fp32=11.75 MB | dec_int8=9.36 MB
+step=12100/22000 loss=0.5205 lr=9.83e-04 elapsed=3254.2s
+step=12200/22000 loss=0.4325 lr=9.68e-04 elapsed=3278.3s
+step=12300/22000 loss=0.5393 lr=9.52e-04 elapsed=3302.6s
+step=12400/22000 loss=0.4286 lr=9.36e-04 elapsed=3326.7s
+step=12500/22000 loss=0.4450 lr=9.20e-04 elapsed=3350.9s
+step=12600/22000 loss=0.4567 lr=9.04e-04 elapsed=3375.1s
+step=12700/22000 loss=0.4291 lr=8.89e-04 elapsed=3399.2s
+step=12800/22000 loss=0.4992 lr=8.73e-04 elapsed=3423.3s
+step=12900/22000 loss=0.4258 lr=8.58e-04 elapsed=3447.4s
+step=13000/22000 loss=0.4110 lr=8.42e-04 elapsed=3471.7s
+[VAL step=13000] CER=15.90% | Exact=25.00%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] enc=3.95 MB | dec_fp32=11.75 MB | dec_int8=9.36 MB
+step=13100/22000 loss=0.3743 lr=8.27e-04 elapsed=3520.5s
+step=13200/22000 loss=0.3573 lr=8.11e-04 elapsed=3544.5s
+step=13300/22000 loss=0.3120 lr=7.96e-04 elapsed=3568.7s
+step=13400/22000 loss=0.5319 lr=7.81e-04 elapsed=3592.8s
+step=13500/22000 loss=0.4470 lr=7.65e-04 elapsed=3617.1s
+step=13600/22000 loss=0.3557 lr=7.50e-04 elapsed=3641.2s
+step=13700/22000 loss=0.3481 lr=7.35e-04 elapsed=3665.4s
+step=13800/22000 loss=0.3191 lr=7.20e-04 elapsed=3689.5s
+step=13900/22000 loss=0.2982 lr=7.05e-04 elapsed=3713.6s
+step=14000/22000 loss=0.3867 lr=6.91e-04 elapsed=3737.8s
+[VAL step=14000] CER=18.12% | Exact=23.44%
+step=14100/22000 loss=0.4314 lr=6.76e-04 elapsed=3786.1s
+step=14200/22000 loss=0.2787 lr=6.61e-04 elapsed=3810.0s
+step=14300/22000 loss=0.3546 lr=6.47e-04 elapsed=3834.1s
+step=14400/22000 loss=0.2906 lr=6.32e-04 elapsed=3858.1s
+step=14500/22000 loss=0.3571 lr=6.18e-04 elapsed=3882.2s
+step=14600/22000 loss=0.4502 lr=6.04e-04 elapsed=3906.4s
+step=14700/22000 loss=0.3863 lr=5.90e-04 elapsed=3930.4s
+step=14800/22000 loss=0.3955 lr=5.76e-04 elapsed=3954.7s
+step=14900/22000 loss=0.4903 lr=5.62e-04 elapsed=3978.8s
+step=15000/22000 loss=0.3206 lr=5.48e-04 elapsed=4003.1s
+[VAL step=15000] CER=15.54% | Exact=25.78%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] enc=3.95 MB | dec_fp32=11.75 MB | dec_int8=9.36 MB
+step=15100/22000 loss=0.4367 lr=5.35e-04 elapsed=4051.7s
+step=15200/22000 loss=0.3534 lr=5.21e-04 elapsed=4075.5s
+step=15300/22000 loss=0.2952 lr=5.08e-04 elapsed=4099.6s
+step=15400/22000 loss=0.3172 lr=4.94e-04 elapsed=4123.8s
+step=15500/22000 loss=0.3585 lr=4.81e-04 elapsed=4147.7s
+step=15600/22000 loss=0.4664 lr=4.68e-04 elapsed=4172.0s
+step=15700/22000 loss=0.4071 lr=4.55e-04 elapsed=4196.4s
+step=15800/22000 loss=0.3437 lr=4.43e-04 elapsed=4220.8s
+step=15900/22000 loss=0.3886 lr=4.30e-04 elapsed=4244.8s
+step=16000/22000 loss=0.3256 lr=4.18e-04 elapsed=4268.9s
+[VAL step=16000] CER=17.09% | Exact=20.31%
+step=16100/22000 loss=0.2823 lr=4.06e-04 elapsed=4317.8s
+step=16200/22000 loss=0.3430 lr=3.93e-04 elapsed=4341.9s
+step=16300/22000 loss=0.3386 lr=3.82e-04 elapsed=4366.2s
+step=16400/22000 loss=0.3603 lr=3.70e-04 elapsed=4390.4s
+step=16500/22000 loss=0.3288 lr=3.58e-04 elapsed=4414.7s
+step=16600/22000 loss=0.3129 lr=3.47e-04 elapsed=4438.7s
+step=16700/22000 loss=0.2182 lr=3.35e-04 elapsed=4462.7s
+step=16800/22000 loss=0.3366 lr=3.24e-04 elapsed=4486.8s
+step=16900/22000 loss=0.3262 lr=3.13e-04 elapsed=4511.0s
+step=17000/22000 loss=0.3472 lr=3.02e-04 elapsed=4535.2s
+[VAL step=17000] CER=14.82% | Exact=29.69%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] enc=3.95 MB | dec_fp32=11.75 MB | dec_int8=9.36 MB
+step=17100/22000 loss=0.2812 lr=2.92e-04 elapsed=4584.0s
+step=17200/22000 loss=0.2651 lr=2.81e-04 elapsed=4608.2s
+step=17300/22000 loss=0.4415 lr=2.71e-04 elapsed=4632.4s
+step=17400/22000 loss=0.3179 lr=2.61e-04 elapsed=4656.6s
+step=17500/22000 loss=0.2424 lr=2.51e-04 elapsed=4680.9s
+step=17600/22000 loss=0.3175 lr=2.41e-04 elapsed=4705.0s
+step=17700/22000 loss=0.3506 lr=2.32e-04 elapsed=4729.4s
+step=17800/22000 loss=0.4107 lr=2.23e-04 elapsed=4753.5s
+step=17900/22000 loss=0.3351 lr=2.13e-04 elapsed=4777.6s
+step=18000/22000 loss=0.3109 lr=2.04e-04 elapsed=4801.8s
+[VAL step=18000] CER=14.63% | Exact=25.00%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] enc=3.95 MB | dec_fp32=11.75 MB | dec_int8=9.36 MB
+step=18100/22000 loss=0.3184 lr=1.96e-04 elapsed=4850.2s
+step=18200/22000 loss=0.3288 lr=1.87e-04 elapsed=4874.3s
+step=18300/22000 loss=0.2447 lr=1.79e-04 elapsed=4898.2s
+step=18400/22000 loss=0.3027 lr=1.71e-04 elapsed=4922.4s
+step=18500/22000 loss=0.2976 lr=1.63e-04 elapsed=4946.6s
+step=18600/22000 loss=0.3162 lr=1.55e-04 elapsed=4970.6s
+step=18700/22000 loss=0.2793 lr=1.47e-04 elapsed=4995.0s
+step=18800/22000 loss=0.2546 lr=1.40e-04 elapsed=5019.2s
+step=18900/22000 loss=0.3702 lr=1.33e-04 elapsed=5043.3s
+step=19000/22000 loss=0.2380 lr=1.26e-04 elapsed=5067.6s
+[VAL step=19000] CER=14.28% | Exact=28.91%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] enc=3.95 MB | dec_fp32=11.75 MB | dec_int8=9.36 MB
+step=19100/22000 loss=0.2727 lr=1.19e-04 elapsed=5116.4s
+step=19200/22000 loss=0.2659 lr=1.13e-04 elapsed=5140.5s
+step=19300/22000 loss=0.2459 lr=1.06e-04 elapsed=5164.6s
+step=19400/22000 loss=0.3437 lr=1.00e-04 elapsed=5188.9s
+step=19500/22000 loss=0.3825 lr=9.45e-05 elapsed=5213.0s
+step=19600/22000 loss=0.2647 lr=8.89e-05 elapsed=5237.4s
+step=19700/22000 loss=0.2630 lr=8.35e-05 elapsed=5261.3s
+step=19800/22000 loss=0.2870 lr=7.83e-05 elapsed=5285.6s
+step=19900/22000 loss=0.2389 lr=7.33e-05 elapsed=5309.8s
+step=20000/22000 loss=0.2452 lr=6.86e-05 elapsed=5333.9s
+[VAL step=20000] CER=14.47% | Exact=28.12%
+step=20100/22000 loss=0.2933 lr=6.41e-05 elapsed=5382.1s
+step=20200/22000 loss=0.3032 lr=5.98e-05 elapsed=5406.2s
+step=20300/22000 loss=0.2936 lr=5.57e-05 elapsed=5430.3s
+step=20400/22000 loss=0.2753 lr=5.19e-05 elapsed=5454.5s
+step=20500/22000 loss=0.4054 lr=4.83e-05 elapsed=5478.6s
+step=20600/22000 loss=0.2597 lr=4.49e-05 elapsed=5502.8s
+step=20700/22000 loss=0.3388 lr=4.18e-05 elapsed=5526.9s
+step=20800/22000 loss=0.2292 lr=3.89e-05 elapsed=5551.3s
+step=20900/22000 loss=0.3717 lr=3.62e-05 elapsed=5575.4s
+step=21000/22000 loss=0.2236 lr=3.37e-05 elapsed=5599.6s
+[VAL step=21000] CER=14.58% | Exact=25.78%
+step=21100/22000 loss=0.2862 lr=3.15e-05 elapsed=5647.8s
+step=21200/22000 loss=0.2516 lr=2.95e-05 elapsed=5672.0s
+step=21300/22000 loss=0.2618 lr=2.77e-05 elapsed=5696.2s
+step=21400/22000 loss=0.2565 lr=2.62e-05 elapsed=5720.4s
+step=21500/22000 loss=0.2092 lr=2.49e-05 elapsed=5744.5s
+step=21600/22000 loss=0.2477 lr=2.39e-05 elapsed=5768.4s
+step=21700/22000 loss=0.2253 lr=2.31e-05 elapsed=5792.5s
+step=21800/22000 loss=0.2167 lr=2.25e-05 elapsed=5816.7s
+step=21900/22000 loss=0.2243 lr=2.21e-05 elapsed=5841.0s
+step=22000/22000 loss=0.3337 lr=2.20e-05 elapsed=5865.1s
+[VAL step=22000] CER=14.42% | Exact=28.91%
+[DONE] NebulaMath-v2.2-LoopedKV best_cer=14.28%
+=== [STAGE 2/4] exp18c: Downloading extra multilingual shards + NebulaWorld-1C v3 ===
+Installed 15 packages in 81ms
+[DL] data/Latn/synthdog-Latn-00002.tar
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[DL] data/Latn/synthdog-Latn-00003.tar
+[DL] data/Hans/synthdog-Hans-00002.tar
+[DL] data/Hans/synthdog-Hans-00003.tar
+[DL] data/Deva/synthdog-Deva-00002.tar
+[DL] data/Deva/synthdog-Deva-00003.tar
+[DL] data/Arab/synthdog-Arab-00002.tar
+[DL] data/Arab/synthdog-Arab-00003.tar
+[DL] data/Jpan/synthdog-Jpan-00002.tar
+[DL] data/Jpan/synthdog-Jpan-00003.tar
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:68: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[NebulaWorld-1C] script=Latn: train=19887, val=200
+[NebulaWorld-1C] script=Hans: train=26632, val=200
+[NebulaWorld-1C] script=Deva: train=20277, val=200
+[NebulaWorld-1C] script=Arab: train=18073, val=200
+[NebulaWorld-1C] script=Jpan: train=27111, val=200
+[NebulaWorld-1C-v3] total train=111980 | val=1000 | vocab=4001
+[NebulaWorld-1C-v3] params=1.75M (~7.00 MB FP32) | loops=3 FullKV | device=cuda
+step=    1/32000 loss=48.6053 lr=7.33e-06 elapsed=4.3s
+step=  200/32000 loss=5.7223 lr=7.37e-04 elapsed=17.9s
+step=  400/32000 loss=4.7882 lr=1.47e-03 elapsed=31.7s
+step=  600/32000 loss=3.5290 lr=2.20e-03 elapsed=45.5s
+step=  800/32000 loss=3.1111 lr=2.20e-03 elapsed=60.0s
+step= 1000/32000 loss=2.5321 lr=2.20e-03 elapsed=73.7s
+step= 1200/32000 loss=2.2039 lr=2.20e-03 elapsed=87.6s
+step= 1400/32000 loss=1.6310 lr=2.20e-03 elapsed=102.2s
+step= 1600/32000 loss=1.5447 lr=2.19e-03 elapsed=116.1s
+step= 1800/32000 loss=1.5626 lr=2.19e-03 elapsed=130.0s
+step= 2000/32000 loss=1.4767 lr=2.19e-03 elapsed=143.9s
+[VAL step=2000] CER=60.32% | Exact=0.40% | Latn:46.0% | Hans:78.7% | Deva:47.9% | Arab:68.8% | Jpan:64.1%
+/home/ubuntu/nebula-ocr/training/train_nebula_world_1c_v3.py:152: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] fp32=7.04 MB | int8=3.96 MB | vocab=4001
+step= 2200/32000 loss=1.2677 lr=2.19e-03 elapsed=160.9s
+step= 2400/32000 loss=1.1666 lr=2.18e-03 elapsed=174.8s
+step= 2600/32000 loss=1.5015 lr=2.18e-03 elapsed=188.8s
+step= 2800/32000 loss=1.2097 lr=2.17e-03 elapsed=203.6s
+step= 3000/32000 loss=1.2568 lr=2.17e-03 elapsed=217.6s
+step= 3200/32000 loss=1.1032 lr=2.16e-03 elapsed=231.6s
+step= 3400/32000 loss=1.2107 lr=2.16e-03 elapsed=245.6s
+step= 3600/32000 loss=0.9433 lr=2.15e-03 elapsed=260.4s
+step= 3800/32000 loss=0.9830 lr=2.14e-03 elapsed=274.5s
+step= 4000/32000 loss=0.8666 lr=2.14e-03 elapsed=288.6s
+[VAL step=4000] CER=29.86% | Exact=2.20% | Latn:20.6% | Hans:43.2% | Deva:19.3% | Arab:40.2% | Jpan:27.3%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] fp32=7.04 MB | int8=3.96 MB | vocab=4001
+step= 4200/32000 loss=0.9134 lr=2.13e-03 elapsed=304.6s
+step= 4400/32000 loss=1.0188 lr=2.12e-03 elapsed=318.7s
+step= 4600/32000 loss=1.2223 lr=2.11e-03 elapsed=332.8s
+step= 4800/32000 loss=1.0613 lr=2.11e-03 elapsed=346.9s
+step= 5000/32000 loss=0.8236 lr=2.10e-03 elapsed=361.9s
+step= 5200/32000 loss=0.8451 lr=2.09e-03 elapsed=376.0s
+step= 5400/32000 loss=0.8866 lr=2.08e-03 elapsed=390.1s
+step= 5600/32000 loss=0.8053 lr=2.07e-03 elapsed=404.9s
+step= 5800/32000 loss=0.9133 lr=2.06e-03 elapsed=419.0s
+step= 6000/32000 loss=0.9057 lr=2.04e-03 elapsed=433.1s
+[VAL step=6000] CER=19.62% | Exact=18.30% | Latn:12.5% | Hans:28.2% | Deva:11.2% | Arab:30.2% | Jpan:16.4%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] fp32=7.04 MB | int8=3.96 MB | vocab=4001
+step= 6200/32000 loss=0.8888 lr=2.03e-03 elapsed=448.2s
+step= 6400/32000 loss=1.0024 lr=2.02e-03 elapsed=463.2s
+step= 6600/32000 loss=0.8053 lr=2.01e-03 elapsed=477.3s
+step= 6800/32000 loss=0.7442 lr=2.00e-03 elapsed=491.4s
+step= 7000/32000 loss=0.9510 lr=1.98e-03 elapsed=506.4s
+step= 7200/32000 loss=0.7422 lr=1.97e-03 elapsed=520.5s
+step= 7400/32000 loss=0.7855 lr=1.96e-03 elapsed=534.6s
+step= 7600/32000 loss=0.8133 lr=1.94e-03 elapsed=548.7s
+step= 7800/32000 loss=0.8233 lr=1.93e-03 elapsed=563.7s
+step= 8000/32000 loss=0.7610 lr=1.91e-03 elapsed=577.7s
+[VAL step=8000] CER=17.06% | Exact=24.80% | Latn:10.3% | Hans:24.1% | Deva:9.4% | Arab:27.6% | Jpan:14.3%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] fp32=7.04 MB | int8=3.96 MB | vocab=4001
+step= 8200/32000 loss=0.7601 lr=1.90e-03 elapsed=592.8s
+step= 8400/32000 loss=0.7929 lr=1.88e-03 elapsed=607.8s
+step= 8600/32000 loss=0.5951 lr=1.87e-03 elapsed=621.9s
+step= 8800/32000 loss=0.6444 lr=1.85e-03 elapsed=636.0s
+step= 9000/32000 loss=0.7672 lr=1.84e-03 elapsed=650.1s
+step= 9200/32000 loss=0.6973 lr=1.82e-03 elapsed=665.1s
+step= 9400/32000 loss=0.6390 lr=1.80e-03 elapsed=679.2s
+step= 9600/32000 loss=0.6829 lr=1.79e-03 elapsed=693.3s
+step= 9800/32000 loss=0.6379 lr=1.77e-03 elapsed=708.2s
+step=10000/32000 loss=0.6667 lr=1.75e-03 elapsed=722.3s
+[VAL step=10000] CER=16.56% | Exact=18.70% | Latn:10.4% | Hans:22.1% | Deva:9.5% | Arab:26.8% | Jpan:14.2%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] fp32=7.04 MB | int8=3.96 MB | vocab=4001
+step=10200/32000 loss=0.7966 lr=1.74e-03 elapsed=737.4s
+step=10400/32000 loss=0.6161 lr=1.72e-03 elapsed=751.5s
+step=10600/32000 loss=0.6881 lr=1.70e-03 elapsed=766.4s
+step=10800/32000 loss=0.7051 lr=1.68e-03 elapsed=780.4s
+step=11000/32000 loss=0.5909 lr=1.66e-03 elapsed=794.5s
+step=11200/32000 loss=0.6332 lr=1.64e-03 elapsed=809.5s
+step=11400/32000 loss=0.5890 lr=1.62e-03 elapsed=823.7s
+step=11600/32000 loss=0.6349 lr=1.60e-03 elapsed=837.8s
+step=11800/32000 loss=0.6350 lr=1.58e-03 elapsed=851.8s
+step=12000/32000 loss=0.5191 lr=1.57e-03 elapsed=866.7s
+[VAL step=12000] CER=15.14% | Exact=27.40% | Latn:9.3% | Hans:20.0% | Deva:8.9% | Arab:25.7% | Jpan:11.8%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] fp32=7.04 MB | int8=3.96 MB | vocab=4001
+step=12200/32000 loss=0.5463 lr=1.55e-03 elapsed=881.9s
+step=12400/32000 loss=0.7035 lr=1.53e-03 elapsed=895.9s
+step=12600/32000 loss=0.4931 lr=1.50e-03 elapsed=911.0s
+step=12800/32000 loss=0.4871 lr=1.48e-03 elapsed=925.1s
+step=13000/32000 loss=0.5387 lr=1.46e-03 elapsed=939.1s
+step=13200/32000 loss=0.7976 lr=1.44e-03 elapsed=953.2s
+step=13400/32000 loss=0.6187 lr=1.42e-03 elapsed=968.1s
+step=13600/32000 loss=0.6427 lr=1.40e-03 elapsed=982.2s
+step=13800/32000 loss=0.6230 lr=1.38e-03 elapsed=996.2s
+step=14000/32000 loss=0.5545 lr=1.36e-03 elapsed=1011.1s
+[VAL step=14000] CER=16.30% | Exact=23.70% | Latn:10.0% | Hans:20.3% | Deva:9.7% | Arab:28.8% | Jpan:12.4%
+step=14200/32000 loss=0.5982 lr=1.34e-03 elapsed=1026.0s
+step=14400/32000 loss=0.6501 lr=1.32e-03 elapsed=1040.1s
+step=14600/32000 loss=0.5140 lr=1.30e-03 elapsed=1054.2s
+step=14800/32000 loss=0.4716 lr=1.27e-03 elapsed=1069.2s
+step=15000/32000 loss=0.5504 lr=1.25e-03 elapsed=1083.2s
+step=15200/32000 loss=0.5775 lr=1.23e-03 elapsed=1097.3s
+step=15400/32000 loss=0.6802 lr=1.21e-03 elapsed=1112.3s
+step=15600/32000 loss=0.5475 lr=1.19e-03 elapsed=1126.4s
+step=15800/32000 loss=0.3862 lr=1.17e-03 elapsed=1140.4s
+step=16000/32000 loss=0.5732 lr=1.14e-03 elapsed=1154.5s
+[VAL step=16000] CER=14.76% | Exact=29.70% | Latn:9.1% | Hans:20.1% | Deva:8.3% | Arab:25.4% | Jpan:10.6%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] fp32=7.04 MB | int8=3.96 MB | vocab=4001
+step=16200/32000 loss=0.6308 lr=1.12e-03 elapsed=1170.4s
+step=16400/32000 loss=0.6236 lr=1.10e-03 elapsed=1184.5s
+step=16600/32000 loss=0.5328 lr=1.08e-03 elapsed=1198.6s
+step=16800/32000 loss=0.5585 lr=1.06e-03 elapsed=1213.6s
+step=17000/32000 loss=0.7129 lr=1.03e-03 elapsed=1227.6s
+step=17200/32000 loss=0.5136 lr=1.01e-03 elapsed=1241.7s
+step=17400/32000 loss=0.5495 lr=9.91e-04 elapsed=1255.7s
+step=17600/32000 loss=0.6603 lr=9.70e-04 elapsed=1270.7s
+step=17800/32000 loss=0.5035 lr=9.48e-04 elapsed=1284.8s
+step=18000/32000 loss=0.5302 lr=9.27e-04 elapsed=1298.9s
+[VAL step=18000] CER=14.83% | Exact=26.60% | Latn:9.4% | Hans:19.0% | Deva:9.4% | Arab:25.1% | Jpan:10.9%
+step=18200/32000 loss=0.5357 lr=9.05e-04 elapsed=1314.7s
+step=18400/32000 loss=0.5858 lr=8.84e-04 elapsed=1328.9s
+step=18600/32000 loss=0.5622 lr=8.63e-04 elapsed=1343.0s
+step=18800/32000 loss=0.4466 lr=8.41e-04 elapsed=1357.1s
+step=19000/32000 loss=0.4565 lr=8.20e-04 elapsed=1372.0s
+step=19200/32000 loss=0.4609 lr=7.99e-04 elapsed=1386.1s
+step=19400/32000 loss=0.5136 lr=7.79e-04 elapsed=1400.2s
+step=19600/32000 loss=0.3983 lr=7.58e-04 elapsed=1415.2s
+step=19800/32000 loss=0.4366 lr=7.37e-04 elapsed=1429.3s
+step=20000/32000 loss=0.5225 lr=7.17e-04 elapsed=1443.4s
+[VAL step=20000] CER=13.93% | Exact=25.40% | Latn:8.5% | Hans:17.4% | Deva:8.2% | Arab:24.5% | Jpan:10.7%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] fp32=7.04 MB | int8=3.96 MB | vocab=4001
+step=20200/32000 loss=0.5395 lr=6.97e-04 elapsed=1458.6s
+step=20400/32000 loss=0.4615 lr=6.77e-04 elapsed=1473.5s
+step=20600/32000 loss=0.4874 lr=6.57e-04 elapsed=1487.6s
+step=20800/32000 loss=0.4890 lr=6.37e-04 elapsed=1501.7s
+step=21000/32000 loss=0.4213 lr=6.18e-04 elapsed=1516.7s
+step=21200/32000 loss=0.4264 lr=5.98e-04 elapsed=1530.7s
+step=21400/32000 loss=0.4364 lr=5.79e-04 elapsed=1544.8s
+step=21600/32000 loss=0.5051 lr=5.60e-04 elapsed=1558.9s
+step=21800/32000 loss=0.4307 lr=5.42e-04 elapsed=1573.9s
+step=22000/32000 loss=0.4239 lr=5.23e-04 elapsed=1588.0s
+[VAL step=22000] CER=15.48% | Exact=11.40% | Latn:10.4% | Hans:18.2% | Deva:10.0% | Arab:26.2% | Jpan:12.3%
+step=22200/32000 loss=0.4379 lr=5.05e-04 elapsed=1602.9s
+step=22400/32000 loss=0.4100 lr=4.87e-04 elapsed=1617.9s
+step=22600/32000 loss=0.4610 lr=4.69e-04 elapsed=1632.0s
+step=22800/32000 loss=0.4376 lr=4.52e-04 elapsed=1646.1s
+step=23000/32000 loss=0.5233 lr=4.34e-04 elapsed=1660.1s
+step=23200/32000 loss=0.4118 lr=4.18e-04 elapsed=1675.0s
+step=23400/32000 loss=0.3622 lr=4.01e-04 elapsed=1689.2s
+step=23600/32000 loss=0.4554 lr=3.84e-04 elapsed=1703.3s
+step=23800/32000 loss=0.4326 lr=3.68e-04 elapsed=1718.2s
+step=24000/32000 loss=0.4548 lr=3.53e-04 elapsed=1732.3s
+[VAL step=24000] CER=12.72% | Exact=33.30% | Latn:7.8% | Hans:16.6% | Deva:7.0% | Arab:22.4% | Jpan:9.6%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] fp32=7.04 MB | int8=3.96 MB | vocab=4001
+step=24200/32000 loss=0.4029 lr=3.37e-04 elapsed=1747.4s
+step=24400/32000 loss=0.4628 lr=3.22e-04 elapsed=1761.5s
+step=24600/32000 loss=0.4645 lr=3.07e-04 elapsed=1776.4s
+step=24800/32000 loss=0.4618 lr=2.93e-04 elapsed=1790.5s
+step=25000/32000 loss=0.4047 lr=2.78e-04 elapsed=1804.5s
+step=25200/32000 loss=0.4100 lr=2.64e-04 elapsed=1819.5s
+step=25400/32000 loss=0.4578 lr=2.51e-04 elapsed=1833.5s
+step=25600/32000 loss=0.3643 lr=2.38e-04 elapsed=1847.6s
+step=25800/32000 loss=0.5737 lr=2.25e-04 elapsed=1861.7s
+step=26000/32000 loss=0.4736 lr=2.12e-04 elapsed=1876.7s
+[VAL step=26000] CER=15.59% | Exact=12.30% | Latn:11.0% | Hans:18.2% | Deva:10.5% | Arab:25.9% | Jpan:12.0%
+step=26200/32000 loss=0.4113 lr=2.00e-04 elapsed=1891.6s
+step=26400/32000 loss=0.3661 lr=1.89e-04 elapsed=1905.7s
+step=26600/32000 loss=0.4411 lr=1.77e-04 elapsed=1920.6s
+step=26800/32000 loss=0.4311 lr=1.66e-04 elapsed=1934.7s
+step=27000/32000 loss=0.4323 lr=1.55e-04 elapsed=1948.7s
+step=27200/32000 loss=0.3993 lr=1.45e-04 elapsed=1962.8s
+step=27400/32000 loss=0.5176 lr=1.35e-04 elapsed=1977.7s
+step=27600/32000 loss=0.3328 lr=1.26e-04 elapsed=1991.8s
+step=27800/32000 loss=0.4817 lr=1.17e-04 elapsed=2005.8s
+step=28000/32000 loss=0.3297 lr=1.08e-04 elapsed=2020.7s
+[VAL step=28000] CER=14.20% | Exact=22.50% | Latn:9.2% | Hans:17.2% | Deva:8.6% | Arab:24.5% | Jpan:11.3%
+step=28200/32000 loss=0.4114 lr=9.98e-05 elapsed=2035.6s
+step=28400/32000 loss=0.3937 lr=9.19e-05 elapsed=2049.7s
+step=28600/32000 loss=0.3079 lr=8.44e-05 elapsed=2063.8s
+step=28800/32000 loss=0.4174 lr=7.73e-05 elapsed=2078.7s
+step=29000/32000 loss=0.3582 lr=7.07e-05 elapsed=2092.8s
+step=29200/32000 loss=0.4280 lr=6.45e-05 elapsed=2106.9s
+step=29400/32000 loss=0.3514 lr=5.86e-05 elapsed=2121.9s
+step=29600/32000 loss=0.3334 lr=5.32e-05 elapsed=2136.0s
+step=29800/32000 loss=0.4474 lr=4.83e-05 elapsed=2150.1s
+step=30000/32000 loss=0.3517 lr=4.37e-05 elapsed=2164.1s
+[VAL step=30000] CER=12.70% | Exact=33.90% | Latn:7.8% | Hans:16.3% | Deva:7.1% | Arab:22.6% | Jpan:9.5%
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[EXPORT] fp32=7.04 MB | int8=3.96 MB | vocab=4001
+step=30200/32000 loss=0.3181 lr=3.96e-05 elapsed=2180.2s
+step=30400/32000 loss=0.4007 lr=3.59e-05 elapsed=2194.3s
+step=30600/32000 loss=0.4144 lr=3.27e-05 elapsed=2208.3s
+step=30800/32000 loss=0.3858 lr=2.98e-05 elapsed=2223.3s
+step=31000/32000 loss=0.3467 lr=2.74e-05 elapsed=2237.4s
+step=31200/32000 loss=0.4631 lr=2.55e-05 elapsed=2251.5s
+step=31400/32000 loss=0.4312 lr=2.40e-05 elapsed=2265.6s
+step=31600/32000 loss=0.3865 lr=2.29e-05 elapsed=2280.6s
+step=31800/32000 loss=0.3933 lr=2.22e-05 elapsed=2294.7s
+step=32000/32000 loss=0.3327 lr=2.20e-05 elapsed=2308.8s
+[VAL step=32000] CER=13.39% | Exact=28.70% | Latn:8.3% | Hans:16.6% | Deva:7.9% | Arab:23.6% | Jpan:10.3%
+[DONE] NebulaWorld-1C-v3 best_cer=12.70%
+=== [STAGE 3/4] exp21: NebulaChart-v2.4-LoopedKV ===
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:68: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[SynthChartsV1] loaded train=15750, val=250
+[NebulaChart-v2.4-LoopedKV] params=3.97M | vocab=1024 | device=cuda
+Traceback (most recent call last):
+  File "/home/ubuntu/nebula-ocr/training/train_nebula_chart_v2_4.py", line 212, in <module>
+    main()
+    ~~~~^^
+  File "/home/ubuntu/nebula-ocr/training/train_nebula_chart_v2_4.py", line 165, in main
+    for imgs, seq_ids in train_loader:
+                         ^^^^^^^^^^^^
+  File "/opt/pytorch/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 725, in __next__
+    data = self._next_data()
+  File "/opt/pytorch/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 1531, in _next_data
+    return self._process_data(data, worker_id)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/pytorch/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 1569, in _process_data
+    data.reraise()
+    ~~~~~~~~~~~~^^
+  File "/opt/pytorch/lib/python3.13/site-packages/torch/_utils.py", line 803, in reraise
+    raise exception
+TypeError: Caught TypeError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "/opt/pytorch/lib/python3.13/site-packages/torch/utils/data/_utils/worker.py", line 375, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "/opt/pytorch/lib/python3.13/site-packages/torch/utils/data/_utils/fetch.py", line 54, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "/home/ubuntu/nebula-ocr/training/train_nebula_chart_v2_4.py", line 102, in __getitem__
+    ids = [self.tok.bos_id, self.tok.chart_id] + self.tok.encode(md)[: self.max_len - 3] + [self.tok.eos_id]
+                                                 ~~~~~~~~~~~~~~~^^^^
+TypeError: ChartMathTokenizer.encode() missing 1 required positional argument: 'task'
+
+=== [STAGE 4/4] Automated Phase-5 Benchmarks & Latency Report ===
+Traceback (most recent call last):
+  File "<string>", line 9, in <module>
+  File "/home/ubuntu/nebula-ocr/training/.venv/lib/python3.12/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py", line 694, in __init__
+    self._create_inference_session(providers, provider_options, disabled_optimizers)
+  File "/home/ubuntu/nebula-ocr/training/.venv/lib/python3.12/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py", line 764, in _create_inference_session
+    sess.initialize_session(providers, provider_options, disabled_optimizers)
+onnxruntime.capi.onnxruntime_pybind11_state.InvalidArgument: [ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Invalid model. Node input '/core/refiner/n1/Cast_1_output_0' is not a graph input, initializer, or output of a previous node.
+[liteparse] extract: 12110.7ms (1 pages)
+[liteparse] ocr: 4.4ms
+[liteparse] nebula table/layout: 3025.7ms over 1 pages (0 tables)
+[liteparse] project: 3026.3ms
+[liteparse] markdown: 0.7ms
+[liteparse] total: 15157.0ms
+[liteparse] extract: 10.4ms (1 pages)
+[liteparse] ocr: 4.4ms
+[liteparse] nebula table/layout: 91.8ms over 1 pages (0 tables)
+[liteparse] project: 92.3ms
+[liteparse] markdown: 0.7ms
+[liteparse] total: 123.0ms
+[liteparse] extract: 5.4ms (1 pages)
+[liteparse] ocr: 1863.6ms
+[liteparse] nebula table/layout: 82.2ms over 1 pages (0 tables)
+[liteparse] project: 82.6ms
+[liteparse] markdown: 0.3ms
+[liteparse] total: 1967.5ms
+[liteparse] extract: 0.3ms (1 pages)
+[liteparse] ocr: 1019.5ms
+[liteparse] nebula table/layout: 79.8ms over 1 pages (0 tables)
+[liteparse] project: 80.7ms
+[liteparse] markdown: 2.4ms
+[liteparse] total: 1129.3ms
+[liteparse] extract: 7.2ms (1 pages)
+[liteparse] ocr: 4.5ms
+[liteparse] nebula table/layout: 82.8ms over 1 pages (0 tables)
+[liteparse] project: 83.8ms
+[liteparse] markdown: 1.3ms
+[liteparse] total: 111.6ms
+[liteparse] extract: 0.3ms (1 pages)
+[liteparse] ocr: 500.5ms
+[liteparse] nebula table/layout: 80.2ms over 1 pages (0 tables)
+[liteparse] project: 80.6ms
+[liteparse] markdown: 0.3ms
+[liteparse] total: 624.9ms
+[liteparse] extract: 0.2ms (1 pages)
+[liteparse] ocr: 237.0ms
+[liteparse] nebula table/layout: 666.7ms over 1 pages (0 tables)
+[liteparse] project: 667.2ms
+[liteparse] markdown: 0.4ms
+[liteparse] total: 933.6ms
+[liteparse] extract: 13.1ms (1 pages)
+[liteparse] ocr: 412.1ms
+[liteparse] nebula table/layout: 350.5ms over 1 pages (2 tables)
+[liteparse] project: 351.4ms
+[liteparse] markdown: 0.9ms
+[liteparse] total: 868.0ms
+[liteparse] extract: 19.2ms (1 pages)
+[liteparse] ocr: 303.6ms
+[liteparse] nebula table/layout: 85.4ms over 1 pages (0 tables)
+[liteparse] project: 86.8ms
+[liteparse] markdown: 3.9ms
+[liteparse] total: 468.9ms
+[liteparse] extract: 8.6ms (1 pages)
+[liteparse] ocr: 5.9ms
+[liteparse] nebula table/layout: 82.4ms over 1 pages (0 tables)
+[liteparse] project: 84.9ms
+[liteparse] markdown: 1.6ms
+[liteparse] total: 114.2ms
+[liteparse] extract: 0.2ms (1 pages)
+[liteparse] ocr: 534.1ms
+[liteparse] nebula table/layout: 84.4ms over 1 pages (0 tables)
+[liteparse] project: 85.4ms
+[liteparse] markdown: 2.4ms
+[liteparse] total: 650.3ms
+[liteparse] extract: 6.8ms (1 pages)
+[liteparse] ocr: 3.8ms
+[liteparse] nebula table/layout: 80.9ms over 1 pages (0 tables)
+[liteparse] project: 81.9ms
+[liteparse] markdown: 1.7ms
+[liteparse] total: 109.9ms
+[liteparse] extract: 0.3ms (1 pages)
+[liteparse] ocr: 428.7ms
+[liteparse] nebula table/layout: 80.9ms over 1 pages (0 tables)
+[liteparse] project: 81.3ms
+[liteparse] markdown: 0.3ms
+[liteparse] total: 553.9ms
+[liteparse] extract: 0.2ms (1 pages)
+[liteparse] ocr: 263.9ms
+[liteparse] nebula table/layout: 221.4ms over 1 pages (0 tables)
+[liteparse] project: 222.1ms
+[liteparse] markdown: 0.6ms
+[liteparse] total: 514.6ms
+[liteparse] extract: 5.3ms (1 pages)
+[liteparse] ocr: 464.5ms
+[liteparse] nebula table/layout: 163.5ms over 1 pages (2 tables)
+[liteparse] project: 165.0ms
+[liteparse] markdown: 2.0ms
+[liteparse] total: 723.4ms
+[liteparse] extract: 10.1ms (1 pages)
+[liteparse] ocr: 4.8ms
+[liteparse] nebula table/layout: 149.2ms over 1 pages (0 tables)
+[liteparse] project: 149.8ms
+[liteparse] markdown: 0.7ms
+[liteparse] total: 178.4ms
+[liteparse] extract: 3.4ms (1 pages)
+[liteparse] ocr: 300.1ms
+[liteparse] nebula table/layout: 125.4ms over 1 pages (1 tables)
+[liteparse] project: 126.1ms
+[liteparse] markdown: 0.5ms
+[liteparse] total: 472.9ms
+[liteparse] extract: 0.3ms (1 pages)
+[liteparse] ocr: 518.7ms
+[liteparse] nebula table/layout: 85.2ms over 1 pages (0 tables)
+[liteparse] project: 86.2ms
+[liteparse] markdown: 2.3ms
+[liteparse] total: 634.2ms
+[liteparse] extract: 8.5ms (1 pages)
+[liteparse] ocr: 5.1ms
+[liteparse] nebula table/layout: 82.7ms over 1 pages (0 tables)
+[liteparse] project: 87.8ms
+[liteparse] markdown: 4.6ms
+[liteparse] total: 125.9ms
+[liteparse] extract: 0.3ms (1 pages)
+[liteparse] ocr: 456.9ms
+[liteparse] nebula table/layout: 80.7ms over 1 pages (0 tables)
+[liteparse] project: 81.3ms
+[liteparse] markdown: 0.4ms
+[liteparse] total: 579.7ms
+[liteparse] extract: 0.2ms (1 pages)
+[liteparse] ocr: 219.2ms
+[liteparse] nebula table/layout: 295.6ms over 1 pages (0 tables)
+[liteparse] project: 296.1ms
+[liteparse] markdown: 0.4ms
+[liteparse] total: 542.1ms
+[olmOCR-bench] Staged 20 stratified PDFs into runs/phase5_math_v22_cuda/bench_subset
+[olmOCR-bench] Running scorer: /home/ubuntu/nebula-ocr/benchmarks/olmocr/.venv/bin/python -m olmocr.bench.benchmark --dir runs/phase5_math_v22_cuda/bench_subset --candidate nebula_ocr_nano_cuda
+
+Running tests for each candidate:
+
+Evaluating candidate: nebula_ocr_nano_cuda
+
+Candidate: nebula_ocr_nano_cuda
+  [FAIL] Test 1_680487 on old_scans/1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: Expected 'as we are deprived of Voting for whoever...' with threshold 1.0 but best match ratio was 0.544
+  [FAIL] Test 008d1dbe3c5a5fd2bac6e4f29acc45e711aa_pg8_table_09 on tables/008d1dbe3c5a5fd2bac6e4f29acc45e711aa_pg8_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No cell matching '99 a' found in any table with threshold 1.0
+  [FAIL] Test 10_173032 on old_scans/10 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: Expected 'greet you, and in no uncertain tones. Pr...' with threshold 1.0 but best match ratio was 0.938
+  [FAIL] Test 0091c5b23fe54b3a7cbe5b0b8c26057b7d70_pg3_table_07 on tables/0091c5b23fe54b3a7cbe5b0b8c26057b7d70_pg3_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No cell matching '58' found in any table with threshold 1.0
+  [FAIL] Test 0091c5b23fe54b3a7cbe5b0b8c26057b7d70_pg3_table_01 on tables/0091c5b23fe54b3a7cbe5b0b8c26057b7d70_pg3_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No cell matching '28 (65)' found in any table with threshold 1.0
+  [FAIL] Test 0091c5b23fe54b3a7cbe5b0b8c26057b7d70_pg3_table_00 on tables/0091c5b23fe54b3a7cbe5b0b8c26057b7d70_pg3_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No cell matching 'Local council only' found in any table with threshold 1.0
+  [FAIL] Test 10_453143 on old_scans/10 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: 'before' text 'I am, Sincerely,...' not found with max_l_dist 0
+  [FAIL] Test 008d1dbe3c5a5fd2bac6e4f29acc45e711aa_pg8_table_08 on tables/008d1dbe3c5a5fd2bac6e4f29acc45e711aa_pg8_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No cell matching 'Staphylococcus kloosii/carnosus' found in any table with threshold 0.935483870967742
+  [FAIL] Test 10_810581 on old_scans/10 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: 'before' text 'We want no fusion or amalgamation with t...' not found with max_l_dist 0
+  [FAIL] Test 0091c5b23fe54b3a7cbe5b0b8c26057b7d70_pg3_table_09 on tables/0091c5b23fe54b3a7cbe5b0b8c26057b7d70_pg3_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No cell matching '27' found in any table with threshold 1.0
+  [FAIL] Test 008d1dbe3c5a5fd2bac6e4f29acc45e711aa_pg8_table_03 on tables/008d1dbe3c5a5fd2bac6e4f29acc45e711aa_pg8_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No cell matching 'DQ453577' found in any table with threshold 1.0
+  [FAIL] Test 0091c5b23fe54b3a7cbe5b0b8c26057b7d70_pg3_table_06 on tables/0091c5b23fe54b3a7cbe5b0b8c26057b7d70_pg3_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: Found cells matching 'No of patients with incomplete immunisations verified' but relationships were not satisfied: Cell compared to 'No of patients with complete immunisations erified' doesn't match expected 'No of patients with complete immunisations verified' (best similarity: 0.99)
+  [FAIL] Test 008d1dbe3c5a5fd2bac6e4f29acc45e711aa_pg8_table_01 on tables/008d1dbe3c5a5fd2bac6e4f29acc45e711aa_pg8_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No cell matching 'Staphylococcus kloosii/carnosus' found in any table with threshold 0.935483870967742
+  [FAIL] Test 008d1dbe3c5a5fd2bac6e4f29acc45e711aa_pg8_table_06 on tables/008d1dbe3c5a5fd2bac6e4f29acc45e711aa_pg8_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: Found cells matching 'DQ453596' but relationships were not satisfied: Cell compared to 'DQ4S3597' doesn't match expected 'DQ453597' (best similarity: 0.88)
+  [FAIL] Test 10_235772 on old_scans/10 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: Expected 'Dear Sir:- Indiana County Progressives s...' with threshold 1.0 but best match ratio was 0.953
+  [FAIL] Test 10_742052 on old_scans/10 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: Expected 'We want no fusion or amalgamation with t...' with threshold 1.0 but best match ratio was 0.989
+  [FAIL] Test 1_787572 on old_scans/1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: 'before' text 'Sickles old Regt & Brigade I served thro...' not found with max_l_dist 0
+  [FAIL] Test 1_36225 on old_scans/1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: Expected 'one Law Here must Be Repealed. as we are...' with threshold 0.9661016949152542 but best match ratio was 0.458
+  [FAIL] Test 1_298389 on old_scans/1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: 'before' text 'During your trip to S.A....' not found with max_l_dist 0
+  [FAIL] Test 0005784d0d255f6652180433936fa2998188_page_4.pdf_order_c5b84575 on multi_column/0005784d0d255f6652180433936fa2998188_page_4_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: 'before' text 'By the way, would you mind [...]" Anothe...' not found with max_l_dist 0
+  [FAIL] Test 1_pg113_equation_06 on old_scans_math/1_pg113 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for y = \frac{h(2cx - x^{2})}{c^{2}} anywhere in content
+  [FAIL] Test 1_pg113_equation_04 on old_scans_math/1_pg113 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for AD^{2}: AG.GB :: CD : EG anywhere in content
+  [FAIL] Test 1_pg113_equation_05 on old_scans_math/1_pg113 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for c^{2}: x (2c - x) :: h: y anywhere in content
+  [FAIL] Test 1_pg10_equation_04 on old_scans_math/1_pg10 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for \int \frac{-dx}{\sqrt{a^2-x^2}} = \cos^{-1} \frac{x}{a} anywhere in content
+  [FAIL] Test 1_pg10_equation_08 on old_scans_math/1_pg10 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for \int \frac{dx}{x\sqrt{x^2-a^2}} = \frac{1}{a} \sec^{-1} \frac{x}{a} anywhere in content
+  [FAIL] Test 1_pg113_equation_01 on old_scans_math/1_pg113 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for AB = 2c anywhere in content
+  [FAIL] Test 1_pg10_equation_03 on old_scans_math/1_pg10 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for \int \frac{dx}{\sqrt{a^2-x^2}} = \sin^{-1} \frac{x}{a} anywhere in content
+  [FAIL] Test 1_pg113_equation_08 on old_scans_math/1_pg113 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for V = \pi \int y^{2}dx anywhere in content
+  [FAIL] Test 1_pg113_equation_02 on old_scans_math/1_pg113 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for x = AG anywhere in content
+  [FAIL] Test 1_pg10_equation_00 on old_scans_math/1_pg10 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for \int \frac{dx}{x} = \log x anywhere in content
+  [FAIL] Test 1_pg10_equation_07 on old_scans_math/1_pg10 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for \int \frac{dx}{\sqrt{x^2\pm 2ax}} = \log (x\pm a + \sqrt{x^2\pm 2ax} anywhere in content
+  [FAIL] Test 1_pg113_equation_07 on old_scans_math/1_pg113 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for y^{2} = \frac{h^{2}}{c^{4}}(4c^{2}x^{2} - 4 cx^{3} + x^{4}) anywhere in content
+  [FAIL] Test 1_pg10_equation_05 on old_scans_math/1_pg10 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for \int \frac{dx}{\sqrt{x^2\pm a^2}} = \log \frac{(x+\sqrt{x^2\pm a^2})}{a} anywhere in content
+  [FAIL] Test 1_pg113_equation_13 on old_scans_math/1_pg113 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for A N'P' = \int \beta d\alpha = \frac{2}{3\sqrt{3} a}\int (\alpha - 2a)^{\frac{3}{2}} d\alpha anywhere in content
+  [FAIL] Test 1_pg125_equation_00 on old_scans_math/1_pg125 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for \therefore \text{semi-area} = \frac{c (c^2-a^2)}{4 a} sin^{-1} \frac{\sqrt{c^2 - a^2}}{\sqrt{c^2 - a^2}} anywhere in content
+  [FAIL] Test 1_pg125_equation_02 on old_scans_math/1_pg125 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for \text{area circle} = \frac{a}{2} 2\pi b = \pi ab anywhere in content
+  [FAIL] Test 1_pg125_equation_01 on old_scans_math/1_pg125 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for = \frac{c (c^2 - a^2)}{4 a} \frac{\pi}{2} anywhere in content
+  [FAIL] Test 1_pg113_equation_11 on old_scans_math/1_pg113 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for ANP = \int y dx anywhere in content
+  [FAIL] Test 1_pg113_equation_09 on old_scans_math/1_pg113 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for \pi\frac{h^{2}}{c^{4}}\int (4c^{2}x^{2} - 4 cx^{3} + x^{4})dx = \frac{\pi h^{2}}{c^{4}}(\frac{4 c^{2}x^{3}}{3} - cx^{4} + \frac{x^{5}}{5}) anywhere in content
+  [FAIL] Test 1_pg113_equation_00 on old_scans_math/1_pg113 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for CD = h anywhere in content
+  [FAIL] Test 1_pg125_equation_08 on old_scans_math/1_pg125 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for s = \int \sqrt{1 + \frac{d y^2}{dx^2}} = \int \sqrt{1 + \frac{y^{\frac{2}{3}}}{x^{\frac{2}{3}} }} anywhere in content
+  [FAIL] Test 1_pg10_equation_01 on old_scans_math/1_pg10 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for \int \frac{dx}{a+bx^2} = \frac{1}{\sqrt{ab}} \tan^{-1} (x \sqrt{\frac{b}{a}}) anywhere in content
+  [FAIL] Test 1_pg125_equation_07 on old_scans_math/1_pg125 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for x^{\frac{2}{3}} + y^{\frac{2}{3}} = a^{\frac{2}{3}} anywhere in content
+  [FAIL] Test 1_pg125_equation_03 on old_scans_math/1_pg125 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for = \frac{c (c^2 - a^2)}{4 a} \pi - \pi ab anywhere in content
+  [FAIL] Test 1_pg10_equation_06 on old_scans_math/1_pg10 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for \int \frac{dx}{\sqrt{2ax-x^2}} = \operatorname{vers}^{-1} \frac{x}{a} anywhere in content
+  [FAIL] Test 1_pg125_equation_10 on old_scans_math/1_pg125 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for s = \frac{3}{2} a anywhere in content
+  [FAIL] Test 1_pg113_equation_03 on old_scans_math/1_pg113 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for y= FG anywhere in content
+  [FAIL] Test 1_pg125_equation_09 on old_scans_math/1_pg125 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for = \int \sqrt{\frac{x^{\frac{2}{3}} + y^{\frac{2}{3}}}{x^{\frac{1}{3}}}} = \int \frac{a^{\frac{1}{3}}}{x^{\frac{1}{3}}} = \frac{3}{2} a^{\frac{1}{3}} x^{\frac{2}{3}} anywhere in content
+  [FAIL] Test 1_pg125_equation_05 on old_scans_math/1_pg125 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for = \frac{\pi}{a}(a^2b + 3ab + 2b^3 - a^2b) anywhere in content
+  [FAIL] Test 1_pg113_equation_10 on old_scans_math/1_pg113 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for \frac{\pi h^{2}}{c^{4}}(\frac{4 c^{5}}{3} - c^{5} + \frac{c^{5}}{5}) = \frac{8}{15} \pi h^{2} c = anywhere in content
+  [FAIL] Test 1_pg125_equation_11 on old_scans_math/1_pg125 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for 4 \times \frac{3}{2} a = 6 a anywhere in content
+  [FAIL] Test 1_pg125_equation_06 on old_scans_math/1_pg125 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for = \pi b^2 \left(3 + \frac{2 b}{a}\right) anywhere in content
+  [FAIL] Test 10a_pg1_text_01 on long_tiny_text/10a_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: Expected 'template /'templert/ noun [C] 1 a shape ...' with threshold 0.98 but best match ratio was 0.960
+  [FAIL] Test 10c_pg1_text_38 on long_tiny_text/10c_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: Expected 'especially; more than usual or more than...' with threshold 0.9807692307692307 but best match ratio was 0.981
+  [FAIL] Test 10a_pg1_text_06 on long_tiny_text/10a_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: Expected 'tenacity/tə'næsəti/...' with threshold 0.8421052631578947 but best match ratio was 0.737
+  [FAIL] Test 10a_pg1_text_00 on long_tiny_text/10a_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: Expected 'tell A and B apart → APART...' with threshold 1.0 but best match ratio was 0.923
+  [FAIL] Test 10a_pg1_text_08 on long_tiny_text/10a_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: Expected 'take sb's temperature (HEALTH) to measur...' with threshold 0.9777777777777777 but best match ratio was 0.956
+  [FAIL] Test 1_pg10_equation_02 on old_scans_math/1_pg10 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for = \frac{1}{a} \tan^{-1} \frac{x}{a} anywhere in content
+  [FAIL] Test 1_pg113_equation_12 on old_scans_math/1_pg113 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for = 2 \sqrt{a} \int \sqrt{x} dx = \frac{4}{3}\sqrt{a}x^{\frac{3}{2}} anywhere in content
+  [FAIL] Test 1_pg125_equation_04 on old_scans_math/1_pg125 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for = \frac{(a +2b) 4b(a + b)}{4 a} \pi - \pi ab anywhere in content
+  [FAIL] Test 10a_pg1_text_11 on long_tiny_text/10a_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: Expected 'temporarily /'temprərəli/adv....' with threshold 1.0 but best match ratio was 0.931
+  [FAIL] Test 10a_pg1_text_05 on long_tiny_text/10a_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: Expected 'tenant/'tenənt/ noun [C] a person who pa...' with threshold 1.0 but best match ratio was 0.938
+  [FAIL] Test 10a_pg1_text_12 on long_tiny_text/10a_pg1 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: Expected 'temperament /'temprəmənt/ noun [C,U] a...' with threshold 0.9736842105263158 but best match ratio was 0.974
+  [FAIL] Test 2503.02004_pg9_math_008 on arxiv_math/2503.02004_pg9 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for i=\underset{i\in T_{(l)}^{c}}{\arg\max}\ \bar{\mathbf{g}}_i,\ \operatorname{s.t.}\ D_1(\{i\},T_{(l)})\leq \Delta n anywhere in content
+  [FAIL] Test 2503.02004_pg9_math_003 on arxiv_math/2503.02004_pg9 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for i=\underset{i\in T_{(l)}^{c}}{\arg\max}\underset{k}{\min}\ \|\mathbf{h}_k\|_2,\ \text{s.t.}\ \mathbf{h}_k\in\text{Col}(\mathbf{H}_{T_{(l)}\cup\{i\}}) anywhere in content
+  [FAIL] Test 2503.03754_pg10_math_001 on arxiv_math/2503.03754_pg10 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for P_{XY}=\begin{pmatrix} 1-s & 0 \\ sd & s(1-d) \end{pmatrix} anywhere in content
+  [FAIL] Test 2502.15977_pg21_math_003 on arxiv_math/2502.15977_pg21 page 1 average pass ratio: 0.000 (0/1 repeats passed). Ex: No match found for \theta_1 + ... + \theta_n anywhere in content
+  Average Score: 64.4% (95% CI: [57.9%, 70.3%]) over 145 tests.
+
+============================================================
+Final Summary with 95% Confidence Intervals:
+nebula_ocr_nano_cuda : Average Score: 64.4% ± 6.2% (average of per-JSONL scores)
+    absent  : 100.0% average pass rate over 12 tests
+    baseline: 100.0% average pass rate over 20 tests
+    math    : 18.8% average pass rate over 48 tests
+    order   : 75.0% average pass rate over 20 tests
+    present : 53.6% average pass rate over 28 tests
+    table   : 41.2% average pass rate over 17 tests
+
+    Results by JSONL file:
+        arxiv_math.jsonl              : 69.2% (9/13 tests)
+        baseline                      : 100.0% (20/20 tests)
+        headers_footers.jsonl         : 100.0% (7/7 tests)
+        long_tiny_text.jsonl          : 61.9% (13/21 tests)
+        multi_column.jsonl            : 92.9% (13/14 tests)
+        old_scans.jsonl               : 50.0% (9/18 tests)
+        old_scans_math.jsonl          : 0.0% (0/35 tests)
+        table_tests.jsonl             : 41.2% (7/17 tests)
+
+
+Loading tests:   0%|          | 0/13 [00:00<?, ?it/s]
+Loading tests: 100%|██████████| 13/13 [00:00<00:00, 2611.90it/s]
+
+Loading tests:   0%|          | 0/7 [00:00<?, ?it/s]
+Loading tests: 100%|██████████| 7/7 [00:00<00:00, 43113.26it/s]
+
+Loading tests:   0%|          | 0/17 [00:00<?, ?it/s]
+Loading tests: 100%|██████████| 17/17 [00:00<00:00, 18372.37it/s]
+
+Loading tests:   0%|          | 0/18 [00:00<?, ?it/s]
+Loading tests: 100%|██████████| 18/18 [00:00<00:00, 216325.13it/s]
+
+Loading tests:   0%|          | 0/14 [00:00<?, ?it/s]
+Loading tests: 100%|██████████| 14/14 [00:00<00:00, 162210.65it/s]
+
+Loading tests:   0%|          | 0/35 [00:00<?, ?it/s]
+Loading tests: 100%|██████████| 35/35 [00:00<00:00, 4949.78it/s]
+
+Loading tests:   0%|          | 0/21 [00:00<?, ?it/s]
+Loading tests: 100%|██████████| 21/21 [00:00<00:00, 245349.26it/s]
+
+Evaluating tests for nebula_ocr_nano_cuda:   0%|          | 0/145 [00:00<?, ?test/s]
+Evaluating tests for nebula_ocr_nano_cuda:  98%|█████████▊| 142/145 [00:00<00:00, 565.82test/s]
+Evaluating tests for nebula_ocr_nano_cuda: 100%|██████████| 145/145 [00:00<00:00, 493.79test/s]
+
+
+=== olmOCR-bench Run Summary ===
+{
+  "benchmark": "olmOCR-bench",
+  "variant": "nebula-ocr-v0-nano",
+  "device": "cuda",
+  "threads": null,
+  "pages": 20,
+  "parse_seconds": 11.444,
+  "wall_seconds": 11.903,
+  "pages_per_sec": 1.748,
+  "peak_vram_mib": 2386,
+  "scorer_returncode": 0
+}
+[OVERNIGHT PIPELINE COMPLETE 2026-12-01 21:25 UTC]

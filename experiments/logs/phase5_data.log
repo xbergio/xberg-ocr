@@ -1,0 +1,43 @@
+Downloading hf-xet (4.1MiB)
+ Downloaded hf-xet
+Installed 15 packages in 8ms
+[DL] nvidia/Synthetic-Tables-V1 :: data/tables/tables-tables-00000.tar
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  -> /home/ubuntu/nebula-ocr/training/data/nvidia_phase5/Synthetic-Tables-V1/data/tables/tables-tables-00000.tar (63.9 MB)
+[DL] nvidia/Synthetic-Tables-V1 :: data/tables/tables-tables-00001.tar
+  -> /home/ubuntu/nebula-ocr/training/data/nvidia_phase5/Synthetic-Tables-V1/data/tables/tables-tables-00001.tar (64.5 MB)
+[DL] nvidia/Synthetic-Tables-V1 :: data/tables/tables-tables-00002.tar
+  -> /home/ubuntu/nebula-ocr/training/data/nvidia_phase5/Synthetic-Tables-V1/data/tables/tables-tables-00002.tar (64.9 MB)
+[DL] nvidia/Synthetic-Tables-V1 :: data/tables/tables-tables-00003.tar
+  -> /home/ubuntu/nebula-ocr/training/data/nvidia_phase5/Synthetic-Tables-V1/data/tables/tables-tables-00003.tar (61.4 MB)
+[INSPECT] nvidia/Synthetic-Tables-V1 first 12 entries: ['syntable_000000000.png', 'syntable_000000000.json', 'syntable_000000001.png', 'syntable_000000001.json', 'syntable_000000002.png', 'syntable_000000002.json', 'syntable_000000003.png', 'syntable_000000003.json', 'syntable_000000004.png', 'syntable_000000004.json', 'syntable_000000005.png', 'syntable_000000005.json']
+  sample syntable_000000000.json: {"block_boxes": [[57.453125, 49.859375, 936.140625, 64.984375], [57.453125, 75.921875, 936.140625, 99.40625], [57.453125, 105.484375, 742.828125, 121.671875], [57.953125, 195.171875, 935.640625, 453.171875], [92.59375, 464.21875, 901.0, 475.71875], [57.453125, 493.46875, 936.140625, 508.203125]], "block_classes": ["Page-header", "Title", "Text", "Table", "Footnote", "Page-footer"], "block_ids": ["
+[DL] nvidia/Synthetic-Charts-V1 :: data/charts/charts-charts-00000.tar
+  -> /home/ubuntu/nebula-ocr/training/data/nvidia_phase5/Synthetic-Charts-V1/data/charts/charts-charts-00000.tar (750.1 MB)
+[DL] nvidia/Synthetic-Charts-V1 :: data/charts/charts-charts-00001.tar
+  -> /home/ubuntu/nebula-ocr/training/data/nvidia_phase5/Synthetic-Charts-V1/data/charts/charts-charts-00001.tar (751.1 MB)
+[INSPECT] nvidia/Synthetic-Charts-V1 first 12 entries: ['synthchart_000000000_matplotlib_multi_line_268205401.jpg', 'synthchart_000000000_matplotlib_multi_line_268205401.json', 'synthchart_000000001_matplotlib_facet_bar_grid_611121385.jpg', 'synthchart_000000001_matplotlib_facet_bar_grid_611121385.json', 'synthchart_000000002_plotly_plotly_grouped_bar_1393044300.jpg', 'synthchart_000000002_plotly_plotly_grouped_bar_1393044300.json', 'synthchart_000000003_chartjs_chartjs_horizontal_bar_624051017.jpg', 'synthchart_000000003_chartjs_chartjs_horizontal_bar_624051017.json', 'synthchart_000000004_altair_altair_multi_line_1094648653.jpg', 'synthchart_000000004_altair_altair_multi_line_1094648653.json', 'synthchart_000000005_sklearn_sklearn_normalized_confusion_matrix_1028395109.jpg', 'synthchart_000000005_sklearn_sklearn_normalized_confusion_matrix_1028395109.json']
+  sample synthchart_000000000_matplotlib_multi_line_268205401.json: {"source": "synth_charts", "category": "chart", "inference_group": "chart", "test_id": "synth_charts/synthchart_000000000_matplotlib_multi_line_268205401", "target_format": "markdown", "ground_truth": "<chart type=\"multi_line\">\ntitle: have to worry much: need photos\naxis[y]: to outsmart Google The\nlegend[color]: made locally ; botwm ; day ; that ; Winning\n\n|  | botwm | day | that | Winning 
+[DL] nvidia/OCR-Synthetic-Multilingual-v2 :: data/Latn/synthdog-Latn-00000.tar
+  -> /home/ubuntu/nebula-ocr/training/data/nvidia_phase5/OCR-Synthetic-Multilingual-v2/data/Latn/synthdog-Latn-00000.tar (972.5 MB)
+[DL] nvidia/OCR-Synthetic-Multilingual-v2 :: data/Latn/synthdog-Latn-00001.tar
+  -> /home/ubuntu/nebula-ocr/training/data/nvidia_phase5/OCR-Synthetic-Multilingual-v2/data/Latn/synthdog-Latn-00001.tar (990.2 MB)
+[DL] nvidia/OCR-Synthetic-Multilingual-v2 :: data/Hans/synthdog-Hans-00000.tar
+  -> /home/ubuntu/nebula-ocr/training/data/nvidia_phase5/OCR-Synthetic-Multilingual-v2/data/Hans/synthdog-Hans-00000.tar (1098.1 MB)
+[DL] nvidia/OCR-Synthetic-Multilingual-v2 :: data/Hans/synthdog-Hans-00001.tar
+  -> /home/ubuntu/nebula-ocr/training/data/nvidia_phase5/OCR-Synthetic-Multilingual-v2/data/Hans/synthdog-Hans-00001.tar (1110.8 MB)
+[DL] nvidia/OCR-Synthetic-Multilingual-v2 :: data/Deva/synthdog-Deva-00000.tar
+  -> /home/ubuntu/nebula-ocr/training/data/nvidia_phase5/OCR-Synthetic-Multilingual-v2/data/Deva/synthdog-Deva-00000.tar (997.7 MB)
+[DL] nvidia/OCR-Synthetic-Multilingual-v2 :: data/Deva/synthdog-Deva-00001.tar
+  -> /home/ubuntu/nebula-ocr/training/data/nvidia_phase5/OCR-Synthetic-Multilingual-v2/data/Deva/synthdog-Deva-00001.tar (930.0 MB)
+[DL] nvidia/OCR-Synthetic-Multilingual-v2 :: data/Arab/synthdog-Arab-00000.tar
+  -> /home/ubuntu/nebula-ocr/training/data/nvidia_phase5/OCR-Synthetic-Multilingual-v2/data/Arab/synthdog-Arab-00000.tar (926.3 MB)
+[DL] nvidia/OCR-Synthetic-Multilingual-v2 :: data/Arab/synthdog-Arab-00001.tar
+  -> /home/ubuntu/nebula-ocr/training/data/nvidia_phase5/OCR-Synthetic-Multilingual-v2/data/Arab/synthdog-Arab-00001.tar (945.0 MB)
+[DL] nvidia/OCR-Synthetic-Multilingual-v2 :: data/Jpan/synthdog-Jpan-00000.tar
+  -> /home/ubuntu/nebula-ocr/training/data/nvidia_phase5/OCR-Synthetic-Multilingual-v2/data/Jpan/synthdog-Jpan-00000.tar (950.5 MB)
+[DL] nvidia/OCR-Synthetic-Multilingual-v2 :: data/Jpan/synthdog-Jpan-00001.tar
+  -> /home/ubuntu/nebula-ocr/training/data/nvidia_phase5/OCR-Synthetic-Multilingual-v2/data/Jpan/synthdog-Jpan-00001.tar (924.6 MB)
+[INSPECT] nvidia/OCR-Synthetic-Multilingual-v2 first 12 entries: ['img_0.jpg', 'img_0.json', 'img_1.jpg', 'img_1.json', 'img_3.jpg', 'img_3.json', 'img_5.jpg', 'img_5.json', 'img_6.jpg', 'img_6.json', 'img_7.jpg', 'img_7.json']
+  sample img_0.json: {"block_boxes": [[85, 103, 660, 179], [710, 94, 1201, 129], [815, 190, 1032, 228], [405, 250, 792, 288], [70, 270, 160, 319], [842, 269, 988, 315], [1033, 292, 1194, 325], [43, 335, 216, 367], [365, 344, 634, 381], [873, 367, 947, 456], [1041, 390, 1174, 427], [218, 417, 340, 466], [428, 428, 588, 486], [107, 476, 302, 513], [257, 537, 449, 579], [488, 519, 627, 556], [867, 525, 1008, 575], [293, 
+[DONE] All Phase-5 seed shards downloaded & inspected!
